@@ -45,8 +45,7 @@ const tmp = document.createElement('canvas');
 const OFFS = [-49, -35, -21, -7, 7, 21, 35, 49];
 const mouse = { x: 0, y: 0, on: false };
 let W = 0, H = 0, dpr = 1, traces = [], raf = 0, last = 0, visible = true;
-const chip = stage.querySelector('.chip'); let lastHit = 0;
-const hit = () => { const now = performance.now(); if (now - lastHit < 900) return; lastHit = now; chip.classList.remove('hit'); void chip.offsetWidth; chip.classList.add('hit'); };
+
 
 const rnd = seed => { let s = seed; return () => (s = s * 16807 % 2147483647) / 2147483647; };
 const rot = (d, a) => [d[0] * Math.cos(a) - d[1] * Math.sin(a), d[0] * Math.sin(a) + d[1] * Math.cos(a)];
@@ -87,7 +86,7 @@ function build() {
       go(diag, (Math.abs(o) * 1.15 + 10 + R() * 10) * k);
       go(n, 40 + R() * reach * .3);
       if (R() < .7) { go(diag, 20 + R() * 70); go(n, 40 + R() * reach * .4); }
-      traces.push({ ...prep(pts), main: true, via: R() < .8, blue: R() < .22, q: [], v: 60 + R() * 90 });
+            traces.push({ ...prep(pts), main: true, via: R() < .8, blue: R() < .22, dir: R() < .45 ? -1 : 1, q: [], v: 60 + R() * 90 });
     });
   });
   const n = Math.round(W * H / 28000);
@@ -147,8 +146,8 @@ function draw(dt) {
   for (const t of traces) {
     const rgb = t.blue ? '120,190,255' : '247,214,140';
     for (let j = 0; j < t.q.length; j++) {
-            const was = t.q[j]; t.q[j] += t.v * dt;
-      if (t.dir < 0 && was < t.tot && t.q[j] >= t.tot) hit();
+                  t.q[j] += t.v * dt;
+     
       if (t.q[j] > t.tot + 50) t.q[j] = -Math.random() * t.tot * .9 - 20;
             const q = t.q[j], p = x => t.dir > 0 ? x : t.tot - x;
       if (q < 0) continue;
