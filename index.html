@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UEK Designer</title>
+<meta name="description" content="Yazılım, donanım ve tasarım tek elden: Android ve masaüstü uygulamaları, Excel makroları, anakart onarımı, mobilya çizimi, kesim planı ve 3D baskı. Mühür parola kasası.">
+<link rel="canonical" href="https://www.uekdesigner.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.uekdesigner.com/">
+<meta property="og:title" content="UEK Designer">
+<meta property="og:description" content="Yazılım, donanım ve tasarım tek elden. Mühür parola kasası, WinDesign Craft Pro ve MobCAD.">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:image" content="https://www.uekdesigner.com/assets/og-logo.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="theme-color" content="#08090b">
+<link rel="icon" href="assets/favicon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/dmsans.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body id="top">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9e6aa"/><stop offset=".45" stop-color="#e2b65c"/><stop offset="1" stop-color="#a3762a"/></linearGradient>
+<linearGradient id="gu" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="460" y2="230"><stop offset="0" stop-color="#f9e6aa"/><stop offset=".5" stop-color="#e2b65c"/><stop offset="1" stop-color="#b8862f"/></linearGradient>
+<linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2b65c" stop-opacity=".38"/><stop offset="1" stop-color="#e2b65c" stop-opacity="0"/></linearGradient>
+<linearGradient id="chipf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#25272e"/><stop offset="1" stop-color="#0b0c0f"/></linearGradient>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" stroke="#5aa9ff" stroke-opacity=".6" stroke-width="1.2"/></pattern>
+
+</defs></svg>
+
+<header class="nav" id="nav">
+<a class="brand" href="#top"><img class="logo" src="assets/logo.webp" alt="" width="52" height="44">UEK Designer</a>
+<nav class="menu" id="menu" aria-label="Ana menü">
+<a href="#hizmetler">Hizmetler</a><a href="#muhur">Mühür</a><a href="#uygulamalar">Uygulamalar</a><a href="#sistemler">Sistemler</a><a href="#iletisim">İletişim</a>
+</nav>
+<div class="nav-r">
+<a class="btn gold" href="#iletisim">Teklif al</a>
+<button class="burger" type="button" aria-controls="menu" aria-expanded="false" aria-label="Menü"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+</div>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="h1">
+<canvas id="board" aria-hidden="true"></canvas>
+<div class="wrap hgrid">
+<div class="htext">
+<a class="news" href="#muhur"><b>Yeni</b>Mühür parola kasası yakında Google Play'de</a>
+<h1 id="h1">Yazılım, donanım ve tasarım <span class="gold-text">tek elden.</span></h1>
+<p class="lead">Android ve masaüstü uygulamaları, Excel makroları, kart seviyesinde elektronik onarım, mobilya çizimi ve 3D baskı. Fikri dinliyor, çiziyor, kodluyor ve çalışır hâlde teslim ediyoruz.</p>
+<div class="cta"><a class="btn gold" href="#iletisim">Projenizi anlatın</a><a class="btn ghost" href="#muhur">Mühür'ü inceleyin</a></div>
+</div>
+<div class="stage" aria-hidden="true">
+<div class="chip">
+<svg viewBox="0 0 176 176">
+<path d="M37.25 12h3.5v12h-3.5zM37.25 152h3.5v12h-3.5zM12 37.25h12v3.5h-12zM152 37.25h12v3.5h-12zM51.25 12h3.5v12h-3.5zM51.25 152h3.5v12h-3.5zM12 51.25h12v3.5h-12zM152 51.25h12v3.5h-12zM65.25 12h3.5v12h-3.5zM65.25 152h3.5v12h-3.5zM12 65.25h12v3.5h-12zM152 65.25h12v3.5h-12zM79.25 12h3.5v12h-3.5zM79.25 152h3.5v12h-3.5zM12 79.25h12v3.5h-12zM152 79.25h12v3.5h-12zM93.25 12h3.5v12h-3.5zM93.25 152h3.5v12h-3.5zM12 93.25h12v3.5h-12zM152 93.25h12v3.5h-12zM107.25 12h3.5v12h-3.5zM107.25 152h3.5v12h-3.5zM12 107.25h12v3.5h-12zM152 107.25h12v3.5h-12zM121.25 12h3.5v12h-3.5zM121.25 152h3.5v12h-3.5zM12 121.25h12v3.5h-12zM152 121.25h12v3.5h-12zM135.25 12h3.5v12h-3.5zM135.25 152h3.5v12h-3.5zM12 135.25h12v3.5h-12zM152 135.25h12v3.5h-12z" fill="url(#g)"/>
+<rect x="24" y="24" width="128" height="128" rx="16" fill="url(#chipf)" stroke="url(#g)" stroke-width="1.5"/>
+
+
+<image href="assets/logo-line.svg" x="28" y="34.3" width="120" height="107.3"/>
+
+</svg>
+</div>
+<div class="float f1"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5zM12 15v2"/></svg></span><div><b>Mühür</b><span>Çevrimdışı parola kasası</span></div></div>
+<div class="float f2"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 12h10M13 4v16M13 9h8"/></svg></span><div><b>MobCAD</b><span>Ahşap kesim planlayıcı</span></div></div>
+<div class="float f3"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM11 3v8M11 15v6M11 11a4 4 0 0 1 4 4M15 13h6"/></svg></span><div><b>WinDesign Craft Pro</b><span>Mimari tasarım</span></div></div>
+</div>
+</div>
+</section>
+
+<div class="marq" aria-label="Kullandığımız araçlar">
+<div class="mtrack">
+<ul><li>Flutter</li><li>C#</li><li>Excel VBA</li><li>HTML5</li><li>Android</li><li>Google Play</li><li>Anakart onarımı</li><li>Mikro lehim</li><li>Devre şeması</li><li>Mimari çizim</li><li>Kesim planı</li><li>3D baskı</li></ul>
+<ul aria-hidden="true"><li>Flutter</li><li>C#</li><li>Excel VBA</li><li>HTML5</li><li>Android</li><li>Google Play</li><li>Anakart onarımı</li><li>Mikro lehim</li><li>Devre şeması</li><li>Mimari çizim</li><li>Kesim planı</li><li>3D baskı</li></ul>
+</div>
+</div>
+
+<section class="sec" id="hizmetler">
+<div class="wrap">
+<div class="shead">
+<h2>Fikirden çalışan ürüne.</h2>
+<p>Ekranı tasarlayan, kodu yazan ve gerektiğinde kartı onaran aynı el. İş el değiştirmediği için hiçbir ayrıntı yolda kaybolmaz.</p>
+</div>
+<div class="bento">
+
+<article class="tile wide">
+<div class="art"><svg viewBox="0 0 460 210" aria-hidden="true">
+<rect class="a4" x="30" y="18" width="300" height="182" rx="12"/>
+<path class="a1" d="M30 44H330M104 44V200"/>
+<circle cx="46" cy="31" r="4" class="a3"/><circle cx="60" cy="31" r="4" class="a7"/><circle cx="74" cy="31" r="4" class="a7"/>
+<rect x="44" y="60" width="46" height="8" rx="4" class="a3"/><rect x="44" y="78" width="40" height="8" rx="4" class="a7"/><rect x="44" y="96" width="46" height="8" rx="4" class="a7"/><rect x="44" y="114" width="34" height="8" rx="4" class="a7"/>
+<rect x="120" y="60" width="90" height="10" rx="5" class="a7"/><rect x="120" y="78" width="130" height="7" rx="3.5" class="a8"/>
+<path class="a6" d="M120 186V150l34-12 34 8 34-32 34 8 34-30 26 8V186Z"/>
+<path class="a2 gl" d="M120 150l34-12 34 8 34-32 34 8 34-30 26 8"/>
+<circle cx="290" cy="92" r="4.5" fill="#f7dc95" class="gl"/>
+<rect x="300" y="34" width="112" height="190" rx="20" fill="#0d0f13" stroke="rgba(255,255,255,.24)" stroke-width="1.5"/>
+<rect x="340" y="44" width="32" height="9" rx="4.5" fill="#000"/>
+<circle cx="356" cy="92" r="20" class="a2"/>
+<path class="a2" d="M350 92v-4a6 6 0 0 1 12 0v4"/><rect x="347" y="91" width="18" height="12" rx="2.5" class="a3"/>
+<rect x="320" y="128" width="72" height="8" rx="4" class="a7"/><rect x="330" y="142" width="52" height="6" rx="3" class="a8"/>
+<rect x="320" y="166" width="72" height="22" rx="11" class="a3"/>
+</svg></div>
+<h3>Uygulama geliştirme</h3>
+<p>Android telefon ve tablet uygulamaları, Windows masaüstü programları ve işletmeye özel web panelleri. Google Play yayını dahil.</p>
+<div class="tags"><span>Flutter</span><span>C#</span><span>HTML5</span><span>Google Play</span></div>
+</article>
+
+<article class="tile">
+<div class="art"><svg viewBox="0 0 320 210" aria-hidden="true">
+<clipPath id="xc"><rect x="20" y="14" width="280" height="182" rx="12"/></clipPath>
+<g clip-path="url(#xc)"><rect x="20" y="14" width="280" height="182" class="a8"/><rect x="20" y="14" width="280" height="30" fill="#e2b65c" fill-opacity=".13"/><rect x="231" y="165" width="69" height="31" fill="#5aa9ff" fill-opacity=".12"/></g>
+<rect x="20" y="14" width="280" height="182" rx="12" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1.2"/>
+<path class="a1" d="M20 44H300M20 74H300M20 104H300M20 134H300M20 164H300M56 14V196M150 14V196M230 14V196"/>
+<g class="tx" text-anchor="middle"><text x="103" y="34">A</text><text x="190" y="34">B</text><text x="265" y="34">C</text><text x="38" y="64">1</text><text x="38" y="94">2</text><text x="38" y="124">3</text><text x="38" y="154">4</text><text x="38" y="184">5</text></g>
+<rect x="66" y="55" width="60" height="7" rx="3.5" class="a7"/><rect x="66" y="85" width="44" height="7" rx="3.5" class="a7"/><rect x="66" y="115" width="70" height="7" rx="3.5" class="a7"/><rect x="66" y="145" width="52" height="7" rx="3.5" class="a7"/><rect x="66" y="175" width="38" height="7" rx="3.5" class="a7"/>
+<rect x="158" y="52" width="62" height="14" rx="3" class="a3"/><rect x="158" y="82" width="44" height="14" rx="3" class="a3"/><rect x="158" y="112" width="70" height="14" rx="3" class="a3"/><rect x="158" y="142" width="30" height="14" rx="3" class="a3"/><rect x="158" y="172" width="54" height="14" rx="3" class="a3"/>
+<path class="a5" d="M238 150l12-20 12 8 12-36 12 10 12-40"/>
+<path class="a5" d="M272 172h-16l8 8-8 8h16"/>
+<path d="M208 118v28l7-7 6 12 5-2.5-6-12h10z" fill="#f3f0e8" stroke="#08090b" stroke-width="1.5" stroke-linejoin="round"/>
+</svg></div>
+<h3>Excel makro ve raporlama</h3>
+<p>Elle doldurulan tabloları makroya çeviriyor, KPI ve bakım raporlarını tek tuşa indiriyoruz.</p>
+<div class="tags"><span>Excel</span><span>VBA</span><span>C#</span><span>KPI</span></div>
+</article>
+
+<article class="tile">
+<div class="art"><svg viewBox="0 0 320 210" aria-hidden="true">
+<path class="a2" d="M132 42V32L118 18H34M158 42V16M197 42V32L211 18H286M218 62H248L264 46H300M218 88H292M112 75H86L72 61H24M112 101H24M112 127H88L74 141V176M145 148V168L131 182H104M171 148V196"/>
+<path d="M26 18a4 4 0 1 0 8 0a4 4 0 1 0-8 0M154 12a4 4 0 1 0 8 0a4 4 0 1 0-8 0M286 18a4 4 0 1 0 8 0a4 4 0 1 0-8 0M300 46a4 4 0 1 0 8 0a4 4 0 1 0-8 0M292 88a4 4 0 1 0 8 0a4 4 0 1 0-8 0M16 61a4 4 0 1 0 8 0a4 4 0 1 0-8 0M16 101a4 4 0 1 0 8 0a4 4 0 1 0-8 0M70 180a4 4 0 1 0 8 0a4 4 0 1 0-8 0M96 182a4 4 0 1 0 8 0a4 4 0 1 0-8 0M167 200a4 4 0 1 0 8 0a4 4 0 1 0-8 0" fill="#14161b" stroke="#e2b65c" stroke-width="1.5"/>
+<path d="M132 42V50M132 140V148M145 42V50M145 140V148M158 42V50M158 140V148M171 42V50M171 140V148M184 42V50M184 140V148M197 42V50M197 140V148M112 62H120M210 62H218M112 75H120M210 75H218M112 88H120M210 88H218M112 101H120M210 101H218M112 114H120M210 114H218M112 127H120M210 127H218" stroke="#e2b65c" stroke-width="2.6" stroke-linecap="round"/>
+<rect x="120" y="50" width="90" height="90" rx="9" fill="url(#chipf)" stroke="url(#g)" stroke-width="1.4"/>
+<rect x="134" y="64" width="62" height="62" rx="6" class="a1"/>
+<circle cx="130" cy="60" r="2.5" class="a3"/>
+<circle cx="232" cy="152" r="46" fill="#5aa9ff" fill-opacity=".07" class="a5"/>
+<path class="a5" d="M232 108V128M232 176V196M188 152H208M256 152H276"/>
+<rect x="219" y="146" width="26" height="12" rx="3" class="a1"/>
+<circle cx="232" cy="152" r="7" fill="#f7dc95" class="gl"/>
+</svg></div>
+<h3>Elektronik onarım</h3>
+<p>Anakart onarımı, mikroskop altında lehim ve devre şemasından adım adım arıza tespiti.</p>
+<div class="tags"><span>Anakart</span><span>Mikro lehim</span><span>Şema analizi</span></div>
+</article>
+
+<article class="tile wide">
+<div class="art"><svg viewBox="0 0 460 210" aria-hidden="true">
+<circle cx="116" cy="30" r="16" class="a1"/><circle cx="116" cy="30" r="5" class="a1"/>
+<path class="a1" d="M116 46V94M30 101H210"/>
+<rect x="96" y="94" width="40" height="14" rx="3" fill="#1d1f25" stroke="rgba(255,255,255,.22)"/>
+<path d="M106 108H126V122L119 132H113L106 122Z" fill="#24262d" stroke="rgba(255,255,255,.25)"/>
+<rect x="60" y="186" width="100" height="4" rx="2" fill="#e2b65c" fill-opacity="0.160"/>
+<rect x="63" y="180" width="94" height="4" rx="2" fill="#e2b65c" fill-opacity="0.185"/>
+<rect x="66" y="174" width="88" height="4" rx="2" fill="#e2b65c" fill-opacity="0.210"/>
+<rect x="69" y="168" width="82" height="4" rx="2" fill="#e2b65c" fill-opacity="0.235"/>
+<rect x="72" y="162" width="76" height="4" rx="2" fill="#e2b65c" fill-opacity="0.260"/>
+<rect x="75" y="156" width="70" height="4" rx="2" fill="#e2b65c" fill-opacity="0.285"/>
+<rect x="78" y="150" width="64" height="4" rx="2" fill="#e2b65c" fill-opacity="0.310"/>
+<rect x="81" y="144" width="58" height="4" rx="2" fill="#e2b65c" fill-opacity="0.335"/>
+<rect x="84" y="138" width="52" height="4" rx="2" class="a8"/>
+<rect x="84" y="138" width="32" height="4" rx="2" class="a3 gl"/>
+<circle cx="116" cy="135" r="3.2" fill="#f7dc95" class="gl"/>
+<rect x="40" y="192" width="150" height="6" rx="2" class="a8"/>
+<path d="M300 20L395.3 75L352 100L256.7 45Z" fill="#e2b65c" fill-opacity=".1"/>
+<path d="M256.7 45L352 100V180L256.7 125Z" fill="#fff" fill-opacity=".04"/>
+<path d="M395.3 75V155L352 180V100Z" fill="#fff" fill-opacity=".02"/>
+<path class="a1 dash" d="M300 100L395.3 155M300 100L256.7 125M300 100V20"/>
+<path class="a2 gl" d="M300 20L395.3 75V155L352 180L256.7 125V45ZM256.7 45L352 100L395.3 75M352 100V180"/>
+<path class="a2" d="M256.7 60L352 115M304.3 87.5V152.5M296 108V120M312 116V128M294 76L314 87.5"/>
+<path class="a1" d="M252 45H234M252 125H234M240 49V121M256.7 125L246.7 142.3M352 180L342 197.3M250.7 140L342 192.7"/>
+<g class="tx" text-anchor="middle"><text transform="translate(228 85) rotate(-90)">720</text><text transform="translate(288 181) rotate(30)">600</text></g>
+</svg></div>
+<h3>Teknik tasarım ve 3D baskı</h3>
+<p>Mimari ve mobilya çizimi, levha kesim planı; ölçüye özel parçayı tasarlayıp TPU gibi esnek malzemelerle basıyoruz.</p>
+<div class="tags"><span>Mimari</span><span>Mobilya</span><span>Kesim planı</span><span>3D baskı</span></div>
+</article>
+
+</div>
+</div>
+</section>
+
+<section class="sec muhur" id="muhur">
+<div class="wrap mgrid">
+<div class="pwrap" aria-hidden="true">
+<div class="phone"><div class="screen">
+<div class="sbar"><span>09:41</span><i class="island"></i><span>%82</span></div>
+<div class="appname"><svg class="i" viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z"/></svg>Mühür</div>
+<svg class="emblem" viewBox="0 0 120 120">
+<circle cx="60" cy="60" r="56" fill="none" stroke="url(#g)" stroke-width="2"/>
+<path d="M108.90 60.00a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0M108.14 68.68a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0M105.88 77.10a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0M102.20 85.00a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0M97.20 92.14a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0M91.04 98.30a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0M83.90 103.30a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0M76.00 106.98a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0M67.58 109.24a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0M58.90 110.00a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0M50.22 109.24a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0M41.80 106.98a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0M33.90 103.30a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0M26.76 98.30a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0M20.60 92.14a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0M15.60 85.00a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0M11.92 77.10a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0M9.66 68.68a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0M8.90 60.00a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0M9.66 51.32a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0M11.92 42.90a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0M15.60 35.00a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0M20.60 27.86a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0M26.76 21.70a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0M33.90 16.70a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0M41.80 13.02a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0M50.22 10.76a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0M58.90 10.00a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0M67.58 10.76a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0M76.00 13.02a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0M83.90 16.70a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0M91.04 21.70a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0M97.20 27.86a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0M102.20 35.00a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0M105.88 42.90a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0M108.14 51.32a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0" fill="#e2b65c" fill-opacity=".7"/>
+<circle cx="60" cy="60" r="42" fill="#e2b65c" fill-opacity=".07" stroke="url(#g)" stroke-opacity=".7"/>
+<path d="M49 57v-7a11 11 0 0 1 22 0v7" fill="none" stroke="url(#g)" stroke-width="5"/>
+<rect x="42" y="55" width="36" height="28" rx="5" fill="url(#g)" filter="url(#glow)"/>
+<circle cx="60" cy="66" r="4" fill="#0b0c0f"/><rect x="58" y="68" width="4" height="8" rx="1.5" fill="#0b0c0f"/>
+</svg>
+<h4>Kasanız kilitli</h4>
+<p>Açmak için parmak izinizi kullanın</p>
+<div class="fp"><svg class="i" viewBox="0 0 24 24"><path d="M12 11v3c0 2-.5 3.8-1.5 5.5M8.5 9.5A4 4 0 0 1 16 11v3c0 1.3-.2 2.6-.6 3.8M5.5 13v-2a6.5 6.5 0 0 1 11.9-3.6M19 13.5c0 2-.4 4-1 5.6M7.6 16.5c-.3 1-.7 2-1.2 2.8"/></svg></div>
+<div class="pin">PIN ile aç</div>
+</div></div>
+</div>
+<div class="mtext">
+<span class="pill"><i></i>Kapalı testte, yakında Google Play'de</span>
+<h2>Mühür</h2>
+<p class="lead">Parolalarınız, kart ve belge bilgileriniz telefonunuzda şifreli bir kasada. Uygulamanın internet izni yok; hiçbir kayıt cihazınızdan çıkmaz.</p>
+<ul class="feats">
+<li><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01M3 3l18 18"/></svg></span><div><b>İnternet izni yok</b><span>Kayıtlar cihazdan hiç çıkmaz</span></div></li>
+<li><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 11v3c0 2-.5 3.8-1.5 5.5M8.5 9.5A4 4 0 0 1 16 11v3c0 1.3-.2 2.6-.6 3.8M5.5 13v-2a6.5 6.5 0 0 1 11.9-3.6M19 13.5c0 2-.4 4-1 5.6"/></svg></span><div><b>Biyometrik kilit</b><span>Parmak izi veya yüz ile açılır</span></div></li>
+<li><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg></span><div><b>Kamerayla tarama</b><span>Alanları yazmadan doldurun</span></div></li>
+<li><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9M12 3c-2.5 2.5-3.5 5.5-3.5 9s1 6.5 3.5 9"/></svg></span><div><b>18 dil</b><span>Türkçe dahil</span></div></li>
+</ul>
+<div class="plans">
+<div class="plan"><small>Ücretsiz</small><strong>0 ₺</strong><p>Kategori başına 3 kayıt, toplam 3 tarama</p></div>
+<div class="plan"><small>Pro aylık</small><strong>24 ₺<em>/ay</em></strong><p>Kayıt ve tarama sınırı kalkar</p></div>
+<div class="plan best"><span class="badge">%31 avantajlı</span><small>Pro yıllık</small><strong>199 ₺<em>/yıl</em></strong><p>Aylığa göre yılda 89 ₺ daha az</p></div>
+</div>
+<p class="fine"><span>14 gün ücretsiz Pro deneme, kart gerekmez.</span><a href="https://uekdesigner.github.io/legal/muhur/">Gizlilik politikası</a><a href="https://uekdesigner.github.io/legal/muhur/terms/">Kullanım koşulları</a></p>
+</div>
+</div>
+</section>
+
+<section class="sec" id="uygulamalar">
+<div class="wrap">
+<div class="shead">
+<h2>Diğer uygulamalarımız</h2>
+<p>Mühür'ün yanında mimari çizim ve atölyede kesim planı için geliştirdiğimiz iki uygulama.</p>
+</div>
+<div class="duo">
+<article class="tile">
+<div class="art"><svg viewBox="0 0 460 230" aria-hidden="true">
+<path class="a1" d="M60 30V12M400 30V12M60 18H400"/>
+<text class="tx tb" x="230" y="23" text-anchor="middle">8,40 m</text>
+<path class="a5" d="M100 30H180M100 38H180M396 150V190M404 150V190M270 202H360M270 210H360"/>
+<path class="a1" d="M80 176h100v20H80zM80 176v-8h100v8M130 102a18 18 0 1 0 .1 0M240 40h150v16H240zM346 140h46v58h-46zM346 156h46M230 120A30 30 0 0 1 260 150M230 150H260M310 118A30 30 0 0 0 340 148M340 118V148"/>
+<path class="a2 gl" style="stroke-width:5" d="M60 34H400V206H60Z"/>
+<path class="a2" style="stroke-width:3.5" d="M230 34V120M230 150V206M230 118H310M340 118H400"/>
+<g class="tx" text-anchor="middle"><text x="150" y="78">Salon</text><text x="300" y="94">Mutfak</text><text x="286" y="172">Yatak odası</text></g>
+</svg></div>
+<h3>WinDesign Craft Pro</h3>
+<p>Mimari tasarım uygulaması. Sürüm 1.0.</p>
+<div class="tags"><span>Mimari</span><span>Kat planı</span><span>Android</span></div>
+</article>
+<article class="tile">
+<div class="art"><svg viewBox="0 0 460 230" aria-hidden="true">
+<rect x="30" y="20" width="400" height="190" rx="4" class="a4"/>
+<path class="pt" d="M34 24h170v88H34zM208 24h124v88H208zM336 24h90v120h-90zM34 116h112v90H34zM150 116h182v90H150z"/>
+<rect x="336" y="148" width="90" height="58" fill="url(#hatch)" stroke="#5aa9ff" stroke-opacity=".5"/>
+<g class="tx" text-anchor="middle"><text x="119" y="72">1700 × 880</text><text x="270" y="72">1240 × 880</text><text x="381" y="88">900 × 1200</text><text x="90" y="165">1120 × 900</text><text x="241" y="165">1820 × 900</text><text x="381" y="182" style="fill:#9cc9ff">Fire</text></g>
+</svg></div>
+<h3>MobCAD</h3>
+<p>Endüstriyel ahşap kesim planlayıcı. Parçaları levhaya yerleştirir, kesim düzenini ve fireyi gösterir.</p>
+<div class="tags"><span>Ahşap kesim</span><span>Levha yerleşimi</span><span>Fire hesabı</span></div>
+</article>
+</div>
+</div>
+</section>
+
+<section class="sec" id="sistemler">
+<div class="wrap">
+<div class="shead">
+<h2>İşletmenize özel yazılım</h2>
+<p>Hazır program iş akışınıza uymuyorsa, akışınıza uyan programı yazıyoruz. Bugüne kadar geliştirdiklerimizden bazıları:</p>
+</div>
+<ul class="sys">
+<li class="tile"><span class="sico"><svg class="i" viewBox="0 0 24 24"><path d="M3 21h18M5 21V11l5 3v-3l5 3V8l4-2v15"/></svg></span><h3>Fabrika takip</h3><p>Personel devamı, üretim ve hurda kaydı, etiket ve palet, kamyon sevkiyatı, prim hesabı.</p></li>
+<li class="tile"><span class="sico"><svg class="i" viewBox="0 0 24 24"><path d="M9 3h6v3H9zM8 4.5H5V21h14V4.5h-3M8 11h8M8 15h5"/></svg></span><h3>Sipariş talep</h3><p>Personel talep açar, yönetici siparişi ve termini girer, depo ürünün ulaştığını işaretler.</p></li>
+<li class="tile"><span class="sico"><svg class="i" viewBox="0 0 24 24"><path d="M6 21V3l13 4H6M15 7v5M13 12h4v3h-4zM3 21h8"/></svg></span><h3>Şantiye maliyet</h3><p>Şantiye, bina ve daire bazında maliyet takibi.</p></li>
+<li class="tile"><span class="sico"><svg class="i" viewBox="0 0 24 24"><path d="M3 20h18M6 16v-4M11 16V9M16 16v-6M15 6l3-3 3 3M18 3v6"/></svg></span><h3>Satış ve prim takibi</h3><p>Ürün ve ek garanti satışları, personel primi ve hakediş hesabı.</p></li>
+<li class="tile"><span class="sico"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16v15H4zM4 10h16M9 3v4M15 3v4M8 14h3v3H8z"/></svg></span><h3>Randevu sistemi</h3><p>Müşteri boş saati seçer, işletmenin telefonuna bildirim gelir.</p></li>
+<li class="tile"><span class="sico"><svg class="i" viewBox="0 0 24 24"><path d="M3 7h15a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7Zm0 0 2-3h12v3M16 14h2"/></svg></span><h3>Aile bütçesi</h3><p>Kişi başına cüzdan, ortak cüzdan, gelir ve gider takibi.</p></li>
+</ul>
+</div>
+</section>
+
+<section class="sec" id="surec">
+<div class="wrap">
+<div class="shead">
+<h2>Nasıl çalışıyoruz</h2>
+<p>Başlamadan önce ne alacağınızı, ne zaman ve kaça alacağınızı bilirsiniz.</p>
+</div>
+<ol class="steps">
+<li><span class="n">1</span><h3>Dinliyoruz</h3><p>İşinizi ve bugün nasıl yürüdüğünü konuşur, nerede zaman kaybettiğinizi birlikte buluruz.</p></li>
+<li><span class="n">2</span><h3>Taslak ve teklif</h3><p>Ekran taslakları, kapsam, süre ve fiyat netleşir.</p></li>
+<li><span class="n">3</span><h3>Geliştiriyoruz</h3><p>Ara sürümleri deneyerek ilerlersiniz; geri bildiriminiz bir sonraki sürüme girer.</p></li>
+<li><span class="n">4</span><h3>Teslim ve destek</h3><p>Kurulumu yapar, kullanımı anlatırız. Güncellemeler sonrasında da sürer.</p></li>
+</ol>
+</div>
+</section>
+
+<section class="sec" id="iletisim">
+<div class="wrap">
+<div class="cpanel">
+<div class="cl">
+<h2>Projenizi konuşalım.</h2>
+<p>Ne yapmak istediğinizi birkaç cümleyle yazın. Mesajınız doğrudan WhatsApp'ımıza düşer; size uygun çözümü ve fiyatı birlikte çıkaralım.</p>
+<a class="bigphone gold-text" href="tel:+905438723926">0543 872 39 26</a>
+<small>Telefon ve WhatsApp</small>
+<div class="cta"><a class="btn ghost" href="tel:+905438723926">Hemen arayın</a><a class="btn ghost" href="https://github.com/uekdesigner">GitHub</a></div>
+</div>
+<form class="cf" id="cf" novalidate>
+<label for="cf-ad">Adınız</label>
+<input type="text" id="cf-ad" name="ad" autocomplete="name" placeholder="Ad Soyad">
+<fieldset>
+<legend>Konu</legend>
+<div class="chips">
+<label><input type="radio" name="konu" value="Uygulama geliştirme" checked><span>Uygulama</span></label>
+<label><input type="radio" name="konu" value="Excel makro"><span>Excel makro</span></label>
+<label><input type="radio" name="konu" value="Elektronik onarım"><span>Elektronik onarım</span></label>
+<label><input type="radio" name="konu" value="Tasarım ve 3D baskı"><span>Tasarım ve 3D baskı</span></label>
+<label><input type="radio" name="konu" value="Diğer"><span>Diğer</span></label>
+</div>
+</fieldset>
+<label for="cf-msg">Mesajınız</label>
+<textarea id="cf-msg" name="msg" rows="4" placeholder="Örneğin: Depodaki stok takibini Excel'den telefona taşımak istiyoruz."></textarea>
+<a class="btn gold" id="cf-send" href="https://wa.me/905438723926" target="_blank" rel="noopener">WhatsApp ile gönder</a>
+<p class="hint">WhatsApp açılır, mesajınız hazır gelir; siz gönderirsiniz.</p>
+</form>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="foot">
+<div class="wrap fgrid">
+<div><a class="brand" href="#top"><img class="logo" src="assets/logo.webp" alt="" width="66" height="56">UEK Designer</a><p>Yazılım, donanım ve tasarımda uçtan uca çözümler. Düzce.</p></div>
+<nav aria-label="Site"><h4>Site</h4><a href="#hizmetler">Hizmetler</a><a href="#muhur">Mühür</a><a href="#uygulamalar">Uygulamalar</a><a href="#sistemler">Sistemler</a><a href="#iletisim">İletişim</a></nav>
+<nav aria-label="Yasal"><h4>Yasal ve bağlantılar</h4><a href="https://uekdesigner.github.io/legal/muhur/">Mühür gizlilik politikası</a><a href="https://uekdesigner.github.io/legal/muhur/terms/">Mühür kullanım koşulları</a><a href="https://github.com/uekdesigner">GitHub</a></nav>
+</div>
+<div class="wrap fbot"><span>© 2026 UEK Designer</span><span>Bu site çerez kullanmaz.</span></div>
+</footer>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>
