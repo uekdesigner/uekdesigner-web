@@ -175,3 +175,12 @@ hero.addEventListener('pointermove', e => {
 });
 hero.addEventListener('pointerleave', () => { mouse.on = false; if (reduce.matches) draw(0); });
 }
+
+/* Mühür tanıtım galerisi */
+{
+const track = document.getElementById('gal');
+if (track) document.querySelectorAll('.gal-btn').forEach(b => b.addEventListener('click', () => {
+  const step = track.querySelector('li').getBoundingClientRect().width + 12;
+  track.scrollBy({ left: step * Number(b.dataset.dir), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+}));
+}

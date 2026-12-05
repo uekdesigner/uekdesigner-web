@@ -146,7 +146,7 @@ h3{font-size:21px;line-height:1.25;font-weight:650;letter-spacing:-.015em}
 
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .duo .art{height:230px}
-.sys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;list-style:none;margin:0;padding:0}
+.sys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;list-style:none;margin:0;padding:0}
 .sys .tile{padding:24px}
 .sico{display:grid;place-items:center;width:48px;height:48px;margin-bottom:20px;border:1px solid rgba(226,182,92,.3);border-radius:14px;background:rgba(226,182,92,.08);color:var(--gold)}
 .sico svg{width:24px;height:24px}
@@ -290,3 +290,34 @@ h3{font-size:21px;line-height:1.25;font-weight:650;letter-spacing:-.015em}
 .how,.sg,.cmp{grid-template-columns:minmax(0,1fr)}
 .faq summary{font-size:17px}
 }
+
+/* Uygulamalar paneli: Mühür + WinDesign Craft Pro */
+.apps2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.app2{gap:0}
+.a2-id{display:flex;align-items:center;gap:14px}
+.a2-id h3{font-size:clamp(24px,2.4vw,30px);line-height:1.1;letter-spacing:-.02em}
+.a2-id small{display:block;margin-top:2px;color:var(--mute);font-size:14px}
+.a2-logo{flex:none;display:grid;place-items:center;width:60px;height:60px}
+.a2-logo img{width:60px;height:60px;filter:drop-shadow(0 6px 18px rgba(0,0,0,.6))}
+.a2-logo.ic{border:1px solid rgba(226,182,92,.4);border-radius:16px;background:rgba(226,182,92,.08);color:var(--gold)}
+.a2-logo.ic svg{width:28px;height:28px}
+.a2-st{margin-left:auto;align-self:flex-start;padding:4px 12px;border:1px solid rgba(90,169,255,.35);border-radius:999px;background:rgba(90,169,255,.08);color:#c3e0ff;font-size:13px;font-weight:500;white-space:nowrap}
+.app2 .a2-lead{margin-top:18px;color:var(--mute)}
+.app2 .mp-feats{margin:18px 0 22px}
+.gal{position:relative;margin:0 -28px}
+.gal-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;list-style:none;margin:0;padding:4px 28px 14px;scroll-padding-inline:28px;scrollbar-width:thin;scrollbar-color:rgba(226,182,92,.4) transparent}
+.gal-track li{flex:none;width:clamp(170px,40%,212px);scroll-snap-align:start}
+.gal-track img{display:block;width:100%;height:auto;border-radius:16px;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 16px 30px -18px rgba(0,0,0,.9)}
+.gal-track:focus-visible{outline-offset:-2px}
+.gal-nav{display:flex;justify-content:flex-end;gap:8px;padding:2px 28px 0}
+.gal-btn{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line2);border-radius:50%;background:rgba(255,255,255,.03);color:var(--ink);cursor:pointer}
+.gal-btn:hover{background:rgba(255,255,255,.08);border-color:rgba(226,182,92,.5)}
+.gal-btn svg{width:20px;height:20px}
+.a2-art{display:grid;place-items:center;flex:1;min-height:300px;padding:6px 0;border-radius:16px;background:radial-gradient(80% 80% at 50% 60%,rgba(226,182,92,.08),transparent 70%)}
+.a2-art svg{width:auto;height:100%;max-height:420px;max-width:100%}
+.a2-cta{margin-top:22px;padding-top:4px}
+.float .ic.seal{background:none;box-shadow:none}
+.float .ic.seal img{width:42px;height:42px}
+.mh-seal{display:block;width:88px;height:88px;margin-bottom:18px;filter:drop-shadow(0 10px 28px rgba(0,0,0,.6)) drop-shadow(0 0 30px rgba(180,40,30,.25))}
+@media(max-width:900px){.apps2{grid-template-columns:minmax(0,1fr)}.a2-art{min-height:260px}.a2-art svg{max-height:340px}}
+@media(max-width:640px){.a2-id{flex-wrap:wrap}.a2-st{order:3;margin-left:74px;margin-top:-6px}.gal{margin:0 -22px}.gal-track{padding-inline:22px;scroll-padding-inline:22px}.gal-nav{padding-inline:22px}}
