@@ -1,0 +1,82 @@
+diff --git a/assets/site.css b/assets/site.css
+index 2d53f81..f4233b1 100644
+--- a/assets/site.css
++++ b/assets/site.css
+@@ -163,6 +163,7 @@ h3{font-size:21px;line-height:1.25;font-weight:650;letter-spacing:-.015em}
+ .cl p{max-width:42ch;margin-top:16px;color:var(--mute)}
+ .bigphone{display:inline-block;margin:34px 0 6px;font-size:clamp(32px,4vw,50px);font-weight:300;letter-spacing:-.03em;text-decoration:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+ .cl small{display:block;margin-bottom:24px;color:var(--mute);font-size:14px}
++.cl small a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+ .cf{display:grid;gap:8px;align-content:start}
+ .cf>label,.cf legend{color:var(--mute);font-size:14px;font-weight:500}
+ .cf input[type=text],.cf textarea{width:100%;min-height:52px;padding:14px 16px;margin-bottom:8px;border:1px solid var(--line2);border-radius:14px;background:rgba(0,0,0,.35);color:var(--ink);font:inherit;font-size:16px}
+diff --git a/en/index.html b/en/index.html
+index b2501f3..d2e2225 100644
+--- a/en/index.html
++++ b/en/index.html
+@@ -260,7 +260,7 @@
+ <h2>Let's talk about your project.</h2>
+ <p>Describe what you want to do in a few sentences. Your message comes straight to our WhatsApp; we'll work out the right solution and price together.</p>
+ <a class="bigphone gold-text" href="tel:+905438723926">0543 872 39 26</a>
+-<small>Phone and WhatsApp</small>
++<small>Phone and WhatsApp · <a href="mailto:info@uekdesigner.com">info@uekdesigner.com</a></small>
+ <div class="cta"><a class="btn ghost" href="tel:+905438723926">Call now</a><a class="btn ghost" href="https://github.com/uekdesigner">GitHub</a></div>
+ </div>
+ <form class="cf" id="cf" novalidate>
+diff --git a/en/muhur/index.html b/en/muhur/index.html
+index 778a02a..ff21b5f 100644
+--- a/en/muhur/index.html
++++ b/en/muhur/index.html
+@@ -84,7 +84,7 @@
+ <div class="sg">
+ <article class="tile"><span class="sico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5zM12 15v2"/></svg></span><h3>Data is encrypted on the device</h3><p>Your entries stay in the encrypted vault on your phone. There is no copy anywhere else.</p></article>
+ <article class="tile"><span class="sico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01M3 3l18 18"/></svg></span><h3>No internet permission</h3><p>The app cannot connect to the internet, so your entries cannot leave the device.</p></article>
+-<article class="tile"><span class="sico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 10a4 4 0 1 0-1.2 2.8L21 21M17 18l2-2"/></svg></span><h3>The master password cannot be recovered</h3><p>If you forget it, nobody can open the vault, not even us. Write the password down and back up regularly; Mühür reminds you on the home screen when your backup is old.</p></article>
++<article class="tile"><span class="sico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 10a4 4 0 1 0-1.2 2.8L21 21M17 18l2-2"/></svg></span><h3>The master password cannot be reset</h3><p>If you forget it, we cannot open the vault. If you added a trusted contact beforehand, you can recover it offline by meeting side by side; if not, there is no way to recover it. Write the password down and back up regularly; Mühür reminds you on the home screen when your backup is old.</p></article>
+ </div>
+ <p class="note"><b>Note:</b> The .xlsx file created by Export to Excel is not encrypted. Keep it somewhere safe.</p>
+ </div>
+@@ -120,7 +120,7 @@
+ <section class="sec tight" id="sss">
+ <div class="wrap">
+ <div class="shead"><h2>Frequently asked questions</h2></div>
+-<div class="faq"><details><summary>Does it work without internet?</summary><p>Yes. Mühür has no internet permission, so it always works offline.</p></details><details><summary>What if I forget my master password?</summary><p>The master password cannot be recovered. Neither we nor anyone else can open the vault. Write the password down somewhere safe and back up regularly.</p></details><details><summary>What happens to my entries if I change phones?</summary><p>Use Create backup on the old phone and Restore on the new one. Restoring adds the entries from the backup without deleting existing ones.</p></details><details><summary>Can I get a deleted entry back?</summary><p>Deleted entries go to the trash first. How long the trash keeps them is set in the Security tab; the default is 30 days.</p></details><details><summary>Can I move my entries to another app?</summary><p>Yes. With Pro you can import from Google Password Manager, Samsung Pass, Bitwarden, Proton Pass, 1Password and KeePass, and export as encrypted KeePass (.kdbx) or CSV.</p></details><details><summary>Do I have to upgrade to Pro after the trial?</summary><p>No. You can keep using the free version; the category and scan limits then apply.</p></details><details><summary>Which languages?</summary><p>18 languages, including English and Turkish.</p></details></div>
++<div class="faq"><details><summary>Does it work without internet?</summary><p>Yes. Mühür has no internet permission, so it always works offline.</p></details><details><summary>What if I forget my master password?</summary><p>We cannot reset the master password. The only way is a trusted contact you added beforehand: the two phones are brought side by side, the process works offline, and the trusted contact cannot open the vault on their own. If you haven't added a trusted contact, there is no way to recover it; write the password down somewhere safe and back up regularly.</p></details><details><summary>What happens to my entries if I change phones?</summary><p>Use Create backup on the old phone and Restore on the new one. Restoring adds the entries from the backup without deleting existing ones.</p></details><details><summary>Can I get a deleted entry back?</summary><p>Deleted entries go to the trash first. How long the trash keeps them is set in the Security tab; the default is 30 days.</p></details><details><summary>Can I move my entries to another app?</summary><p>Yes. With Pro you can import from Google Password Manager, Samsung Pass, Bitwarden, Proton Pass, 1Password and KeePass, and export as encrypted KeePass (.kdbx) or CSV.</p></details><details><summary>Do I have to upgrade to Pro after the trial?</summary><p>No. You can keep using the free version; the category and scan limits then apply.</p></details><details><summary>Which languages?</summary><p>18 languages, including English and Turkish.</p></details></div>
+ </div>
+ </section>
+ </main>
+diff --git a/index.html b/index.html
+index 77fe5c7..f2e55ef 100644
+--- a/index.html
++++ b/index.html
+@@ -260,7 +260,7 @@
+ <h2>Projenizi konuşalım.</h2>
+ <p>Ne yapmak istediğinizi birkaç cümleyle yazın. Mesajınız doğrudan WhatsApp'ımıza düşer; size uygun çözümü ve fiyatı birlikte çıkaralım.</p>
+ <a class="bigphone gold-text" href="tel:+905438723926">0543 872 39 26</a>
+-<small>Telefon ve WhatsApp</small>
++<small>Telefon ve WhatsApp · <a href="mailto:info@uekdesigner.com">info@uekdesigner.com</a></small>
+ <div class="cta"><a class="btn ghost" href="tel:+905438723926">Hemen arayın</a><a class="btn ghost" href="https://github.com/uekdesigner">GitHub</a></div>
+ </div>
+ <form class="cf" id="cf" novalidate>
+diff --git a/muhur/index.html b/muhur/index.html
+index 50e682e..62fb87f 100644
+--- a/muhur/index.html
++++ b/muhur/index.html
+@@ -84,7 +84,7 @@
+ <div class="sg">
+ <article class="tile"><span class="sico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5zM12 15v2"/></svg></span><h3>Veriler cihazda şifrelenir</h3><p>Kayıtlarınız telefonunuzdaki şifreli kasada durur. Başka bir yerde kopyası yoktur.</p></article>
+ <article class="tile"><span class="sico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01M3 3l18 18"/></svg></span><h3>İnternet izni yok</h3><p>Uygulama internete bağlanamaz; bu yüzden kayıtlarınız cihazdan dışarı çıkamaz.</p></article>
+-<article class="tile"><span class="sico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 10a4 4 0 1 0-1.2 2.8L21 21M17 18l2-2"/></svg></span><h3>Ana parola kurtarılamaz</h3><p>Unutursanız kasayı kimse açamaz, biz de. Parolayı not edin ve düzenli yedek alın; Mühür eski yedeği ana ekranda hatırlatır.</p></article>
++<article class="tile"><span class="sico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 10a4 4 0 1 0-1.2 2.8L21 21M17 18l2-2"/></svg></span><h3>Ana parola sıfırlanamaz</h3><p>Unutursanız biz kasayı açamayız. Önceden güvenilir kişi eklediyseniz, onunla yan yana gelerek internetsiz kurtarabilirsiniz; eklemediyseniz kurtarma yolu yoktur. Parolayı not edin ve düzenli yedek alın; Mühür eski yedeği ana ekranda hatırlatır.</p></article>
+ </div>
+ <p class="note"><b>Not:</b> Excel'e aktar ile oluşan .xlsx dosyası şifresizdir. Dosyayı güvenli bir yerde saklayın.</p>
+ </div>
+@@ -120,7 +120,7 @@
+ <section class="sec tight" id="sss">
+ <div class="wrap">
+ <div class="shead"><h2>Sık sorulan sorular</h2></div>
+-<div class="faq"><details><summary>İnternet olmadan çalışır mı?</summary><p>Evet. Mühür'ün internet izni yok, bu yüzden her zaman çevrimdışı çalışır.</p></details><details><summary>Ana parolamı unutursam ne olur?</summary><p>Ana parola kurtarılamaz. Kasayı ne biz ne başkası açabilir. Parolayı güvenli bir yere not edin ve düzenli yedek alın.</p></details><details><summary>Telefon değiştirirsem kayıtlarım ne olur?</summary><p>Eski telefonda Yedek oluştur'u kullanın, yeni telefonda Geri yükle'yi seçin. Geri yükleme, mevcut kayıtları silmeden yedekteki kayıtları ekler.</p></details><details><summary>Sildiğim kayıt geri gelir mi?</summary><p>Silinen kayıtlar önce çöp kutusuna gider. Çöpte saklama süresi Güvenlik sekmesinden ayarlanır; varsayılan 30 gündür.</p></details><details><summary>Kayıtlarımı başka uygulamaya taşıyabilir miyim?</summary><p>Evet. Pro ile Google Şifre Yöneticisi, Samsung Pass, Bitwarden, Proton Pass, 1Password ve KeePass'tan içe aktarabilir; şifreli KeePass (.kdbx) veya CSV olarak dışa aktarabilirsiniz.</p></details><details><summary>Deneme bittikten sonra Pro'ya geçmek zorunda mıyım?</summary><p>Hayır. Ücretsiz sürümü kullanmaya devam edebilirsiniz; kategori ve tarama sınırları geçerli olur.</p></details><details><summary>Hangi dillerde?</summary><p>18 dilde, Türkçe dahil.</p></details></div>
++<div class="faq"><details><summary>İnternet olmadan çalışır mı?</summary><p>Evet. Mühür'ün internet izni yok, bu yüzden her zaman çevrimdışı çalışır.</p></details><details><summary>Ana parolamı unutursam ne olur?</summary><p>Ana parolayı biz sıfırlayamayız. Tek yol, önceden eklediğiniz güvenilir kişidir: iki telefon yan yana gelir, işlem internetsiz yapılır ve güvenilir kişi kasayı tek başına açamaz. Güvenilir kişi eklemediyseniz kurtarma yolu yoktur; parolayı güvenli bir yere not edin ve düzenli yedek alın.</p></details><details><summary>Telefon değiştirirsem kayıtlarım ne olur?</summary><p>Eski telefonda Yedek oluştur'u kullanın, yeni telefonda Geri yükle'yi seçin. Geri yükleme, mevcut kayıtları silmeden yedekteki kayıtları ekler.</p></details><details><summary>Sildiğim kayıt geri gelir mi?</summary><p>Silinen kayıtlar önce çöp kutusuna gider. Çöpte saklama süresi Güvenlik sekmesinden ayarlanır; varsayılan 30 gündür.</p></details><details><summary>Kayıtlarımı başka uygulamaya taşıyabilir miyim?</summary><p>Evet. Pro ile Google Şifre Yöneticisi, Samsung Pass, Bitwarden, Proton Pass, 1Password ve KeePass'tan içe aktarabilir; şifreli KeePass (.kdbx) veya CSV olarak dışa aktarabilirsiniz.</p></details><details><summary>Deneme bittikten sonra Pro'ya geçmek zorunda mıyım?</summary><p>Hayır. Ücretsiz sürümü kullanmaya devam edebilirsiniz; kategori ve tarama sınırları geçerli olur.</p></details><details><summary>Hangi dillerde?</summary><p>18 dilde, Türkçe dahil.</p></details></div>
+ </div>
+ </section>
+ </main>
