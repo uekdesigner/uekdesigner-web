@@ -359,3 +359,21 @@ h3{font-size:21px;line-height:1.25;font-weight:650;letter-spacing:-.015em}
 .gz.gz-shot{align-items:center}
 .gz.gz-shot p{margin-top:16px}
 @media(max-width:900px){.feat2{grid-template-columns:minmax(0,1fr)}.mh-shot img{width:min(460px,100%)}}
+
+/* Dil seçimi */
+.lang{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 12px;border:1px solid var(--line2);border-radius:999px;color:var(--ink);font-size:14px;font-weight:650;letter-spacing:.02em;text-decoration:none}
+.lang:hover{border-color:rgba(226,182,92,.6);color:var(--hi)}
+
+/* Girişteki Mühür reklam paneli */
+.promo{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:14px;max-width:100%;margin-bottom:28px;padding:9px 0 9px 9px;border:1px solid rgba(226,182,92,.45);border-radius:20px;background:linear-gradient(120deg,rgba(226,182,92,.16),rgba(14,15,19,.88) 55%);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 18px 40px -26px rgba(226,182,92,.7);color:var(--ink);text-decoration:none;transition:border-color .2s}
+.promo:hover{border-color:rgba(247,220,149,.85)}
+.promo-seal{flex:none;width:52px;height:52px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6))}
+.promo-t{display:grid;gap:1px;line-height:1.3}
+.promo-t b{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:700}
+.promo-t em{padding:1px 9px;border-radius:999px;background:var(--goldg);color:#17130a;font-size:13px;font-style:normal;font-weight:750}
+.promo-t small{color:var(--mute);font-size:13px}
+.promo-gp{display:flex;align-items:center;gap:7px;margin-top:3px;color:var(--hi);font-size:13px;font-weight:600;white-space:nowrap}
+.promo-gp i{width:7px;height:7px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 3px rgba(90,169,255,.22)}
+.promo-gp img{display:block;height:28px;width:auto}
+.promo-shot{flex:none;align-self:flex-start;width:58px;height:auto;margin:2px 14px -60px 6px;transform:rotate(7deg);filter:drop-shadow(0 10px 18px rgba(0,0,0,.7))}
+@media(max-width:400px){.promo-shot{display:none}.promo{padding-right:16px}}

@@ -7,9 +7,10 @@ const update = () => {
   const ad = form.elements.ad.value.trim();
   const konu = (form.querySelector('input[name=konu]:checked') || {}).value || '';
   const msg = form.elements.msg.value.trim();
-  const lines = ['Merhaba, UEK Designer sitesinden yazıyorum.'];
-  if (ad) lines.push('Ad: ' + ad);
-  if (konu) lines.push('Konu: ' + konu);
+  const en = document.documentElement.lang === 'en';
+  const lines = [en ? 'Hello, I am writing from the UEK Designer website.' : 'Merhaba, UEK Designer sitesinden yazıyorum.'];
+  if (ad) lines.push((en ? 'Name: ' : 'Ad: ') + ad);
+  if (konu) lines.push((en ? 'Topic: ' : 'Konu: ') + konu);
   if (msg) lines.push('', msg);
   send.href = WA + '?text=' + encodeURIComponent(lines.join('\n'));
 };
