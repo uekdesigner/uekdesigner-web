@@ -321,3 +321,41 @@ h3{font-size:21px;line-height:1.25;font-weight:650;letter-spacing:-.015em}
 .mh-seal{display:block;width:88px;height:88px;margin-bottom:18px;filter:drop-shadow(0 10px 28px rgba(0,0,0,.6)) drop-shadow(0 0 30px rgba(180,40,30,.25))}
 @media(max-width:900px){.apps2{grid-template-columns:minmax(0,1fr)}.a2-art{min-height:260px}.a2-art svg{max-height:340px}}
 @media(max-width:640px){.a2-id{flex-wrap:wrap}.a2-st{order:3;margin-left:74px;margin-top:-6px}.gal{margin:0 -22px}.gal-track{padding-inline:22px;scroll-padding-inline:22px}.gal-nav{padding-inline:22px}}
+
+/* Uygulamalar açılır menüsü */
+.dd{position:relative}
+.dd-btn{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px 0 14px;border:0;border-radius:999px;background:none;color:var(--mute);font:inherit;font-size:15px;font-weight:500;cursor:pointer}
+.dd-btn svg{width:16px;height:16px;transition:transform .2s}
+.dd-btn:hover,.dd.open .dd-btn{color:var(--ink);background:rgba(255,255,255,.06)}
+.dd.open .dd-btn svg{transform:rotate(180deg)}
+.dd-menu{position:absolute;top:calc(100% + 12px);left:50%;z-index:5;display:none;min-width:310px;padding:8px;transform:translateX(-50%);border:1px solid var(--line2);border-radius:18px;background:rgba(14,15,19,.97);box-shadow:0 24px 50px -20px rgba(0,0,0,.9)}
+.dd-menu::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
+.dd.open .dd-menu{display:grid;gap:2px}
+.menu .dd-menu a{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 12px;border-radius:12px;color:var(--ink);font-size:15px}
+.menu .dd-menu a:hover{background:rgba(255,255,255,.06)}
+.dd-menu img{width:36px;height:36px;flex:none}
+.dd-ic{display:grid;place-items:center;width:36px;height:36px;flex:none;border:1px solid rgba(226,182,92,.4);border-radius:10px;background:rgba(226,182,92,.08);color:var(--gold)}
+.dd-ic svg{width:18px;height:18px}
+.dd-menu b{display:block;font-weight:650;line-height:1.3}
+.dd-menu small{display:block;color:var(--mute);font-size:13px;line-height:1.3}
+@media(hover:hover) and (min-width:901px){.dd:hover .dd-menu{display:grid;gap:2px}.dd:hover .dd-btn{color:var(--ink);background:rgba(255,255,255,.06)}.dd:hover .dd-btn svg{transform:rotate(180deg)}}
+@media(max-width:900px){.dd-btn{width:100%;font-size:17px;border-radius:14px}.dd-menu{position:static;min-width:0;padding:0 0 6px 10px;transform:none;border:0;background:none;box-shadow:none}.dd-menu::before{display:none}}
+
+/* Mühür sayfası: çerçeveli ekran görüntüleri */
+.mh-shot{display:grid;place-items:center}
+.mh-shot img{display:block;width:min(560px,100%);height:auto;filter:drop-shadow(0 30px 60px rgba(0,0,0,.7)) drop-shadow(0 0 80px rgba(226,182,92,.18))}
+.hshot.fr{padding:22px 16px 0}
+.hshot.fr img{width:min(200px,100%);border:0;border-radius:0;box-shadow:none;filter:drop-shadow(0 16px 30px rgba(0,0,0,.6))}
+.feat2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px 64px;align-items:center}
+.feat2 .lead{margin-top:16px}
+.ticks{display:grid;gap:16px;list-style:none;margin:28px 0 0;padding:0}
+.ticks li{position:relative;padding-left:22px}
+.ticks li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;transform:rotate(45deg);background:var(--goldg)}
+.ticks b{font-weight:650}
+.ticks span:not(.pro){display:block;color:var(--mute);font-size:16px}
+.fshot{display:grid;place-items:center}
+.fshot img{display:block;width:min(560px,100%);height:auto;filter:drop-shadow(0 24px 50px rgba(0,0,0,.7)) drop-shadow(0 0 70px rgba(226,182,92,.14))}
+.fshot.narrow img{width:min(250px,70%)}
+.gz.gz-shot{align-items:center}
+.gz.gz-shot p{margin-top:16px}
+@media(max-width:900px){.feat2{grid-template-columns:minmax(0,1fr)}.mh-shot img{width:min(460px,100%)}}

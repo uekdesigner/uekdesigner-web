@@ -41,7 +41,7 @@
 <header class="nav" id="nav">
 <a class="brand" href="#top"><img class="logo" src="assets/logo-mark.svg" alt="" width="49" height="44">UEK Designer</a>
 <nav class="menu" id="menu" aria-label="Ana menü">
-<a href="#top">Ana Sayfa</a><a href="#hizmetler">Hizmetler</a><a href="#uygulamalar">Uygulamalar</a><a href="#sistemler">Sistemler</a><a href="#iletisim">İletişim</a>
+<a href="#hizmetler">Hizmetler</a><div class="dd"><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-apps">Uygulamalar<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="dd-menu" id="dd-apps"><a href="#muhur"><img src="assets/muhur/muhur-logo.webp" alt="" width="36" height="36"><span><b>Mühür</b><small>Çevrimdışı parola yöneticisi</small></span></a><a href="#windesign"><span class="dd-ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16v18H4zM12 3v18M4 12h8M15 11v3"/></svg></span><span><b>WinDesign Craft Pro</b><small>PVC pencere ve cam tasarımı</small></span></a></div></div><a href="#sistemler">Sistemler</a><a href="#iletisim">İletişim</a>
 </nav>
 <div class="nav-r">
 <a class="btn gold" href="#iletisim">Teklif al</a>
@@ -186,7 +186,7 @@
 <p>Parolalarınızı telefonunuzda güvenle saklayan Mühür ve PVC pencere ile cam tasarımı için WinDesign Craft Pro.</p>
 </div>
 <div class="apps2">
-<article class="tile app2">
+<article class="tile app2" id="muhur">
 <div class="a2-id"><span class="a2-logo"><img src="assets/muhur/muhur-logo.webp" width="96" height="96" alt="" decoding="async"></span><div><h3>Mühür</h3><small>Çevrimdışı parola yöneticisi</small></div><span class="a2-st">Kapalı testte</span></div>
 <p class="a2-lead">Parolalarınız, kart ve belge bilgileriniz telefonunuzda AES-256 ile şifreli bir kasada. Uygulamanın internet izni yok; kayıtlarınız cihazınızdan çıkmaz.</p>
 <ul class="mp-feats"><li>İnternet izni yok</li><li>Kamerayla tarama</li><li>Parola oluşturucu</li><li>5 tema</li></ul>
@@ -194,9 +194,9 @@
 <ul class="gal-track" id="gal" tabindex="0" aria-label="Mühür tanıtım görselleri"><li><img src="assets/muhur/tanitim-1.webp" width="424" height="760" alt="Mühür: Çevrimdışı ve şifreli kasa" loading="lazy" decoding="async"></li><li><img src="assets/muhur/tanitim-2.webp" width="424" height="760" alt="Mühür: Güçlü güvenlik kontrolü" loading="lazy" decoding="async"></li><li><img src="assets/muhur/tanitim-3.webp" width="424" height="760" alt="Mühür: Güçlü parola oluşturucu" loading="lazy" decoding="async"></li><li><img src="assets/muhur/tanitim-4.webp" width="424" height="760" alt="Mühür: Şifreli yedek ve geri yükleme" loading="lazy" decoding="async"></li><li><img src="assets/muhur/tanitim-5.webp" width="424" height="760" alt="Mühür: Kasanı kişiselleştir" loading="lazy" decoding="async"></li><li><img src="assets/muhur/tanitim-6.webp" width="424" height="760" alt="Mühür: 5 farklı tema" loading="lazy" decoding="async"></li></ul>
 <div class="gal-nav"><button type="button" class="gal-btn" data-dir="-1" aria-controls="gal" aria-label="Önceki görsel"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="gal-btn" data-dir="1" aria-controls="gal" aria-label="Sonraki görsel"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
 </div>
-<div class="a2-cta"><a class="btn gold" href="muhur/">Mühür'ü keşfet</a></div>
+<div class="a2-cta"><a class="btn gold" href="muhur/">Daha fazla bilgi</a></div>
 </article>
-<article class="tile app2">
+<article class="tile app2" id="windesign">
 <div class="a2-id"><span class="a2-logo ic"><svg class="i" viewBox="0 0 24 24"><path d="M4 3h16v18H4zM12 3v18M4 12h8M15 11v3"/></svg></span><div><h3>WinDesign Craft Pro</h3><small>PVC pencere ve cam tasarım programı</small></div></div>
 <p class="a2-lead">PVC pencere, kapı ve cam tasarımı için geliştirdiğimiz program. Ekran görüntüleri ve ayrıntılar yakında bu alanda.</p>
 <ul class="mp-feats"><li>PVC pencere</li><li>Cam tasarımı</li><li>Sürüm 1.0</li></ul>

@@ -16,3 +16,15 @@ document.querySelectorAll('.tile').forEach(el => el.addEventListener('pointermov
   el.style.setProperty('--my', (e.clientY - r.top) + 'px');
 }));
 }
+
+/* Uygulamalar açılır menüsü */
+{
+document.querySelectorAll('.dd').forEach(dd => {
+  const btn = dd.querySelector('.dd-btn');
+  const set = o => { dd.classList.toggle('open', o); btn.setAttribute('aria-expanded', String(o)); };
+  btn.addEventListener('click', e => { e.stopPropagation(); set(!dd.classList.contains('open')); });
+  dd.querySelectorAll('.dd-menu a').forEach(a => a.addEventListener('click', () => set(false)));
+  document.addEventListener('click', e => { if (!dd.contains(e.target)) set(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+});
+}

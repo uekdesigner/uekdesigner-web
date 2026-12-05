@@ -25,7 +25,7 @@
 <header class="nav" id="nav">
 <a class="brand" href="../"><img class="logo" src="../assets/logo-mark.svg" alt="" width="49" height="44">UEK Designer</a>
 <nav class="menu" id="menu" aria-label="Ana menü">
-<a href="../">Ana Sayfa</a><a href="../#hizmetler">Hizmetler</a><a href="../#uygulamalar">Uygulamalar</a><a href="../#sistemler">Sistemler</a><a href="../#iletisim">İletişim</a>
+<a href="../">Ana Sayfa</a><a href="../#hizmetler">Hizmetler</a><div class="dd"><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-apps">Uygulamalar<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="dd-menu" id="dd-apps"><a href="#top"><img src="../assets/muhur/muhur-logo.webp" alt="" width="36" height="36"><span><b>Mühür</b><small>Çevrimdışı parola yöneticisi</small></span></a><a href="../#windesign"><span class="dd-ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16v18H4zM12 3v18M4 12h8M15 11v3"/></svg></span><span><b>WinDesign Craft Pro</b><small>PVC pencere ve cam tasarımı</small></span></a></div></div><a href="../#sistemler">Sistemler</a><a href="../#iletisim">İletişim</a>
 </nav>
 <div class="nav-r">
 <a class="btn gold" href="../#iletisim">Teklif al</a>
@@ -46,14 +46,30 @@
 <a class="btn ghost" href="#nasil-calisir">Nasıl çalışır</a>
 </div>
 </div>
-<div class="pwrap"><div class="phone shot"><img src="../assets/muhur/liste.webp" width="400" height="804" alt="Mühür ana ekranı: kategoriler, kayıt listesi ve kasa özeti"></div></div>
+<div class="mh-shot"><img src="../assets/muhur/ekran-ana.webp" width="716" height="706" alt="Mühür ana ekranı ve Nasıl kullanılır yardım menüsü"></div>
 </div>
 </section>
 
 <section class="sec tight" id="nasil-calisir">
 <div class="wrap">
 <div class="shead"><h2>Nasıl çalışır</h2><p>Altı adımda kasa kurulur, doldurulur ve yedeklenir.</p></div>
-<ol class="how"><li><div class="hshot ico"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5zM12 15v2"/></svg></span></div><div class="hbody"><h3><span class="hn">1</span>Kasanızı kurun</h3><p>Bir ana parola seçin. Kasanız bu parolayla kilitlenir; Pro ile parmak izi veya yüzle de açabilirsiniz.</p></div></li><li><div class="hshot"><img src="../assets/muhur/yardim.webp" width="400" height="804" alt="Mühür yardım menüsü: + düğmesiyle yeni kayıt ekleme, karta dokununca ayrıntılar" loading="lazy" decoding="async"></div><div class="hbody"><h3><span class="hn">2</span>Kayıt ekleyin</h3><p>+ düğmesiyle yeni kayıt açın. Kayıtlar web siteleri, e-postalar, sosyal medya ve iş gibi kategorilerde durur.</p></div></li><li><div class="hshot ico"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg></span></div><div class="hbody"><h3><span class="hn">3</span>Kamerayla tarayın</h3><p>Kamerayı kart veya belgeye tutun, alanlar yazmadan dolsun.</p></div></li><li><div class="hshot"><img src="../assets/muhur/guvenlik.webp" width="400" height="804" alt="Güvenlik ayarları: otomatik kilit, kopyalama süresi, biyometrik ve otomatik doldurma" loading="lazy" decoding="async"></div><div class="hbody"><h3><span class="hn">4</span>Otomatik doldurun <span class="pro">PRO</span></h3><p>Güvenlik sekmesinden Otomatik doldurma'yı açın; giriş bilgilerinizi diğer uygulamalarda yeniden yazmayın.</p></div></li><li><div class="hshot"><img src="../assets/muhur/yedek.webp" width="400" height="804" alt="Yedek ayarları: yedek oluştur, geri yükle, Excel'e aktar" loading="lazy" decoding="async"></div><div class="hbody"><h3><span class="hn">5</span>Yedek alın</h3><p>Yedek, tüm kayıtları çöp kutusu dahil parolayla korunan bir dosyaya kaydeder. Geri yükleme mevcut kayıtlarınızı silmez.</p></div></li><li><div class="hshot"><img src="../assets/muhur/guvenilir.webp" width="400" height="804" alt="Güvenlik ayarları: ana parolayı değiştir, güvenilir kişiler, çöpte saklama süresi" loading="lazy" decoding="async"></div><div class="hbody"><h3><span class="hn">6</span>Güvenilir kişi ekleyin</h3><p>Güvenlik sekmesindeki Güvenilir kişiler bölümünden kişileri tanımlayın. Ayrıntıyı uygulamadaki yardım simgesi anlatır.</p></div></li></ol>
+<ol class="how"><li><div class="hshot ico"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5zM12 15v2"/></svg></span></div><div class="hbody"><h3><span class="hn">1</span>Kasanızı kurun</h3><p>Bir ana parola seçin. Kasanız bu parolayla kilitlenir; Pro ile parmak izi veya yüzle de açabilirsiniz.</p></div></li><li><div class="hshot fr"><img src="../assets/muhur/ekran-yardim.webp" width="380" height="785" alt="Nasıl kullanılır menüsü: + düğmesiyle yeni kayıt, karta dokununca ayrıntılar" loading="lazy" decoding="async"></div><div class="hbody"><h3><span class="hn">2</span>Kayıt ekleyin</h3><p>+ düğmesiyle yeni kayıt açın. Kayıtlar web siteleri, e-postalar, sosyal medya ve iş gibi kategorilerde durur.</p></div></li><li><div class="hshot ico"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg></span></div><div class="hbody"><h3><span class="hn">3</span>Kamerayla tarayın</h3><p>Kamerayı kart veya belgeye tutun, alanlar yazmadan dolsun.</p></div></li><li><div class="hshot fr"><img src="../assets/muhur/ekran-guvenlik.webp" width="380" height="811" alt="Güvenlik ayarları: otomatik kilit, kopyalama süresi, biyometrik ve otomatik doldurma" loading="lazy" decoding="async"></div><div class="hbody"><h3><span class="hn">4</span>Otomatik doldurun <span class="pro">PRO</span></h3><p>Güvenlik sekmesinden Otomatik doldurma'yı açın; giriş bilgilerinizi diğer uygulamalarda yeniden yazmayın.</p></div></li><li><div class="hshot fr"><img src="../assets/muhur/ekran-yedek.webp" width="380" height="811" alt="Şifreli yedek: yedek oluştur, geri yükle, Excel'e aktar" loading="lazy" decoding="async"></div><div class="hbody"><h3><span class="hn">5</span>Yedek alın</h3><p>Yedek, tüm kayıtları çöp kutusu dahil parolayla korunan bir dosyaya kaydeder. Geri yükleme mevcut kayıtlarınızı silmez.</p></div></li><li><div class="hshot fr"><img src="../assets/muhur/ekran-guvenilir.webp" width="380" height="489" alt="Güvenlik ayarları: ana parolayı değiştir, güvenilir kişiler, çöpte saklama süresi" loading="lazy" decoding="async"></div><div class="hbody"><h3><span class="hn">6</span>Güvenilir kişi ekleyin</h3><p>Güvenlik sekmesindeki Güvenilir kişiler bölümünden kişileri tanımlayın. Ayrıntıyı uygulamadaki yardım simgesi anlatır.</p></div></li></ol>
+</div>
+</section>
+
+<section class="sec tight" id="gorunum">
+<div class="wrap feat2">
+<div>
+<h2>Kasanızı kişiselleştirin</h2>
+<p class="lead">Ayarlar'daki Genel sekmesinden kasanın görünümünü ve davranışını kendinize göre düzenleyin.</p>
+<ul class="ticks">
+<li><b>5 arka plan teması</b> <span class="pro">PRO</span><span>Bronz, Kor, Safir, Obsidyen ve Lime.</span></li>
+<li><b>Karartma ve panel koyuluğu</b><span>Arka planı ve kartları okunurluğa göre ayarlayın.</span></li>
+<li><b>Akıllı ipuçları, titreşim, animasyon</b><span>İpuçlarını, dokunuş titreşimini ve geçiş animasyonlarını açıp kapatın.</span></li>
+<li><b>18 dil</b><span>Türkçe dahil; uygulama dilini ayarlardan değiştirebilirsiniz.</span></li>
+</ul>
+</div>
+<div class="fshot"><img src="../assets/muhur/ekran-gorunum.webp" width="733" height="715" alt="Genel ayarlar: arka plan temaları, karartma, panel koyuluğu, akıllı ipuçları ve titreşim" loading="lazy" decoding="async"></div>
 </div>
 </section>
 
@@ -71,12 +87,12 @@
 
 <section class="sec tight" id="gizlilik">
 <div class="wrap">
-<div class="gz">
-<div><h2>Gizlilik</h2></div>
-<div>
+<div class="gz gz-shot">
+<div><h2>Gizlilik</h2>
 <p>Mühür kayıtlarınızı cihazınızın dışına göndermez. Hangi izinleri neden istediğini uygulamada Hakkında sekmesindeki İzinler ve veriler bölümünden görebilirsiniz. Yasal metnin tamamı tek yerde durur; burada yalnızca özeti vardır.</p>
 <div class="cta"><a class="btn ghost" href="https://uekdesigner.github.io/legal/muhur/">Gizlilik politikası</a><a class="btn ghost" href="https://uekdesigner.github.io/legal/muhur/terms/">Kullanım koşulları</a></div>
 </div>
+<div class="fshot narrow"><img src="../assets/muhur/ekran-gizlilik.webp" width="380" height="811" alt="Hakkında sekmesi: verileriniz nasıl korunur, internetsiz çalışır, izinler ve veriler, gizlilik politikası" loading="lazy" decoding="async"></div>
 </div>
 </div>
 </section>
