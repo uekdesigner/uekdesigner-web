@@ -1,0 +1,11 @@
+# Mühür ekran görüntüleri: tarayıcıda 30 gün
+/assets/muhur/*
+  Cache-Control: public, max-age=2592000
+
+# Yazı tipi dosyası: tarayıcıda 1 yıl
+/assets/dmsans.woff
+  Cache-Control: public, max-age=31536000, immutable
+
+# workers.dev adresi aramada çift kopya oluşturmasın
+https://:version.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex

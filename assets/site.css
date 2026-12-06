@@ -396,3 +396,41 @@ h3{font-size:21px;line-height:1.25;font-weight:650;letter-spacing:-.015em}
 .promo.big .promo-gp{margin-top:6px;font-size:14px}
 .promo.big .promo-shot{width:84px;margin:6px 22px -72px 8px}
 @media(max-width:400px){.promo.big{padding-right:18px}.promo.big .promo-seal{width:64px;height:64px}}
+/* İletişim bölümündeki düğmeler: üstte "Hemen arayın", altta Instagram ve Facebook */
+.cl .cta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.cl .cta .btn{flex:none}
+.cl .cta .btn:first-child{grid-column:1/-1}
+.btn svg.brand{width:20px;height:20px;flex:none;margin-right:10px}
+
+/* Lansman kampanyası (assets/kampanya.json ile güncellenir) */
+.promo-k{display:inline-block;justify-self:start;margin-top:7px;padding:2px 10px;border:1px solid rgba(226,182,92,.4);border-radius:999px;background:rgba(226,182,92,.12);color:var(--hi);font-size:12.5px;font-weight:650;white-space:nowrap}
+.promo-k[hidden]{display:none}
+.kamp-sec{padding-top:0}
+.kamp{position:relative;padding:clamp(22px,3.4vw,38px);border:1px solid rgba(226,182,92,.5);border-radius:26px;background:linear-gradient(180deg,rgba(226,182,92,.13),var(--s1) 70%)}
+.kamp-tag{display:inline-block;margin-bottom:10px;padding:3px 12px;border-radius:999px;background:var(--goldg);color:#17130a;font-size:13px;font-weight:700}
+.kamp-head h2{font-size:clamp(26px,3.6vw,40px)}
+.kamp-head p{margin-top:10px;color:var(--mute);max-width:60ch}
+.kamp-tiers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:560px;margin-top:24px}
+.kamp-tier{padding:16px 18px;border:1px solid var(--line);border-radius:18px;background:var(--s1);transition:opacity .3s}
+.kamp-tier.best{border-color:rgba(226,182,92,.55)}
+.kamp-tier small{display:block;color:var(--mute);font-size:14px}
+.kamp-tier strong{display:block;margin:4px 0 6px;font-size:clamp(24px,3vw,30px);font-weight:720;letter-spacing:-.03em;white-space:nowrap}
+.kamp-tier strong em{color:var(--hi);font-style:normal}
+.kamp-left{color:var(--mute);font-size:14px}
+.kamp-bar,.kamp-given,.only-live{display:none}
+.kamp-bar{position:relative;max-width:560px;height:8px;margin-top:18px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
+.kamp-fill{position:absolute;inset:0 auto 0 0;width:var(--p,0%);border-radius:inherit;background:var(--goldg);transition:width .6s}
+.kamp-bar u{position:absolute;top:0;bottom:0;left:var(--tick,66.6%);width:2px;background:rgba(8,9,11,.9)}
+.kamp-given{margin-top:8px;color:var(--mute);font-size:14px}
+.kamp[data-state=live] .kamp-bar,.kamp[data-state=tier2] .kamp-bar,.kamp[data-state=done] .kamp-bar{display:block}
+.kamp[data-state=live] .kamp-given,.kamp[data-state=tier2] .kamp-given,.kamp[data-state=done] .kamp-given{display:block}
+.kamp[data-state=live] .only-live,.kamp[data-state=tier2] .only-live{display:block}
+.kamp[data-state=tier2] .kamp-tier.best,.kamp[data-state=done] .kamp-tier{opacity:.45}
+.kamp-how{margin-top:24px}
+.kamp-how p{max-width:66ch;color:var(--mute)}
+.kamp-how b{color:var(--ink)}
+.kamp-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.kamp-btns .btn{min-height:46px;padding:0 22px;font-size:15px}
+.kamp-fine{margin-top:14px;font-size:14px}
+@media(max-width:340px){.kamp-tiers{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.kamp-btns .btn{flex:1 1 130px;padding:0 16px}.kamp-tier{padding:14px}}
