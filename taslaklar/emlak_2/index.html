@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prime Gayrimenkul | Emlak Danışmanlığı</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#fff;color:#1a1a1a}
+nav{padding:20px 8%;display:flex;justify-content:space-between;align-items:center;background:#0b2545;color:#fff}
+.logo{font-size:24px;font-weight:bold;color:#f9c74f}
+nav ul{display:flex;gap:30px;list-style:none}
+nav a{color:#fff;text-decoration:none;transition:.3s}
+nav a:hover{color:#f9c74f}
+.hero{padding:120px 8%;text-align:center;background:linear-gradient(rgba(11,37,69,.85),rgba(11,37,69,.85)),url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1600') center/cover;color:#fff}
+.hero h1{font-size:56px;margin-bottom:20px}
+.hero h1 span{color:#f9c74f}
+.hero p{font-size:20px;margin-bottom:40px}
+.search-box{display:flex;gap:10px;max-width:700px;margin:auto;background:#fff;padding:10px;border-radius:50px}
+.search-box input{flex:1;padding:15px 25px;border:none;outline:none;font-size:16px;border-radius:50px}
+.search-box button{padding:15px 40px;background:#f9c74f;border:none;border-radius:50px;font-weight:bold;cursor:pointer;color:#0b2545}
+section{padding:80px 8%}
+h2{font-size:38px;text-align:center;margin-bottom:50px;color:#0b2545}
+.props{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px}
+.prop{background:#fff;border-radius:15px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.08);transition:.3s}
+.prop:hover{transform:translateY(-8px);box-shadow:0 20px 40px rgba(0,0,0,.15)}
+.prop-img{height:220px;background:linear-gradient(135deg,#0b2545,#1d4e89);display:flex;align-items:center;justify-content:center;font-size:80px}
+.prop-body{padding:25px}
+.prop-body h3{color:#0b2545;margin-bottom:10px}
+.prop-body .price{color:#f9c74f;font-size:22px;font-weight:bold;margin:10px 0}
+.prop-body .info{color:#666;font-size:14px}
+footer{background:#0b2545;color:#fff;padding:40px;text-align:center}
+@media(max-width:700px){nav{flex-wrap:wrap;justify-content:center;gap:12px;padding:14px 5%}nav ul{flex-wrap:wrap;justify-content:center;gap:8px 16px}nav a{font-size:13px}.hero h1{font-size:clamp(32px,10vw,44px)}h2{font-size:clamp(26px,8vw,34px)}}
+.search-box input{min-width:0;width:100%}@media(max-width:700px){.search-box button{padding:15px 24px}}
+</style>
+<meta name="robots" content="noindex,nofollow">
+</head>
+<body>
+<nav>
+<div class="logo">🏠 Prime Gayrimenkul</div>
+<ul><li><a href="#ilanlar">İlanlar</a></li><li><a href="#hizmet">Hizmetler</a></li><li><a href="#iletisim">İletişim</a></li></ul>
+</nav>
+<div class="hero">
+<h1>Hayalinizdeki <span>Eve</span> Kavuşun</h1>
+<p>Türkiye'nin dört bir yanında binlerce seçkin mülk</p>
+<div class="search-box">
+<input type="text" placeholder="Şehir, ilçe veya ilan no ara...">
+<button>Ara</button>
+</div>
+</div>
+<section id="ilanlar">
+<h2>Öne Çıkan İlanlar</h2>
+<div class="props">
+<div class="prop">
+<div class="prop-img">🏡</div>
+<div class="prop-body"><h3>Bahçeli Villa</h3><div class="price">₺12.500.000</div><div class="info">📍 Beykoz, İstanbul | 4+1 | 350 m²</div></div>
+</div>
+<div class="prop">
+<div class="prop-img">🏢</div>
+<div class="prop-body"><h3>Deniz Manzaralı Daire</h3><div class="price">₺5.750.000</div><div class="info">📍 Beşiktaş, İstanbul | 3+1 | 145 m²</div></div>
+</div>
+<div class="prop">
+<div class="prop-img">🏘️</div>
+<div class="prop-body"><h3>Merkezi Konumda Daire</h3><div class="price">₺3.200.000</div><div class="info">📍 Çankaya, Ankara | 2+1 | 95 m²</div></div>
+</div>
+</div>
+</section>
+<section id="hizmet" style="background:#f5f7fa">
+<h2>Hizmetlerimiz</h2>
+<div class="props">
+<div class="prop" style="padding:30px"><h3 style="color:#0b2545">🏘️ Satış</h3><p style="margin-top:10px;color:#666">Mülkünüzü en iyi fiyata satın</p></div>
+<div class="prop" style="padding:30px"><h3 style="color:#0b2545">🔑 Kiralama</h3><p style="margin-top:10px;color:#666">Güvenilir kiracılarla buluşun</p></div>
+<div class="prop" style="padding:30px"><h3 style="color:#0b2545">📊 Değerleme</h3><p style="margin-top:10px;color:#666">Profesyonel mülk değerlemesi</p></div>
+</div>
+</section>
+<footer id="iletisim">
+<p>📍 Levent, İstanbul | ☎ 0212 000 00 00 | ✉ info@primegayrimenkul.com</p>
+<p style="margin-top:15px">© 2024 Prime Gayrimenkul</p>
+</footer>
+<style>.uek-back{position:fixed;left:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:1px solid rgba(226,182,92,.55);border-radius:999px;background:rgba(8,9,11,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#f3f0e8;font:600 14px/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;box-shadow:0 10px 30px -10px rgba(0,0,0,.7)}.uek-back:hover{border-color:#f7dc95;color:#f7dc95}</style><script>if(self===top)document.write('<a class="uek-back" href="../">\u2190 UEK Designer \u00b7 Taslaklar</a>')</script>
+</body>
+</html>

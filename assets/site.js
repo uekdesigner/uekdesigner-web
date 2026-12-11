@@ -159,6 +159,7 @@ function loop(ts) {
 }
 function start() {
   cancelAnimationFrame(raf); last = 0;
+  if (!W || !H) return; // ana sayfa gizliyken (başka sayfa açıkken) çizme
   if (reduce.matches || !visible) draw(0); else raf = requestAnimationFrame(loop);
 }
 

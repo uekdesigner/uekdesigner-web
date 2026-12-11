@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VOLTPRO MÜHENDİSLİK | Elektrik, Taahhüt ve Otomasyon Sistemleri</title>
+    <style>
+        :root {
+            --bg-dark: #0b1120;
+            --bg-card: #1e293b;
+            --bg-light: #f1f5f9;
+            --primary: #0ea5e9;
+            --primary-hover: #0284c7;
+            --accent: #eab308;
+            --danger: #ef4444;
+            --text-dark: #0f172a;
+            --text-muted: #64748b;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* 7/24 Acil Arıza Bandı */
+        .emergency-bar {
+            background-color: var(--danger);
+            color: var(--white);
+            padding: 8px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+            font-weight: 600;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .emergency-bar a {
+            color: var(--white);
+            background: rgba(0,0,0,0.25);
+            padding: 4px 12px;
+            border-radius: 4px;
+            text-decoration: none;
+        }
+
+        /* Header / Navigasyon */
+        header {
+            background-color: var(--bg-dark);
+            color: var(--white);
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+            margin-left: 24px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .btn-nav {
+            background-color: var(--primary);
+            color: var(--white) !important;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-weight: 600 !important;
+        }
+
+        .btn-nav:hover {
+            background-color: var(--primary-hover);
+        }
+
+        /* Hero Bölümü */
+        .hero {
+            background: linear-gradient(135deg, rgba(11, 17, 32, 0.92), rgba(15, 23, 42, 0.85)),
+                        url('https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            padding: 100px 8%;
+            color: var(--white);
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: rgba(14, 165, 233, 0.15);
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 5px 14px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            line-height: 1.18;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            color: #94a3b8;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: var(--bg-dark);
+            padding: 14px 28px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .btn-primary:hover {
+            filter: brightness(1.1);
+        }
+
+        .btn-secondary {
+            border: 1px solid #475569;
+            color: var(--white);
+            padding: 14px 28px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* Hero Sağ Hızlı Bilgi Kutusu */
+        .hero-panel {
+            background: rgba(30, 41, 59, 0.85);
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 30px;
+            backdrop-filter: blur(8px);
+        }
+
+        .hero-panel h3 {
+            color: var(--accent);
+            margin-bottom: 18px;
+            font-size: 1.25rem;
+        }
+
+        .panel-list {
+            list-style: none;
+        }
+
+        .panel-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #334155;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.95rem;
+        }
+
+        .panel-list li:last-child {
+            border-bottom: none;
+        }
+
+        .badge-ok {
+            color: #38bdf8;
+            font-weight: 700;
+        }
+
+        /* Bölüm Yapısı */
+        section {
+            padding: 80px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--bg-dark);
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            max-width: 620px;
+            margin: 0 auto;
+        }
+
+        /* Hizmetler Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 25px;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            border-top: 4px solid var(--primary);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-top-color: var(--accent);
+        }
+
+        .service-icon {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .service-card h3 {
+            margin-bottom: 10px;
+            color: var(--bg-dark);
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Tamamlanan Taahhüt Projeleri */
+        .projects-section {
+            background-color: var(--bg-dark);
+            color: var(--white);
+        }
+
+        .projects-section .section-title h2 {
+            color: var(--white);
+        }
+
+        .projects-section .section-title p {
+            color: #94a3b8;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .project-box {
+            background: var(--bg-card);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #334155;
+        }
+
+        .project-box img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .project-content {
+            padding: 22px;
+        }
+
+        .project-tag {
+            font-size: 0.78rem;
+            background: rgba(234, 179, 8, 0.15);
+            color: var(--accent);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-weight: 700;
+        }
+
+        .project-content h3 {
+            margin: 10px 0 8px;
+        }
+
+        .project-content p {
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        /* Yetki Belgeleri & Standartlar Bandı */
+        .certs-bar {
+            background: var(--white);
+            padding: 35px 8%;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: center;
+        }
+
+        .cert-item strong {
+            display: block;
+            color: var(--bg-dark);
+            font-size: 1.1rem;
+        }
+
+        .cert-item span {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* Keşif ve Teklif Formu */
+        .quote-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            background: var(--white);
+            padding: 45px;
+            border-radius: 12px;
+            box-shadow: 0 6px 25px rgba(0,0,0,0.06);
+        }
+
+        .quote-form input, .quote-form select, .quote-form textarea {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.95rem;
+        }
+
+        .quote-form button {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .quote-form button:hover {
+            background: var(--primary-hover);
+        }
+
+        footer {
+            background: #060a14;
+            color: #64748b;
+            text-align: center;
+            padding: 30px 5%;
+        }
+
+        @media (max-width: 900px) {
+            .hero, .quote-wrapper { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2.2rem; }
+            nav { display: none; }
+        }
+    </style>
+<meta name="robots" content="noindex,nofollow">
+</head>
+<body>
+
+    <!-- 7/24 Acil Arıza Şeridi -->
+    <div class="emergency-bar">
+        <span>⚡ 7/24 Endüstriyel & Konut Acil Elektrik Arıza Müdahale Ekibi</span>
+        <a href="tel:08500000000">Acil Hat: 0 (850) 000 00 00</a>
+    </div>
+
+    <!-- Üst Menü -->
+    <header>
+        <div class="logo">⚡ VOLT<span>PRO</span></div>
+        <nav>
+            <a href="#hizmetler">Hizmetlerimiz</a>
+            <a href="#projeler">Taahhüt Projeleri</a>
+            <a href="#belgeler">Yetki Belgeleri</a>
+            <a href="#teklif" class="btn-nav">Ücretsiz Keşif</a>
+        </nav>
+    </header>
+
+    <!-- Hero Bölümü -->
+    <div class="hero">
+        <div>
+            <span class="hero-tag">ENDÜSTRİYEL & YAPI ELEKTRİK TAAHHÜT</span>
+            <h1>Kesintisiz Enerji, Güvenli Tesisat ve Akıllı Otomasyon</h1>
+            <p>Fabrika, şantiye, ticari bina ve konut projeleriniz için anahtar teslim elektrik mühendisliği, pano montajı ve güneş enerjisi çözümleri sunuyoruz.</p>
+            <div class="hero-btns">
+                <a href="#teklif" class="btn-primary">Proje & Keşif Teklifi Al</a>
+                <a href="#hizmetler" class="btn-secondary">Hizmetleri İncele</a>
+            </div>
+        </div>
+
+        <div class="hero-panel">
+            <h3>Teknik Kapsam & Standartlar</h3>
+            <ul class="panel-list">
+                <li><span>OG / AG Trafo & Dağıtım</span> <span class="badge-ok">✓ Yetkili</span></li>
+                <li><span>PLC & Fabrika Otomasyonu</span> <span class="badge-ok">✓ Anahtar Teslim</span></li>
+                <li><span>Kompanzasyon & Güç Analizi</span> <span class="badge-ok">✓ Ceza Önleme</span></li>
+                <li><span>Topraklama & Paratoner Ölçüm</span> <span class="badge-ok">✓ EMO Onaylı</span></li>
+                <li><span>GES (Güneş Enerjisi) Kurulumu</span> <span class="badge-ok">✓ Projelendirme</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Yetki Belgeleri Bandı -->
+    <div class="certs-bar" id="belgeler">
+        <div class="cert-item">
+            <strong>EMO SMM Belgeli</strong>
+            <span>Yetkili Elektrik Mühendisliği</span>
+        </div>
+        <div class="cert-item">
+            <strong>TSE & ISO 9001</strong>
+            <span>Uluslararası Kalite Standartları</span>
+        </div>
+        <div class="cert-item">
+            <strong>Yüksek Gerilim İşletme</strong>
+            <span>Trafo Bakım ve Sorumluluk</span>
+        </div>
+        <div class="cert-item">
+            <strong>Periyodik Kontrol</strong>
+            <span>Resmi Topraklama Raporlama</span>
+        </div>
+    </div>
+
+    <!-- Hizmetler -->
+    <section id="hizmetler">
+        <div class="section-title">
+            <h2>Mühendislik ve Uygulama Alanlarımız</h2>
+            <p>Projelendirmeden devreye almaya kadar tüm elektrik ve zayıf akım süreçlerini tek merkezden yönetiyoruz.</p>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <span class="service-icon">🏭</span>
+                <h3>Fabrika & Sanayi Tesisatı</h3>
+                <p>Busbar enerji dağıtım sistemleri, makine besleme hatları, kablo tavaları ve endüstriyel aydınlatma kurulumları.</p>
+            </div>
+            <div class="service-card">
+                <span class="service-icon">🔌</span>
+                <h3>Elektrik Pano & Kompanzasyon</h3>
+                <p>Ana dağıtım panoları, MCC motor kontrol panoları ve reaktif güç cezalarını önleyen otomatik kompanzasyon sistemleri.</p>
+            </div>
+            <div class="service-card">
+                <span class="service-icon">☀️</span>
+                <h3>Güneş Enerjisi (GES) Sistemleri</h3>
+                <p>Çatı üstü ve arazi tipi güneş enerji santralleri için projelendirme, inverter kurulumu ve şebeke bağlantı işlemleri.</p>
+            </div>
+            <div class="service-card">
+                <span class="service-icon">🏢</span>
+                <h3>Konut & Plaza Taahhüt</h3>
+                <p>Toplu konut ve iş merkezlerinin tüm kuvvetli akım, yangın algılama, kamera ve akıllı bina otomasyon altyapıları.</p>
+            </div>
+            <div class="service-card">
+                <span class="service-icon">⚡</span>
+                <h3>Trafo & Yüksek Gerilim</h3>
+                <p>Orta gerilim hücre montajı, trafo kurulumu, bakım anlaşmaları ve yüksek gerilim işletme sorumluluğu hizmeti.</p>
+            </div>
+            <div class="service-card">
+                <span class="service-icon">🛡️</span>
+                <h3>Topraklama & Paratoner</h3>
+                <p>Temel topraklama uygulamaları, aktif paratoner montajı ve iş güvenliği denetimlerine uygun ölçüm raporlaması.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tamamlanan Taahhüt Projeleri -->
+    <section class="projects-section" id="projeler">
+        <div class="section-title">
+            <h2>Tamamlanan Taahhüt Projelerimiz</h2>
+            <p>Sanayi tesisleri ve kurumsal yapılarda başarıyla devreye aldığımız seçili referanslarımız.</p>
+        </div>
+
+        <div class="project-grid">
+            <div class="project-box">
+                <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=800&q=80" alt="OSB Fabrika Elektrik">
+                <div class="project-content">
+                    <span class="project-tag">ENDÜSTRİYEL TAAHHÜT</span>
+                    <h3>Kuzey OSB Metal Üretim Tesisi</h3>
+                    <p>1600 kVA trafo kurulumu, busbar hattı, kompanzasyon panoları ve LED yüksek tavan aydınlatma projesi.</p>
+                </div>
+            </div>
+
+            <div class="project-box">
+                <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=800&q=80" alt="GES Projesi">
+                <div class="project-content">
+                    <span class="project-tag">YENİLENEBİLİR ENERJİ</span>
+                    <h3>Anadolu Lojistik Çatı GES (450 kWp)</h3>
+                    <p>Depo çatısına kurulan güneş enerjisi santrali ile tesisin yıllık elektrik tüketiminin %80'i karşılandı.</p>
+                </div>
+            </div>
+
+            <div class="project-box">
+                <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80" alt="Zayıf Akım ve Otomasyon">
+                <div class="project-content">
+                    <span class="project-tag">AKILLI BİNA & OTOMASYON</span>
+                    <h3>Merkez Ticaret ve Ofis Kulesi</h3>
+                    <p>KNX bina otomasyonu, adresli yangın alarm sistemi, fiber altyapı ve kesintisiz UPS güç dağıtımı.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Keşif & Teklif Formu -->
+    <section id="teklif">
+        <div class="quote-wrapper">
+            <div>
+                <h2 style="color: var(--bg-dark); margin-bottom: 15px;">Ücretsiz Yerinde Keşif ve Projelendirme</h2>
+                <p style="color: var(--text-muted); margin-bottom: 20px;">Tesisiniz veya inşaat projeniz için malzeme + işçilik dahil net maliyet teklifi hazırlayalım.</p>
+                <p style="margin-bottom: 10px;"><strong>📍 Merkez Ofis:</strong> Sanayi Mahallesi Mühendisler Cad. No: 48</p>
+                <p style="margin-bottom: 10px;"><strong>📞 Teklif Hattı:</strong> 0 (850) 000 00 00</p>
+                <p style="margin-bottom: 20px;"><strong>✉️ E-Posta:</strong> proje@voltpromuhendislik.com</p>
+                <div style="background: #e0f2fe; padding: 15px; border-left: 4px solid var(--primary); border-radius: 4px;">
+                    <strong>Hızlı Keşif:</strong> Şantiye ve fabrika keşif taleplerinize aynı gün içerisinde mühendis yönlendirmesi yapılmaktadır.
+                </div>
+            </div>
+
+            <form class="quote-form" onsubmit="event.preventDefault(); alert('Keşif talebiniz mühendislik ekibimize iletildi. En kısa sürede dönüş yapılacaktır.'); this.reset();">
+                <input type="text" placeholder="Firma Adı / Adınız Soyadınız" required>
+                <input type="tel" placeholder="Telefon Numaranız" required>
+                <select required>
+                    <option value="">Hizmet Türü Seçiniz</option>
+                    <option value="fabrika">Fabrika / Endüstriyel Elektrik Taahhüt</option>
+                    <option value="insaat">İnşaat / Konut Elektrik Tesisatı</option>
+                    <option value="pano">Pano & Kompanzasyon Sistemi</option>
+                    <option value="ges">Güneş Enerjisi (GES) Kurulumu</option>
+                    <option value="olcum">Topraklama / Paratoner / Trafo Bakım</option>
+                </select>
+                <textarea rows="4" placeholder="Proje konumu, metrekare veya güç (kW) bilgisi..."></textarea>
+                <button type="submit">Mühendislik Keşfi Talep Et</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 VoltPro Elektrik Mühendislik & Taahhüt Ltd. Şti. Tüm Hakları Saklıdır.</p>
+    </footer>
+
+<style>.uek-back{position:fixed;left:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:1px solid rgba(226,182,92,.55);border-radius:999px;background:rgba(8,9,11,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#f3f0e8;font:600 14px/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;box-shadow:0 10px 30px -10px rgba(0,0,0,.7)}.uek-back:hover{border-color:#f7dc95;color:#f7dc95}</style><script>if(self===top)document.write('<a class="uek-back" href="../">\u2190 UEK Designer \u00b7 Taslaklar</a>')</script>
+</body>
+</html>

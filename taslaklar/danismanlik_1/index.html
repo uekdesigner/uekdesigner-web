@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apex Danışmanlık | İş ve Finans Danışmanlığı</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#fff;color:#1a2332;scroll-behavior:smooth}
+nav{position:sticky;top:0;padding:20px 8%;display:flex;justify-content:space-between;align-items:center;background:#fff;box-shadow:0 2px 20px rgba(0,0,0,.06);z-index:1000}
+.logo{font-size:24px;font-weight:800;color:#0d6efd}
+.logo span{color:#1a2332}
+nav ul{display:flex;gap:28px;list-style:none;align-items:center}
+nav a{color:#1a2332;text-decoration:none;font-weight:500;font-size:15px;transition:.3s}
+nav a:hover{color:#0d6efd}
+.nav-cta{padding:10px 24px;background:#0d6efd;color:#fff!important;border-radius:8px}
+.nav-cta:hover{background:#0a58ca;transform:translateY(-2px)}
+.hero{padding:100px 8% 80px;display:grid;grid-template-columns:1.2fr 1fr;gap:60px;align-items:center;background:linear-gradient(135deg,#f0f6ff,#fff)}
+.hero .badge{display:inline-block;padding:8px 18px;background:#e0edff;color:#0d6efd;border-radius:50px;font-size:13px;font-weight:600;margin-bottom:20px}
+.hero h1{font-size:54px;line-height:1.15;margin-bottom:24px}
+.hero h1 span{color:#0d6efd}
+.hero p{font-size:18px;color:#556;line-height:1.7;margin-bottom:35px}
+.hero-btns{display:flex;gap:15px;flex-wrap:wrap}
+.btn-primary{padding:15px 35px;background:#0d6efd;color:#fff;text-decoration:none;border-radius:10px;font-weight:600;transition:.3s;display:inline-block}
+.btn-primary:hover{background:#0a58ca;transform:translateY(-3px);box-shadow:0 10px 25px rgba(13,110,253,.3)}
+.btn-outline{padding:15px 35px;border:2px solid #0d6efd;color:#0d6efd;text-decoration:none;border-radius:10px;font-weight:600;transition:.3s;display:inline-block}
+.btn-outline:hover{background:#0d6efd;color:#fff}
+.hero-visual{background:linear-gradient(135deg,#0d6efd,#0a58ca);border-radius:25px;padding:50px;color:#fff;text-align:center;box-shadow:0 25px 50px rgba(13,110,253,.3)}
+.hero-visual .big{font-size:70px;margin-bottom:20px}
+.hero-visual h3{font-size:24px;margin-bottom:10px}
+.hero-visual p{font-size:14px;opacity:.85}
+section{padding:90px 8%}
+.section-head{text-align:center;max-width:700px;margin:0 auto 60px}
+.section-head .tag{color:#0d6efd;font-weight:600;text-transform:uppercase;letter-spacing:2px;font-size:13px;margin-bottom:15px}
+.section-head h2{font-size:42px;margin-bottom:18px}
+.section-head p{color:#667;font-size:17px;line-height:1.7}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px}
+.service{padding:40px 30px;background:#fff;border:1px solid #e8edf5;border-radius:18px;transition:.35s;position:relative;overflow:hidden}
+.service:hover{transform:translateY(-10px);box-shadow:0 20px 40px rgba(13,110,253,.12);border-color:#0d6efd}
+.service .icon{width:65px;height:65px;background:#e0edff;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:32px;margin-bottom:25px}
+.service h3{font-size:22px;margin-bottom:12px}
+.service p{color:#667;line-height:1.7;margin-bottom:20px}
+.service a{color:#0d6efd;text-decoration:none;font-weight:600;font-size:15px}
+.service a:hover{text-decoration:underline}
+/* About */
+.about{background:#f8faff}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about-img{height:400px;background:linear-gradient(135deg,#0d6efd,#6610f2);border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:120px;box-shadow:0 25px 50px rgba(13,110,253,.25)}
+.about-content h2{font-size:38px;margin-bottom:25px}
+.about-content p{color:#556;line-height:1.8;margin-bottom:20px}
+.about-features{list-style:none;margin-top:25px}
+.about-features li{padding:12px 0;font-size:16px;display:flex;align-items:center;gap:12px}
+.about-features li::before{content:"✓";width:28px;height:28px;background:#0d6efd;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+/* Stats */
+.stats{background:linear-gradient(135deg,#0d6efd,#0a58ca);color:#fff;padding:80px 8%}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:40px;text-align:center}
+.stat .num{font-size:56px;font-weight:800;margin-bottom:10px}
+.stat .lbl{opacity:.85;font-size:15px}
+/* Testimonials */
+.testimonials{background:#f8faff}
+.test-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px}
+.test{background:#fff;padding:35px;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.05);border-top:4px solid #0d6efd}
+.test .stars{color:#ffc107;font-size:18px;margin-bottom:15px}
+.test p{color:#556;line-height:1.8;font-style:italic;margin-bottom:20px}
+.test .author{display:flex;align-items:center;gap:12px}
+.test .avatar{width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,#0d6efd,#6610f2);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+.test .author-info strong{display:block;font-size:15px}
+.test .author-info span{color:#889;font-size:13px}
+/* Contact + Map */
+.contact{background:#fff}
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:50px;margin-top:50px}
+.contact-form{background:#f8faff;padding:45px;border-radius:20px}
+.contact-form h3{font-size:26px;margin-bottom:8px}
+.contact-form>p{color:#667;margin-bottom:30px;font-size:15px}
+.form-group{margin-bottom:20px}
+.form-group label{display:block;font-weight:600;font-size:14px;margin-bottom:8px;color:#1a2332}
+.form-group input,.form-group textarea,.form-group select{width:100%;padding:14px 18px;border:1.5px solid #e0e6f0;border-radius:10px;font-size:15px;font-family:inherit;transition:.3s;background:#fff}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{outline:none;border-color:#0d6efd;box-shadow:0 0 0 4px rgba(13,110,253,.1)}
+.form-group textarea{resize:vertical;min-height:120px}
+.form-submit{width:100%;padding:16px;background:#0d6efd;color:#fff;border:none;border-radius:10px;font-size:16px;font-weight:600;cursor:pointer;transition:.3s}
+.form-submit:hover{background:#0a58ca;transform:translateY(-2px);box-shadow:0 10px 25px rgba(13,110,253,.3)}
+.contact-info{display:flex;flex-direction:column;gap:25px}
+.info-card{background:#f8faff;padding:25px;border-radius:15px;display:flex;gap:20px;align-items:flex-start}
+.info-card .ic{width:50px;height:50px;background:#0d6efd;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.info-card h4{font-size:16px;margin-bottom:5px}
+.info-card p{color:#667;font-size:14px;line-height:1.6}
+.map-wrap{margin-top:25px;border-radius:15px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.map-wrap iframe{width:100%;height:280px;border:0;display:block}
+/* CTA */
+.cta{padding:80px 8%;background:linear-gradient(135deg,#1a2332,#0d6efd);color:#fff;text-align:center;border-radius:0}
+.cta h2{font-size:40px;margin-bottom:20px}
+.cta p{font-size:18px;opacity:.9;margin-bottom:35px;max-width:600px;margin-left:auto;margin-right:auto}
+.cta .btn-primary{background:#fff;color:#0d6efd}
+.cta .btn-primary:hover{background:#f0f6ff}
+/* Footer */
+footer{background:#1a2332;color:#aab;padding:70px 8% 30px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:50px}
+.footer-col h4{color:#fff;font-size:17px;margin-bottom:20px}
+.footer-col p,.footer-col a{color:#aab;font-size:14px;line-height:1.9;text-decoration:none;display:block}
+.footer-col a:hover{color:#fff}
+.footer-bottom{border-top:1px solid #2a3550;padding-top:25px;text-align:center;font-size:14px;color:#778}
+@media(max-width:900px){.hero,.about-grid,.contact-wrap{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}.hero h1{font-size:36px}}
+@media(max-width:700px){nav{flex-wrap:wrap;justify-content:center;gap:12px;padding:14px 5%}nav ul{flex-wrap:wrap;justify-content:center;gap:8px 16px}nav a{font-size:13px}.hero h1{font-size:clamp(32px,10vw,44px)}h2{font-size:clamp(26px,8vw,34px)}}
+</style>
+<meta name="robots" content="noindex,nofollow">
+</head>
+<body>
+<nav>
+<div class="logo">Apex<span>Danışmanlık</span></div>
+<ul>
+<li><a href="#hizmetler">Hizmetler</a></li>
+<li><a href="#hakkimizda">Hakkımızda</a></li>
+<li><a href="#yorumlar">Yorumlar</a></li>
+<li><a href="#iletisim" class="nav-cta">İletişime Geç</a></li>
+</ul>
+</nav>
+
+<div class="hero">
+<div>
+<div class="badge">⭐ 15+ Yıllık Deneyim</div>
+<h1>İşinizi <span>Bir Üst Seviyeye</span> Taşıyın</h1>
+<p>Finansal danışmanlık, strateji geliştirme ve kurumsal dönüşüm konularında uzman ekibimizle işletmenize değer katıyoruz.</p>
+<div class="hero-btns">
+<a href="#iletisim" class="btn-primary">Ücretsiz Danışmanlık</a>
+<a href="#hizmetler" class="btn-outline">Hizmetleri Gör</a>
+</div>
+</div>
+<div class="hero-visual">
+<div class="big">📊</div>
+<h3>%98 Müşteri Memnuniyeti</h3>
+<p>500+ başarılı proje</p>
+</div>
+</div>
+
+<section id="hizmetler">
+<div class="section-head">
+<div class="tag">Hizmetlerimiz</div>
+<h2>Size Özel Çözümler</h2>
+<p>Her işletme farklıdır. İhtiyaçlarınıza özel stratejiler geliştiriyoruz.</p>
+</div>
+<div class="services">
+<div class="service"><div class="icon">💼</div><h3>Finansal Danışmanlık</h3><p>Bütçe yönetimi, yatırım stratejileri ve finansal analiz hizmetleri.</p><a href="#iletisim">Detaylı Bilgi →</a></div>
+<div class="service"><div class="icon">📈</div><h3>Strateji Geliştirme</h3><p>Pazar analizi, rekabet değerlendirmesi ve büyüme planlaması.</p><a href="#iletisim">Detaylı Bilgi →</a></div>
+<div class="service"><div class="icon">🎯</div><h3>Kurumsal Dönüşüm</h3><p>Dijital dönüşüm, süreç iyileştirme ve organizasyonel gelişim.</p><a href="#iletisim">Detaylı Bilgi →</a></div>
+<div class="service"><div class="icon">💡</div><h3>İnovasyon Yönetimi</h3><p>Yeni ürün geliştirme ve inovasyon kültürü oluşturma.</p><a href="#iletisim">Detaylı Bilgi →</a></div>
+<div class="service"><div class="icon">👥</div><h3>İK Danışmanlığı</h3><p>Yetlendirme, performans yönetimi ve ekip gelişimi.</p><a href="#iletisim">Detaylı Bilgi →</a></div>
+<div class="service"><div class="icon">📣</div><h3>Pazarlama Stratejisi</h3><p>Dijital pazarlama, marka yönetimi ve müşteri deneyimi.</p><a href="#iletisim">Detaylı Bilgi →</a></div>
+</div>
+</section>
+
+<section class="about" id="hakkimizda">
+<div class="about-grid">
+<div class="about-img">🏢</div>
+<div class="about-content">
+<h2>Neden Apex Danışmanlık?</h2>
+<p>2009'dan bu yana Türkiye'nin önde gelen şirketlerine danışmanlık hizmeti sunuyoruz. Uzman ekibimiz, sektör deneyimi ve veri odaklı yaklaşımımızla işletmenizin potansiyelini ortaya çıkarıyoruz.</p>
+<ul class="about-features">
+<li>Sektöründe uzman danışmanlar</li>
+<li>Veri odaklı stratejiler</li>
+<li>7/24 destek hattı</li>
+<li>Gizlilik garantisi</li>
+<li>Sonuç odaklı yaklaşım</li>
+</ul>
+</div>
+</div>
+</section>
+
+<div class="stats">
+<div class="stats-grid">
+<div class="stat"><div class="num">15+</div><div class="lbl">Yıllık Deneyim</div></div>
+<div class="stat"><div class="num">500+</div><div class="lbl">Tamamlanan Proje</div></div>
+<div class="stat"><div class="num">200+</div><div class="lbl">Mutlu Müşteri</div></div>
+<div class="stat"><div class="num">%98</div><div class="lbl">Memnuniyet Oranı</div></div>
+</div>
+</div>
+
+<section class="testimonials" id="yorumlar">
+<div class="section-head">
+<div class="tag">Müşteri Yorumları</div>
+<h2>Bize Güvenenler</h2>
+</div>
+<div class="test-grid">
+<div class="test"><div class="stars">★★★★★</div><p>"Apex ekibi ile çalışmak işimizi tamamen dönüştürdü. 6 ayda %40 büyüme sağladık."</p><div class="author"><div class="avatar">AY</div><div class="author-info"><strong>Ahmet Yılmaz</strong><span>CEO, TechCo</span></div></div></div>
+<div class="test"><div class="stars">★★★★★</div><p>"Profesyonel, güvenilir ve sonuç odaklı. Kesinlikle tavsiye ederim."</p><div class="author"><div class="avatar">MK</div><div class="author-info"><strong>Merve Kaya</strong><span>Kurucu, DesignHub</span></div></div></div>
+<div class="test"><div class="stars">★★★★★</div><p>"Finansal danışmanlık hizmetleri sayesinde maliyetlerimizi %30 azalttık."</p><div class="author"><div class="avatar">SD</div><div class="author-info"><strong>Selim Demir</strong><span>CFO, LogiTrans</span></div></div></div>
+</div>
+</section>
+
+<section class="contact" id="iletisim">
+<div class="section-head">
+<div class="tag">İletişim</div>
+<h2>Bize Ulaşın</h2>
+<p>Formu doldurun, 24 saat içinde size dönüş yapalım.</p>
+</div>
+<div class="contact-wrap">
+<form class="contact-form" onsubmit="alert('Mesajınız alındı! En kısa sürede size dönüş yapacağız.');return false;">
+<h3>Ücretsiz Danışmanlık Talebi</h3>
+<p>Tüm alanları doldurun, size özel çözümler sunalım.</p>
+<div class="form-group"><label>Ad Soyad *</label><input type="text" placeholder="Adınız ve soyadınız" required></div>
+<div class="form-group"><label>E-posta *</label><input type="email" placeholder="ornek@mail.com" required></div>
+<div class="form-group"><label>Telefon</label><input type="tel" placeholder="05xx xxx xx xx"></div>
+<div class="form-group"><label>Hizmet Seçin *</label>
+<select required>
+<option value="">Seçiniz...</option>
+<option>Finansal Danışmanlık</option>
+<option>Strateji Geliştirme</option>
+<option>Kurumsal Dönüşüm</option>
+<option>İK Danışmanlığı</option>
+<option>Pazarlama Stratejisi</option>
+</select></div>
+<div class="form-group"><label>Mesajınız *</label><textarea placeholder="Projeniz hakkında kısa bilgi..." required></textarea></div>
+<button type="submit" class="form-submit">Mesaj Gönder →</button>
+</form>
+<div class="contact-info">
+<div class="info-card"><div class="ic">📍</div><div><h4>Adres</h4><p>Levent Mah. Büyükdere Cad. No:120<br>Şişli / İstanbul</p></div></div>
+<div class="info-card"><div class="ic">📞</div><div><h4>Telefon</h4><p>+90 212 000 00 00<br>+90 532 000 00 00</p></div></div>
+<div class="info-card"><div class="ic">✉️</div><div><h4>E-posta</h4><p>info@apexdanismanlik.com<br>destek@apexdanismanlik.com</p></div></div>
+<div class="info-card"><div class="ic">🕐</div><div><h4>Çalışma Saatleri</h4><p>Pzt - Cum: 09:00 - 18:00<br>Cmt: 10:00 - 14:00</p></div></div>
+<div class="map-wrap">
+<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3008.9!2d29.0!3d41.08!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zTGV2ZW50LCDFnGnFn2xp!5e0!3m2!1str!2str!4v1234567890" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div>
+</div>
+</div>
+</section>
+
+<div class="cta">
+<h2>İşinizi Büyütmeye Hazır mısınız?</h2>
+<p>Ücretsiz ilk görüşme için hemen bize ulaşın.</p>
+<a href="#iletisim" class="btn-primary">Hemen Başlayın</a>
+</div>
+
+<footer>
+<div class="footer-grid">
+<div class="footer-col"><h4>Apex Danışmanlık</h4><p>15+ yıllık deneyimle işletmenize değer katıyoruz. Veri odaklı stratejilerle büyümenizi hızlandırıyoruz.</p></div>
+<div class="footer-col"><h4>Hizmetler</h4><a href="#">Finansal Danışmanlık</a><a href="#">Strateji Geliştirme</a><a href="#">Kurumsal Dönüşüm</a><a href="#">İK Danışmanlığı</a></div>
+<div class="footer-col"><h4>Şirket</h4><a href="#hakkimizda">Hakkımızda</a><a href="#yorumlar">Yorumlar</a><a href="#iletisim">İletişim</a><a href="#">Kariyer</a></div>
+<div class="footer-col"><h4>İletişim</h4><a href="tel:+902120000000">📞 0212 000 00 00</a><a href="mailto:info@apexdanismanlik.com">✉️ info@apexdanismanlik.com</a><p>📍 Levent, İstanbul</p></div>
+</div>
+<div class="footer-bottom">© 2024 Apex Danışmanlık. Tüm hakları saklıdır.</div>
+</footer>
+<style>.uek-back{position:fixed;left:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:1px solid rgba(226,182,92,.55);border-radius:999px;background:rgba(8,9,11,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#f3f0e8;font:600 14px/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;box-shadow:0 10px 30px -10px rgba(0,0,0,.7)}.uek-back:hover{border-color:#f7dc95;color:#f7dc95}</style><script>if(self===top)document.write('<a class="uek-back" href="../">\u2190 UEK Designer \u00b7 Taslaklar</a>')</script>
+</body>
+</html>

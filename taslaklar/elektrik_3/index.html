@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>X ELEKTRİK // Bento Stüdyo — Tesisat, Pano, Evrak, Avize & Akıllı Ev</title>
+    <style>
+        :root {
+            --bg: #0f1115;
+            --surface: #171a21;
+            --surface-2: #1e232d;
+            --text: #f3f5f8;
+            --muted: #9aa3b2;
+            --line: rgba(255, 255, 255, 0.09);
+            --accent: #a3e635;
+            --accent-2: #38bdf8;
+            --warm: #fb923c;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.5;
+            padding: 20px;
+        }
+
+        .bento-shell {
+            max-width: 1380px;
+            margin: 0 auto;
+        }
+
+        /* Üst Bento Kontrol Çubuğu */
+        .top-bar {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            padding: 16px 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        .brand {
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-pill {
+            background: var(--accent);
+            color: #0f1115;
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 3px 9px;
+            border-radius: 999px;
+            text-transform: uppercase;
+        }
+
+        .mode-tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .mode-btn {
+            background: var(--surface-2);
+            color: var(--muted);
+            border: 1px solid var(--line);
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .mode-btn:hover {
+            color: var(--text);
+            border-color: rgba(255,255,255,0.25);
+        }
+
+        .mode-btn.active {
+            background: var(--text);
+            color: var(--bg);
+            border-color: var(--text);
+        }
+
+        /* Ana Bento Izgarası */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: minmax(180px, auto);
+            gap: 16px;
+        }
+
+        .bento-box {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 24px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.22s ease, border-color 0.22s ease;
+        }
+
+        .bento-box:hover {
+            transform: translateY(-3px);
+            border-color: rgba(163, 230, 53, 0.45);
+        }
+
+        .bento-box.hidden-by-filter {
+            display: none;
+        }
+
+        .span-2 {
+            grid-column: span 2;
+        }
+
+        .row-2 {
+            grid-row: span 2;
+        }
+
+        .hero-box {
+            background: linear-gradient(135deg, #1d2432 0%, #151820 100%);
+        }
+
+        .accent-box {
+            background: linear-gradient(145deg, rgba(163, 230, 53, 0.16), rgba(23, 26, 33, 0.95));
+            border-color: rgba(163, 230, 53, 0.35);
+        }
+
+        .sky-box {
+            background: linear-gradient(145deg, rgba(56, 189, 248, 0.15), rgba(23, 26, 33, 0.95));
+            border-color: rgba(56, 189, 248, 0.3);
+        }
+
+        .warm-box {
+            background: linear-gradient(145deg, rgba(251, 146, 60, 0.15), rgba(23, 26, 33, 0.95));
+            border-color: rgba(251, 146, 60, 0.3);
+        }
+
+        .eyebrow {
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .sky-box .eyebrow { color: var(--accent-2); }
+        .warm-box .eyebrow { color: var(--warm); }
+
+        .hero-box h1 {
+            font-size: clamp(1.65rem, 2.9vw, 2.45rem);
+            line-height: 1.12;
+            letter-spacing: -0.03em;
+            margin-bottom: 12px;
+        }
+
+        .hero-box p {
+            color: var(--muted);
+            font-size: 0.95rem;
+            max-width: 580px;
+        }
+
+        .bento-box h2, .bento-box h3 {
+            font-size: 1.14rem;
+            margin-bottom: 6px;
+            letter-spacing: -0.01em;
+        }
+
+        .bento-box p.desc {
+            color: var(--muted);
+            font-size: 0.88rem;
+        }
+
+        .bento-thumb {
+            width: 100%;
+            height: 155px;
+            object-fit: cover;
+            border-radius: 16px;
+            margin-bottom: 14px;
+            border: 1px solid var(--line);
+        }
+
+        .big-stat {
+            font-size: 2.25rem;
+            font-weight: 800;
+            line-height: 1;
+            color: var(--accent);
+            margin: 6px 0;
+        }
+
+        .pick-btn {
+            margin-top: 14px;
+            align-self: flex-start;
+            background: var(--surface-2);
+            color: var(--text);
+            border: 1px solid var(--line);
+            padding: 8px 13px;
+            border-radius: 12px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .pick-btn:hover, .pick-btn.picked {
+            background: var(--accent);
+            color: #0f1115;
+            border-color: var(--accent);
+        }
+
+        /* Sepet / Seçim Kutusu */
+        .selection-panel {
+            margin-top: 16px;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 24px;
+            padding: 22px;
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 22px;
+        }
+
+        .chip-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .selected-chip {
+            background: var(--surface-2);
+            border: 1px solid rgba(163, 230, 53, 0.4);
+            color: var(--text);
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .selected-chip button {
+            background: none;
+            border: none;
+            color: var(--warm);
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .bento-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .bento-form input, .bento-form textarea {
+            background: var(--surface-2);
+            border: 1px solid var(--line);
+            color: var(--text);
+            padding: 11px 13px;
+            border-radius: 14px;
+            font-size: 0.88rem;
+            font-family: inherit;
+        }
+
+        .bento-form textarea, .bento-form .full-row {
+            grid-column: span 2;
+        }
+
+        .submit-bento {
+            background: var(--accent);
+            color: #0f1115;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 14px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.8rem;
+            padding: 20px 8px 6px;
+        }
+
+        @media (max-width: 1024px) {
+            .bento-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .selection-panel {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 620px) {
+            body { padding: 12px; }
+            .bento-grid {
+                grid-template-columns: 1fr;
+            }
+            .span-2, .row-2, .bento-form textarea, .bento-form .full-row {
+                grid-column: span 1;
+                grid-row: span 1;
+            }
+            .bento-form {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+<meta name="robots" content="noindex,nofollow">
+</head>
+<body>
+    <div class="bento-shell">
+        <div class="top-bar">
+            <div class="brand">
+                <span>X ELEKTRİK // BENTO STÜDYO</span>
+                <span class="brand-pill">Yerel Elektrik</span>
+            </div>
+            <div class="mode-tabs">
+                <button class="mode-btn active" onclick="filterBento('all', this)">Tümü</button>
+                <button class="mode-btn" onclick="filterBento('tesisat', this)">Kablo & Pano</button>
+                <button class="mode-btn" onclick="filterBento('evrak', this)">Abonelik Evrak</button>
+                <button class="mode-btn" onclick="filterBento('urun', this)">Avize & Ürün</button>
+                <button class="mode-btn" onclick="filterBento('akilli', this)">Akıllı Ev</button>
+            </div>
+        </div>
+
+        <div class="bento-grid">
+            <!-- Geniş Başlık Kutusu -->
+            <div class="bento-box span-2 hero-box" data-cat="all">
+                <div>
+                    <span class="eyebrow">X ELEKTRİK • BENTO GRID ARAYÜZÜ</span>
+                    <h1>Kablo Tesisatı, Pano, Abonelik Evrak, Avize ve Akıllı Ev Hattı</h1>
+                    <p>Yerel elektrikçi ekibimizle kablo tesisatı döşüyor, sigorta/dağıtım panosu hazırlıyor, abonelik evraklarını takip ediyor, avize-lamba ve malzeme satışı yapıyor ve akıllı ev hatlarını çekiyoruz.</p>
+                </div>
+                <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
+                    <span class="brand-pill" style="background:rgba(255,255,255,0.08); color:var(--text);">Servis: 0 (850) 000 00 00</span>
+                    <span class="brand-pill" style="background:rgba(255,255,255,0.08); color:var(--text);">Keşif & Ürün Desteği</span>
+                </div>
+            </div>
+
+            <!-- Kutu: Kablo Tesisatı -->
+            <div class="bento-box accent-box" data-cat="tesisat">
+                <div>
+                    <span class="eyebrow">KABLO TESİSATI</span>
+                    <h3>Kablo Tesisatı Döşeme</h3>
+                    <p class="desc">Ev, iş yeri ve apartmanlarda hat çekimi, buat bağlantıları, topraklama ve arıza yenileme.</p>
+                </div>
+                <button class="pick-btn" onclick="toggleItem('Kablo Tesisatı Döşeme', this)">+ Seçime Ekle</button>
+            </div>
+
+            <!-- Kutu: Pano Hazırlama -->
+            <div class="bento-box sky-box" data-cat="tesisat">
+                <div>
+                    <span class="eyebrow">PANO HAZIRLAMA</span>
+                    <h3>Elektrik Panosu Hazırlama</h3>
+                    <p class="desc">Sigorta, kaçak akım rölesi, klemens ve faz dengeli ana/daire pano montajı ve etiketleme.</p>
+                </div>
+                <button class="pick-btn" onclick="toggleItem('Elektrik Panosu Hazırlama', this)">+ Seçime Ekle</button>
+            </div>
+
+            <!-- Dikey Büyük Kutu: Avize, Lamba & Elektrik Ürünleri -->
+            <div class="bento-box row-2 warm-box" data-cat="urun">
+                <div>
+                    <img src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcRNqgroZI-XfgLpS2ghCRBFgjB20GQ31svHFSaFIZUTT0ySwEzJm-uoLtKJayJuxW7yx3PuZKCPfrKZjOQ" alt="Modern avize ve aydınlatma ürünü" class="bento-thumb">
+                    <span class="eyebrow">AVİZE, LAMBA & MALZEME</span>
+                    <h3>Avize, Lamba & Elektrik Ürün Satışı</h3>
+                    <p class="desc">Salon avizeleri, aplikler, LED spotlar, priz-anahtar serileri, sigorta ve kablo ürünleri stoktan satış ve montaj desteğiyle sunulur.</p>
+                </div>
+                <button class="pick-btn" onclick="toggleItem('Avize, Lamba & Elektrik Ürün Satışı', this)">+ Seçime Ekle</button>
+            </div>
+
+            <!-- Kutu: Abonelik Evrak -->
+            <div class="bento-box" data-cat="evrak">
+                <div>
+                    <span class="eyebrow">ABONELİK EVRAK</span>
+                    <h3>Abonelik İşlemleri Evrak Takibi</h3>
+                    <p class="desc">Yeni abonelik, güç artırımı ve başvuru süreçleri için evrak ve dosya hazırlığı.</p>
+                </div>
+                <button class="pick-btn" onclick="toggleItem('Abonelik İşlemleri Evrak Takibi', this)">+ Seçime Ekle</button>
+            </div>
+
+            <!-- Kutu: Akıllı Ev Hattı -->
+            <div class="bento-box sky-box" data-cat="akilli">
+                <div>
+                    <span class="eyebrow">AKILLI EV HATTI</span>
+                    <h3>Akıllı Ev Sistemi Hattı Çekimi</h3>
+                    <p class="desc">Aydınlatma, panjur, sensör ve otomasyon hatlarının sıva altı kablo çekimi.</p>
+                </div>
+                <button class="pick-btn" onclick="toggleItem('Akıllı Ev Sistemi Hattı Çekimi', this)">+ Seçime Ekle</button>
+            </div>
+
+            <!-- Geniş Kutu: Özet & Seçim Durumu -->
+            <div class="bento-box span-2" data-cat="all">
+                <div>
+                    <span class="eyebrow">X ELEKTRİK SEÇİM ÖZETİ</span>
+                    <h3>İhtiyacınız Olan Kutuları Seçin, Tek Talep ile Gönderin</h3>
+                    <p class="desc">Kablo tesisatı, pano hazırlama, abonelik evrak, avize/lamba satışı veya akıllı ev hattı kutularını işaretleyip alttan keşif/sipariş talebi oluşturabilirsiniz.</p>
+                </div>
+                <div style="margin-top:12px; font-size:0.86rem; color:var(--accent);">Seçili Kalem Sayısı: <strong id="countLabel">0</strong></div>
+            </div>
+        </div>
+
+        <!-- Seçilen Kutular & Talep Formu -->
+        <section class="selection-panel">
+            <div>
+                <span class="eyebrow">SEÇİM SEPETİ</span>
+                <h3>Seçtiğiniz X Elektrik Kalemleri</h3>
+                <p class="desc">Kutulardaki butonlara tıklayarak aşağıya kalem ekleyebilir veya çıkarabilirsin.</p>
+                <div class="chip-list" id="chipList">
+                    <span class="desc" id="emptyNote">Henüz bir kutu seçilmedi.</span>
+                </div>
+            </div>
+
+            <form class="bento-form" onsubmit="event.preventDefault(); sendBentoRequest();">
+                <input type="text" id="bName" placeholder="Adınız Soyadınız / Firma" required>
+                <input type="tel" id="bPhone" placeholder="Telefon Numaranız" required>
+                <textarea id="bNote" rows="2" placeholder="Adres, pano/abonelik detayı, avize/lamba veya akıllı ev hat notu..."></textarea>
+                <button type="submit" class="submit-bento full-row">X Elektrik Talebini Gönder</button>
+            </form>
+        </section>
+
+        <footer>X Elektrik // Bento Stüdyo Arayüz Taslağı — 2026</footer>
+    </div>
+
+    <script>
+        const pickedItems = new Set();
+
+        function filterBento(cat, btn) {
+            document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            document.querySelectorAll('.bento-box').forEach(box => {
+                const boxCat = box.getAttribute('data-cat');
+                if (cat === 'all' || boxCat === 'all' || boxCat === cat) {
+                    box.classList.remove('hidden-by-filter');
+                } else {
+                    box.classList.add('hidden-by-filter');
+                }
+            });
+        }
+
+        function toggleItem(name, btn) {
+            if (pickedItems.has(name)) {
+                pickedItems.delete(name);
+                btn.classList.remove('picked');
+                btn.textContent = '+ Seçime Ekle';
+            } else {
+                pickedItems.add(name);
+                btn.classList.add('picked');
+                btn.textContent = '✓ Seçildi';
+            }
+            renderChips();
+        }
+
+        function removeChip(name) {
+            pickedItems.delete(name);
+            document.querySelectorAll('.pick-btn').forEach(btn => {
+                if (btn.getAttribute('onclick')?.includes(name)) {
+                    btn.classList.remove('picked');
+                    btn.textContent = '+ Seçime Ekle';
+                }
+            });
+            renderChips();
+        }
+
+        function renderChips() {
+            const list = document.getElementById('chipList');
+            document.getElementById('countLabel').textContent = pickedItems.size;
+
+            if (pickedItems.size === 0) {
+                list.innerHTML = '<span class="desc">Henüz bir kutu seçilmedi.</span>';
+                return;
+            }
+
+            list.innerHTML = Array.from(pickedItems).map(name => `
+                <span class="selected-chip">
+                    ${name}
+                    <button type="button" onclick="removeChip('${name.replace(/'/g, "\\'")}')">×</button>
+                </span>
+            `).join('');
+        }
+
+        function sendBentoRequest() {
+            const name = document.getElementById('bName').value.trim();
+            const items = pickedItems.size ? Array.from(pickedItems).join(', ') : 'Genel X Elektrik Talebi';
+            alert(`X Elektrik talebi alındı!\nAd/Firma: ${name}\nSeçilen Kalemler: ${items}`);
+            document.querySelector('.bento-form').reset();
+            pickedItems.clear();
+            document.querySelectorAll('.pick-btn').forEach(btn => {
+                btn.classList.remove('picked');
+                btn.textContent = '+ Seçime Ekle';
+            });
+            renderChips();
+        }
+    </script>
+<style>.uek-back{position:fixed;left:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:1px solid rgba(226,182,92,.55);border-radius:999px;background:rgba(8,9,11,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#f3f0e8;font:600 14px/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;box-shadow:0 10px 30px -10px rgba(0,0,0,.7)}.uek-back:hover{border-color:#f7dc95;color:#f7dc95}</style><script>if(self===top)document.write('<a class="uek-back" href="../">\u2190 UEK Designer \u00b7 Taslaklar</a>')</script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATÖLYE NORM | Mutfak Renk Stüdyosu — Kapağını Seç, Mutfağını Gör</title>
+<style>
+:root{--bg:#f6f1ea;--ink:#2b2623;--mut:#7a6f66;--line:#e3d9cc;--acc:#b4532a;--card:#fffdf9}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 "Segoe UI",system-ui,sans-serif}
+h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.01em}
+a{color:inherit}
+.wrap{width:min(1180px,calc(100% - 40px));margin-inline:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0}
+.logo{font-family:Georgia,serif;font-size:22px;letter-spacing:.18em;text-decoration:none}
+.logo b{color:var(--acc);font-weight:500}
+nav{display:flex;gap:26px;align-items:center;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+nav a{text-decoration:none;color:var(--mut)}nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border:1.5px solid var(--ink);border-radius:999px;background:var(--ink);color:#fff;font:600 14px inherit;letter-spacing:.05em;text-decoration:none;cursor:pointer;transition:.2s}
+.btn:hover{background:var(--acc);border-color:var(--acc)}
+.btn.o{background:transparent;color:var(--ink)}.btn.o:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end;padding:30px 0 40px}
+.eye{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);font-weight:700}
+.hero h1{margin:14px 0 18px;font-size:clamp(40px,6vw,76px);line-height:1.02}
+.hero h1 em{color:var(--acc);font-style:italic}
+.hero p{max-width:480px;color:var(--mut);font-size:18px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.hero-art{height:300px;border-radius:200px 200px 24px 24px;background:linear-gradient(160deg,#d9c3a6,#b4532a);position:relative;overflow:hidden}
+.hero-art::before{content:"";position:absolute;left:12%;right:12%;bottom:0;height:46%;background:#2b2623;border-radius:16px 16px 0 0}
+.hero-art::after{content:"";position:absolute;left:18%;top:20%;width:64%;height:30%;background:rgba(255,255,255,.35);border-radius:12px}
+.studio{background:var(--card);border:1px solid var(--line);border-radius:32px;padding:clamp(16px,3vw,34px);box-shadow:0 40px 80px -50px rgba(43,38,35,.5)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.sh h2{font-size:clamp(28px,3.6vw,42px)}
+.presets{display:flex;gap:8px;flex-wrap:wrap}
+.pill{padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:#fff;font:600 13.5px inherit;color:var(--ink);cursor:pointer;transition:.15s}
+.pill:hover,.pill.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.view{position:relative;border-radius:22px;overflow:hidden;background:#ece4d8;user-select:none;touch-action:pan-y}
+.view svg{display:block;width:100%;height:auto}
+.view .old{position:absolute;inset:0;clip-path:inset(0 50% 0 0)}
+.view .tagl,.view .tagr{position:absolute;top:14px;padding:5px 14px;border-radius:999px;background:rgba(43,38,35,.78);color:#fff;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.view .tagl{left:14px}.view .tagr{right:14px;background:var(--acc)}
+.handle{position:absolute;top:0;bottom:0;left:50%;width:3px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.15);pointer-events:none}
+.handle::after{content:"⇆";position:absolute;top:50%;left:50%;translate:-50% -50%;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.25);font-size:18px}
+#cmp{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
+.panel{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:26px}
+.panel h3{font-family:inherit;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-bottom:10px;font-weight:700}
+.sw{display:flex;flex-wrap:wrap;gap:10px}
+.sw label{position:relative;cursor:pointer;text-align:center;width:62px}
+.sw input{position:absolute;opacity:0}
+.sw i{display:block;width:52px;height:52px;margin:0 auto 4px;border-radius:14px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);transition:.15s}
+.sw input:checked+i{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--ink)}
+.sw input:focus-visible+i{outline:2px solid var(--acc);outline-offset:4px}
+.sw span{display:block;font-size:11.5px;line-height:1.25;color:var(--mut)}
+.len{display:flex;align-items:center;gap:14px;margin-top:22px;padding-top:22px;border-top:1px solid var(--line);flex-wrap:wrap}
+.len label{font-weight:600}
+.len input[type=range]{flex:1;min-width:160px;accent-color:var(--acc)}
+.len output{min-width:70px;font-family:Georgia,serif;font-size:22px}
+.quote{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:22px;padding:22px 26px;border-radius:20px;background:var(--ink);color:#fff}
+.quote small{display:block;color:#bfb4a8;font-size:13px}
+.quote strong{font-family:Georgia,serif;font-size:clamp(24px,3vw,34px);font-weight:500}
+.quote .btn{background:var(--acc);border-color:var(--acc)}
+.quote .btn:hover{background:#fff;color:var(--ink);border-color:#fff}
+section.s{padding:70px 0 20px}
+.s h2{font-size:clamp(28px,3.6vw,44px);margin-bottom:10px}
+.s .lead{color:var(--mut);max-width:560px;margin-bottom:30px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.c{padding:26px;background:var(--card);border:1px solid var(--line);border-radius:22px}
+.c b{font-family:Georgia,serif;font-size:34px;color:var(--acc);font-weight:500}
+.c h3{font-size:20px;margin:6px 0}.c p{color:var(--mut);font-size:15px}
+footer{margin-top:70px;padding:34px 0;border-top:1px solid var(--line);text-align:center;color:var(--mut);font-size:14px}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.hero-art{height:200px}.panel{grid-template-columns:1fr}.g4{grid-template-columns:repeat(2,1fr)}nav a:not(.btn){display:none}}
+@media(max-width:520px){.g4{grid-template-columns:1fr}}
+</style>
+<meta name="robots" content="noindex,nofollow">
+</head>
+<body>
+<div class="wrap">
+<header><a class="logo" href="#">ATÖLYE <b>NORM</b></a><nav><a href="#studyo">Renk Stüdyosu</a><a href="#surec">Süreç</a><a class="btn o" href="#studyo">Mutfağını Tasarla</a></nav></header>
+
+<div class="hero">
+<div>
+<span class="eye">Özel ölçü mutfak &amp; iç mekân</span>
+<h1>Mutfağını <em>almadan önce</em> gör.</h1>
+<p>Kapak, tezgah ve kulp seçimini canlı çizimde dene; eski mutfağınla yeni halini kaydırıcıyla karşılaştır, tahmini bütçeni anında gör.</p>
+<div class="cta"><a class="btn" href="#studyo">Stüdyoyu Aç</a><a class="btn o" href="#surec">Nasıl çalışıyoruz</a></div>
+</div>
+<div class="hero-art" aria-hidden="true"></div>
+</div>
+
+<div class="studio" id="studyo">
+<div class="sh"><h2>Renk Stüdyosu</h2>
+<div class="presets" id="presets"></div></div>
+<div class="view" id="view">
+<div id="newK"></div>
+<div class="old" id="oldK"></div>
+<span class="tagl">Mevcut</span><span class="tagr">Yeni</span>
+<div class="handle" id="hd"></div>
+<input id="cmp" type="range" min="0" max="100" value="50" aria-label="Önce ve sonra karşılaştırma">
+</div>
+<div class="panel">
+<div><h3>Kapak rengi</h3><div class="sw" id="swK"></div></div>
+<div><h3>Tezgah</h3><div class="sw" id="swT"></div></div>
+<div><h3>Kulp</h3><div class="sw" id="swH"></div></div>
+</div>
+<div class="len"><label for="len">Tezgah uzunluğu</label><input type="range" id="len" min="2.5" max="8" step="0.5" value="4.5"><output id="lenO">4,5 m</output></div>
+<div class="quote"><div><small>Tahmini bütçe (kapak, tezgah ve kulp dahil)</small><strong id="price">—</strong></div><a class="btn" id="wa" href="#" target="_blank" rel="noopener">Seçimimi WhatsApp'tan Gönder</a></div>
+</div>
+
+<section class="s" id="surec">
+<h2>Ölçüden montaja</h2><p class="lead">Mutfağınız kendi atölyemizde, sizin onayınızla üretilir.</p>
+<div class="g4">
+<div class="c"><b>01</b><h3>Yerinde ölçü</h3><p>Ücretsiz ölçü ve ihtiyaç görüşmesi.</p></div>
+<div class="c"><b>02</b><h3>3D çizim</h3><p>Seçtiğiniz renk ve malzemeyle fotogerçekçi sunum.</p></div>
+<div class="c"><b>03</b><h3>Atölye üretimi</h3><p>CNC kesim, bantlama, kapak ve çekmece montajı.</p></div>
+<div class="c"><b>04</b><h3>Temiz montaj</h3><p>Sözleşmedeki tarihte kurulum ve teslim.</p></div>
+</div>
+</section>
+<footer>© 2026 ATÖLYE NORM — Mutfak &amp; İç Mekân · Taslak tasarım (demo)</footer>
+</div>
+
+<script>
+const K=[{k:'krem',n:'Mat krem',c:'#e8dfd0',f:1},{k:'adacayi',n:'Adaçayı',c:'#8da38b',f:1.05},{k:'mavi',n:'Gece mavisi',c:'#27374d',f:1.08},{k:'tera',n:'Terracotta',c:'#b4532a',f:1.08},{k:'antra',n:'Antrasit',c:'#363a40',f:1.05},{k:'ceviz',n:'Ceviz',c:'#6c4a35',f:1.25,wood:1}];
+const T=[{k:'kuvars',n:'Beyaz kuvars',c:'#f3f1ec',add:3200},{k:'granit',n:'Siyah granit',c:'#25272a',add:2600},{k:'trav',n:'Traverten',c:'#cdbca2',add:3800},{k:'ahsap',n:'Ahşap',c:'#7c5a3d',add:1800}];
+const H=[{k:'altin',n:'Fırçalı altın',c:'#c9a24a',add:450},{k:'siyah',n:'Mat siyah',c:'#1d1d1f',add:300},{k:'krom',n:'Krom',c:'#c4cbd2',add:250},{k:'yok',n:'Kulpsuz',c:null,add:900}];
+const OLD={c:'#d8c9a5',t:'#a99a7c',h:'#8a7f6b',old:1};
+const P={'Sıcak minimal':['krem','trav','altin'],'Modern koyu':['mavi','kuvars','altin'],'Doğal orman':['adacayi','ahsap','siyah'],'Endüstriyel':['antra','granit','krom'],'Toprak':['tera','kuvars','yok']};
+const st={k:'adacayi',t:'kuvars',h:'altin',len:4.5};
+const $=s=>document.querySelector(s);
+const sw=(id,arr,key)=>{$(id).innerHTML=arr.map(a=>`<label><input type="radio" name="${key}" value="${a.k}"><i style="background:${a.c||'repeating-linear-gradient(45deg,#fff,#fff 4px,#eee 4px,#eee 8px)'}"></i><span>${a.n}</span></label>`).join('')};
+sw('#swK',K,'k');sw('#swT',T,'t');sw('#swH',H,'h');
+$('#presets').innerHTML=Object.keys(P).map(n=>`<button class="pill" type="button" data-p="${n}">${n}</button>`).join('');
+function shade(hex,p){const n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255,f=v=>Math.max(0,Math.min(255,Math.round(v+(p<0?v*p:(255-v)*p))));return `#${[f(r),f(g),f(b)].map(v=>v.toString(16).padStart(2,'0')).join('')}`}
+function kitchen(pal,id){
+  const door=pal.c,tb=pal.t,hd=pal.h,wood=pal.wood;
+  const fill=wood?`url(#wd${id})`:door, ln=shade(door,-.18);
+  let s=`<svg viewBox="0 0 800 440" aria-hidden="true"><defs><pattern id="wd${id}" width="40" height="12" patternUnits="userSpaceOnUse"><rect width="40" height="12" fill="${door}"/><path d="M0 3q10-3 20 0t20 0M0 9q10-3 20 0t20 0" stroke="${shade(door,-.25)}" stroke-width="1" fill="none" opacity=".5"/></pattern><linearGradient id="wl${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4eee5"/><stop offset="1" stop-color="#e3d8c8"/></linearGradient></defs>`;
+  s+=`<rect width="800" height="440" fill="url(#wl${id})"/><rect y="404" width="800" height="36" fill="#cbbba4"/>`;
+  // splash
+  s+=`<rect x="40" y="170" width="720" height="96" fill="${shade('#efe7da',pal.old?-.08:0)}"/>`;
+  for(let i=0;i<12;i++)s+=`<path d="M${40+i*60} 170v96" stroke="#00000010"/>`;s+=`<path d="M40 218H760" stroke="#00000010"/>`;
+  // window light
+  s+=`<rect x="330" y="186" width="140" height="64" rx="4" fill="#dff0ff" opacity="${pal.old?.5:.85}"/>`;
+  // upper cabinets
+  const ux=[40,168,296,0,472,600],uw=128;
+  [40,168,296].forEach(x=>s+=`<rect x="${x}" y="36" width="${uw-3}" height="124" rx="3" fill="${fill}" stroke="${ln}"/>`);
+  s+=`<path d="M330 120 L350 40 H450 L470 120Z" fill="${shade('#9aa0a6',pal.old?.2:0)}" stroke="#0002"/><rect x="380" y="120" width="40" height="14" fill="#7d838a"/>`;
+  [472,600].forEach(x=>s+=`<rect x="${x}" y="36" width="${uw+(x===600?32:0)-3}" height="124" rx="3" fill="${fill}" stroke="${ln}"/>`);
+  // base cabinets
+  const bx=[40,168,296,424,552,680];
+  bx.forEach((x,i)=>{const w=i===5?80:128;s+=`<rect x="${x}" y="284" width="${w-3}" height="116" rx="3" fill="${fill}" stroke="${ln}"/>`});
+  s+=`<path d="M40 342H760" stroke="${ln}" opacity=".5"/>`;
+  // handles
+  if(hd){
+    [40,168,296].forEach(x=>s+=`<rect x="${x+104}" y="132" width="6" height="22" rx="3" fill="${hd}"/>`);
+    [472,600].forEach(x=>s+=`<rect x="${x+14}" y="132" width="6" height="22" rx="3" fill="${hd}"/>`);
+    bx.forEach((x,i)=>{const w=i===5?80:128;s+=`<rect x="${x+14}" y="294" width="${w-34}" height="5" rx="2.5" fill="${hd}"/><rect x="${x+14}" y="352" width="${w-34}" height="5" rx="2.5" fill="${hd}"/>`});
+  } else {
+    bx.forEach(x=>s+=`<rect x="${x}" y="284" width="125" height="3" fill="${shade(door,-.3)}" opacity=".6"/>`);
+  }
+  // worktop + sink + hob
+  s+=`<rect x="28" y="264" width="744" height="22" rx="3" fill="${tb}" stroke="#0002"/><rect x="28" y="264" width="744" height="5" fill="#fff" opacity=".25"/>`;
+  s+=`<rect x="300" y="268" width="110" height="10" rx="4" fill="#9aa3ab"/><path d="M355 268v-24q0-8 10-8" stroke="#8b949c" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+  [490,545].forEach(x=>s+=`<circle cx="${x}" cy="272" r="13" fill="#1f2125" opacity=".85"/>`);
+  s+=`</svg>`;return s;
+}
+const get=(a,k)=>a.find(x=>x.k===k);
+function render(){
+  const pal={c:get(K,st.k).c,t:get(T,st.t).c,h:(get(H,st.h)||{}).c,wood:get(K,st.k).wood};
+  $('#newK').innerHTML=kitchen(pal,'n');
+  document.querySelectorAll('input[name=k]').forEach(i=>i.checked=i.value===st.k);
+  document.querySelectorAll('input[name=t]').forEach(i=>i.checked=i.value===st.t);
+  document.querySelectorAll('input[name=h]').forEach(i=>i.checked=i.value===st.h);
+  const per=14500*get(K,st.k).f+get(T,st.t).add+get(H,st.h).add, tot=per*st.len;
+  const r=v=>Math.round(v/1000)*1000, f=n=>n.toLocaleString('tr-TR');
+  $('#price').textContent=f(r(tot*.92))+' – '+f(r(tot*1.08))+' ₺';
+  $('#lenO').textContent=String(st.len).replace('.',',')+' m';
+  const msg=`Merhaba, ATÖLYE NORM mutfak stüdyosundan yazıyorum.%0AKapak: ${get(K,st.k).n}%0ATezgah: ${get(T,st.t).n}%0AKulp: ${get(H,st.h).n}%0AUzunluk: ${st.len} m%0ATahmini: ${f(r(tot*.92))} - ${f(r(tot*1.08))} TL`;
+  $('#wa').href='https://wa.me/905000000000?text='+msg;
+  document.querySelectorAll('.pill').forEach(p=>{const v=P[p.dataset.p];p.classList.toggle('on',v[0]===st.k&&v[1]===st.t&&v[2]===st.h)});
+}
+$('#oldK').innerHTML=kitchen(OLD,'o');
+document.addEventListener('change',e=>{const n=e.target.name;if(['k','t','h'].includes(n)){st[n]=e.target.value;render()}});
+$('#presets').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;[st.k,st.t,st.h]=P[b.dataset.p];render()});
+$('#len').addEventListener('input',e=>{st.len=+e.target.value;render()});
+$('#cmp').addEventListener('input',e=>{const v=+e.target.value;$('#oldK').style.clipPath=`inset(0 ${100-v}% 0 0)`;$('#hd').style.left=v+'%'});
+render();
+</script>
+<style>.uek-back{position:fixed;left:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:1px solid rgba(226,182,92,.55);border-radius:999px;background:rgba(8,9,11,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#f3f0e8;font:600 14px/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;box-shadow:0 10px 30px -10px rgba(0,0,0,.7)}.uek-back:hover{border-color:#f7dc95;color:#f7dc95}</style><script>if(self===top)document.write('<a class="uek-back" href="../">\u2190 UEK Designer \u00b7 Taslaklar</a>')</script>
+</body>
+</html>

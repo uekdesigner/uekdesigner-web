@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>X KAŞ TASARIM | Kaş Tasarımı, Laminasyon, Microblading & Bakım Ürünleri</title>
+    <style>
+        :root {
+            --dark: #161114;
+            --dark-2: #22191e;
+            --card: #2c2027;
+            --light: #faf7f5;
+            --surface: #ffffff;
+            --rose: #be185d;
+            --rose-soft: #f472b6;
+            --gold: #d97706;
+            --gold-bright: #fbbf24;
+            --text: #1f1a1d;
+            --muted: #6b5e65;
+            --border: #eadfe4;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--text);
+            line-height: 1.65;
+            overflow-x: hidden;
+        }
+
+        /* Üst Bilgi Bandı */
+        .top-bar {
+            background-color: var(--dark);
+            color: #f3e8ee;
+            padding: 8px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.86rem;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+        }
+
+        .top-bar strong {
+            color: var(--gold-bright);
+        }
+
+        /* Header & Çok Sayfalı Navigasyon */
+        header {
+            background-color: rgba(22, 17, 20, 0.96);
+            backdrop-filter: blur(10px);
+            color: var(--surface);
+            padding: 16px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.18);
+        }
+
+        .logo {
+            font-size: 1.55rem;
+            font-weight: 900;
+            letter-spacing: 0.8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            color: var(--gold-bright);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            color: #e7d8e0;
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            border: none;
+            background: transparent;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--surface);
+            background: rgba(244, 114, 182, 0.14);
+        }
+
+        .nav-link.active {
+            color: var(--gold-bright);
+            box-shadow: inset 0 -2px 0 var(--rose-soft);
+        }
+
+        .btn-cta {
+            background: var(--gold-bright);
+            color: var(--dark) !important;
+            padding: 9px 16px;
+            border-radius: 6px;
+            font-weight: 800 !important;
+            text-decoration: none;
+            font-size: 0.9rem;
+            margin-left: 6px;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .btn-cta:hover {
+            background: var(--gold);
+            color: var(--surface) !important;
+            transform: translateY(-1px);
+        }
+
+        /* Sayfa Görünümleri */
+        .page-view {
+            display: none;
+            animation: fadeInPage 0.4s ease;
+        }
+
+        .page-view.active {
+            display: block;
+        }
+
+        @keyframes fadeInPage {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Scroll Reveal Animasyonu */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.65s ease, transform 0.65s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hero Bölümü */
+        .hero {
+            background: linear-gradient(115deg, rgba(22, 17, 20, 0.92), rgba(44, 32, 39, 0.78)),
+                        url('https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            padding: 90px 6%;
+            color: var(--surface);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(251, 191, 36, 0.15);
+            border: 1px solid var(--gold-bright);
+            color: var(--gold-bright);
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 {
+            font-size: 2.9rem;
+            line-height: 1.18;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 span {
+            color: var(--rose-soft);
+        }
+
+        .hero p {
+            color: #e7d8e0;
+            font-size: 1.06rem;
+            margin-bottom: 26px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--rose);
+            color: var(--surface);
+            padding: 13px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+            transition: 0.25s;
+        }
+
+        .btn-primary:hover {
+            background: #9d174d;
+        }
+
+        .btn-outline {
+            border: 1px solid #d8b4c8;
+            color: var(--surface);
+            padding: 13px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            background: transparent;
+            cursor: pointer;
+            display: inline-block;
+            transition: 0.25s;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--gold-bright);
+            color: var(--gold-bright);
+        }
+
+        /* Hero Sağ Hızlı Randevu Kartı */
+        .quick-card {
+            background: rgba(44, 32, 39, 0.94);
+            border: 1px solid #4a3742;
+            border-radius: 14px;
+            padding: 28px;
+            box-shadow: 0 18px 36px rgba(0,0,0,0.35);
+        }
+
+        .quick-card h3 {
+            color: var(--gold-bright);
+            margin-bottom: 6px;
+            font-size: 1.25rem;
+        }
+
+        .quick-card p {
+            font-size: 0.88rem;
+            color: #e7d8e0;
+            margin-bottom: 16px;
+        }
+
+        .quick-card input, .quick-card select {
+            width: 100%;
+            padding: 11px;
+            margin-bottom: 12px;
+            border-radius: 6px;
+            border: 1px solid #5c4552;
+            background: var(--dark-2);
+            color: var(--surface);
+            font-size: 0.94rem;
+        }
+
+        /* Alt Sayfa Başlık Bandı */
+        .sub-hero {
+            background: linear-gradient(120deg, var(--dark), var(--card));
+            color: var(--surface);
+            padding: 60px 6%;
+            border-bottom: 3px solid var(--gold-bright);
+        }
+
+        .breadcrumb {
+            font-size: 0.85rem;
+            color: #cbb5c2;
+            margin-bottom: 10px;
+        }
+
+        .breadcrumb span {
+            color: var(--gold-bright);
+            cursor: pointer;
+        }
+
+        .sub-hero h1 {
+            font-size: 2.35rem;
+            margin-bottom: 10px;
+        }
+
+        .sub-hero p {
+            color: #e7d8e0;
+            max-width: 720px;
+        }
+
+        /* Bölümler */
+        section {
+            padding: 75px 6%;
+        }
+
+        .section-head {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .section-head .tag {
+            color: var(--rose);
+            font-weight: 800;
+            font-size: 0.82rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .section-head h2 {
+            font-size: 2.2rem;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .section-head p {
+            color: var(--muted);
+            max-width: 660px;
+            margin: 0 auto;
+        }
+
+        /* 6 Ana Yetkinlik Kartı */
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .pillar-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 18px rgba(22, 17, 20, 0.04);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pillar-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 14px 28px rgba(22, 17, 20, 0.1);
+        }
+
+        .pillar-card img {
+            width: 100%;
+            height: 185px;
+            object-fit: cover;
+        }
+
+        .pillar-body {
+            padding: 22px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .pillar-body h3 {
+            color: var(--dark);
+            margin-bottom: 8px;
+            font-size: 1.18rem;
+        }
+
+        .pillar-body p {
+            color: var(--muted);
+            font-size: 0.92rem;
+            margin-bottom: 14px;
+        }
+
+        .pillar-link {
+            color: var(--rose);
+            font-weight: 700;
+            font-size: 0.88rem;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* İstatistik Şeridi */
+        .stats-band {
+            background: var(--dark);
+            color: var(--surface);
+            padding: 50px 6%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            text-align: center;
+        }
+
+        .stat-box .num {
+            font-size: 2.35rem;
+            font-weight: 900;
+            color: var(--gold-bright);
+        }
+
+        .stat-box .lbl {
+            color: #e7d8e0;
+            font-size: 0.92rem;
+            margin-top: 4px;
+        }
+
+        /* Filtre Butonları */
+        .filter-bar {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 34px;
+            flex-wrap: wrap;
+        }
+
+        .filter-chip {
+            padding: 9px 18px;
+            border-radius: 25px;
+            border: 1px solid #d8c4ce;
+            background: var(--surface);
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .filter-chip.active, .filter-chip:hover {
+            background: var(--dark);
+            color: var(--surface);
+            border-color: var(--dark);
+        }
+
+        /* Uygulama & Ürün Kataloğu */
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(285px, 1fr));
+            gap: 24px;
+        }
+
+        .catalog-item {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(22, 17, 20, 0.04);
+        }
+
+        .catalog-item img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+        }
+
+        .catalog-content {
+            padding: 20px;
+        }
+
+        .badge-cat {
+            display: inline-block;
+            background: #fce7f3;
+            color: var(--rose);
+            font-size: 0.76rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 20px;
+            margin-bottom: 8px;
+        }
+
+        .catalog-content h3 {
+            color: var(--dark);
+            margin-bottom: 8px;
+            font-size: 1.12rem;
+        }
+
+        .catalog-content p {
+            color: var(--muted);
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+        }
+
+        .price-tag {
+            font-weight: 800;
+            color: var(--dark);
+            font-size: 1rem;
+        }
+
+        /* Uygulamalarımız & Referanslar */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 26px;
+        }
+
+        .proj-card {
+            background: var(--surface);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            box-shadow: 0 5px 18px rgba(22, 17, 20, 0.05);
+        }
+
+        .proj-card img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+        }
+
+        .proj-body {
+            padding: 22px;
+        }
+
+        .proj-type {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--gold);
+            text-transform: uppercase;
+        }
+
+        .proj-body h3 {
+            color: var(--dark);
+            margin: 6px 0 8px;
+        }
+
+        .proj-body p {
+            color: var(--muted);
+            font-size: 0.92rem;
+            margin-bottom: 14px;
+        }
+
+        .proj-foot {
+            border-top: 1px solid var(--border);
+            padding-top: 12px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .ref-logos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin-top: 30px;
+        }
+
+        .ref-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 18px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .ref-box span {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        /* Hakkımızda */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-img {
+            width: 100%;
+            height: 360px;
+            object-fit: cover;
+            border-radius: 14px;
+            box-shadow: 0 12px 28px rgba(22, 17, 20, 0.12);
+        }
+
+        .checklist {
+            list-style: none;
+            margin-top: 16px;
+        }
+
+        .checklist li {
+            padding: 8px 0;
+            font-size: 0.95rem;
+            color: var(--dark);
+            font-weight: 500;
+        }
+
+        /* İletişim & Randevu Formu */
+        .contact-panel {
+            background: var(--dark);
+            color: var(--surface);
+            padding: 60px 6%;
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .c-form input, .c-form select, .c-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 12px;
+            border-radius: 6px;
+            border: 1px solid #4a3742;
+            background: var(--card);
+            color: var(--surface);
+            font-size: 0.94rem;
+        }
+
+        .c-form button {
+            width: 100%;
+            padding: 14px;
+            background: var(--gold-bright);
+            color: var(--dark);
+            border: none;
+            border-radius: 6px;
+            font-weight: 800;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        /* Footer */
+        footer {
+            background: #0d090b;
+            color: #b7a2ae;
+            padding: 40px 6% 24px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 30px;
+            margin-bottom: 28px;
+        }
+
+        .footer-grid h4 {
+            color: var(--surface);
+            margin-bottom: 12px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 8px;
+        }
+
+        .footer-links a {
+            color: #b7a2ae;
+            text-decoration: none;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold-bright);
+        }
+
+        .copyright {
+            border-top: 1px solid #2c2027;
+            padding-top: 18px;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 900px) {
+            .hero-grid, .about-grid, .contact-panel { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2.2rem; }
+            .btn-cta { display: none; }
+        }
+    </style>
+<meta name="robots" content="noindex,nofollow">
+</head>
+<body>
+
+    <div class="top-bar">
+        <span>✨ <strong>X KAŞ TASARIM</strong> • Altın Oran Tasarım, Laminasyon, Microblading & Bakım Ürünleri</span>
+        <span>📞 Stüdyo & Randevu Hattı: <strong>0 (850) 000 00 00</strong></span>
+    </div>
+
+    <header>
+        <div class="logo" onclick="navigateTo('home')">X <span>KAŞ TASARIM</span></div>
+        <nav>
+            <button class="nav-link active" data-page="home" onclick="navigateTo('home')">Ana Sayfa</button>
+            <button class="nav-link" data-page="services" onclick="navigateTo('services')">Uygulamalar & Ürünler</button>
+            <button class="nav-link" data-page="projects" onclick="navigateTo('projects')">Uygulamalarımız & Referanslar</button>
+            <button class="nav-link" data-page="about" onclick="navigateTo('about')">Hakkımızda</button>
+            <a href="#iletisim-form" class="btn-cta">Randevu & Bilgi</a>
+        </nav>
+    </header>
+
+    <!-- ==================== SAYFA 1: ANA SAYFA ==================== -->
+    <main id="page-home" class="page-view active">
+        <div class="hero">
+            <div class="hero-grid">
+                <div>
+                    <span class="hero-badge">YÜZ HATTINA UYUMLU • HİJYENİK STÜDYO • ÖZEL ÜRÜNLER</span>
+                    <h1>Doğal Bakışlar İçin <span>Altın Oran</span> Kaş Tasarımı ve Bakım Çözümleri</h1>
+                    <p>X Kaş Tasarım olarak yüz kemik yapınıza uygun kaş tasarımı, kaş laminasyonu, microblading/kıl tekniği ve kaş boyama-şekillendirme yapıyor; kaş serumu, fırça ve şekillendirici ürün satışıyla süreci evde de destekliyoruz.</p>
+                    <div class="hero-actions">
+                        <button class="btn-primary" onclick="navigateTo('services')">Uygulama & Ürünleri İncele</button>
+                        <button class="btn-outline" onclick="navigateTo('projects')">Uygulamalarımız & Referanslar</button>
+                    </div>
+                </div>
+
+                <div class="quick-card">
+                    <h3>Hızlı Randevu & Ürün Sor</h3>
+                    <p>Kaş tasarımı, laminasyon, rötuş veya bakım ürünleri için hızlı talep bırakın.</p>
+                    <form onsubmit="event.preventDefault(); alert('X Kaş Tasarım talebiniz alındı! Stüdyo danışmanımız en kısa sürede dönüş yapacaktır.'); this.reset();">
+                        <input type="text" placeholder="Adınız Soyadınız" required>
+                        <input type="tel" placeholder="Telefon Numaranız" required>
+                        <select required>
+                            <option value="">Uygulama veya Ürün Seçin</option>
+                            <option value="tasarim">Altın Oran Kaş Tasarımı & Alım</option>
+                            <option value="laminasyon">Kaş Laminasyonu & Keratin Bakım</option>
+                            <option value="microblading">Microblading / Kıl Tekniği</option>
+                            <option value="boya">Kaş Boyama & Şekillendirme</option>
+                            <option value="urun">Kaş Serumu, Jel, Fırça & Kalem Satışı</option>
+                        </select>
+                        <button type="submit" class="btn-primary" style="width:100%;">Talep Gönder</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-band">
+            <div class="stat-box">
+                <div class="num counter" data-target="1450">0</div>
+                <div class="lbl">Altın Oran Kaş Tasarımı</div>
+            </div>
+            <div class="stat-box">
+                <div class="num counter" data-target="820">0</div>
+                <div class="lbl">Kaş Laminasyonu & Bakım</div>
+            </div>
+            <div class="stat-box">
+                <div class="num counter" data-target="540">0</div>
+                <div class="lbl">Microblading & Kıl Tekniği</div>
+            </div>
+            <div class="stat-box">
+                <div class="num counter" data-target="960">0</div>
+                <div class="lbl">Kaş Bakım Ürünü Teslimi</div>
+            </div>
+        </div>
+
+        <section>
+            <div class="section-head reveal">
+                <span class="tag">X KAŞ TASARIM UZMANLIK ALANLARI</span>
+                <h2>Stüdyoda ve Satışta Sunduğumuz Çözümler</h2>
+                <p>Yüz oranlarına sadık kalan doğal formları, tek kullanımlık hijyen standartlarını ve evde bakım ürünlerini bir arada sunuyoruz.</p>
+            </div>
+
+            <div class="pillars-grid">
+                <div class="pillar-card reveal">
+                    <img src="https://jadoreinstytut.com/media/zabiegi/laminacja-brwi/lead.jpg" alt="Altın Oran Kaş Tasarımı">
+                    <div class="pillar-body">
+                        <h3>1. Altın Oran Kaş Tasarımı</h3>
+                        <p>Göz, burun ve alın oranlarına göre ölçüm alarak yüz ifadenizi yumuşatan, doğal ve simetrik kaş formu oluşturma.</p>
+                        <span class="pillar-link" onclick="navigateTo('services')">Detayları Gör →</span>
+                    </div>
+                </div>
+
+                <div class="pillar-card reveal">
+                    <img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=800&q=80" alt="Kaş Laminasyonu">
+                    <div class="pillar-body">
+                        <h3>2. Kaş Laminasyonu & Keratin</h3>
+                        <p>Aşağı veya dağınık uzayan kaş tellerini yukarı ve yana tarayarak dolgun, düzenli ve bakımlı bir görünüm kazandıran uygulama.</p>
+                        <span class="pillar-link" onclick="navigateTo('services')">Detayları Gör →</span>
+                    </div>
+                </div>
+
+                <div class="pillar-card reveal">
+                    <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=800&q=80" alt="Microblading ve Kıl Tekniği">
+                    <div class="pillar-body">
+                        <h3>3. Microblading & Kıl Tekniği</h3>
+                        <p>Seyrek veya boşluklu kaş bölgelerinde doğal kıl yönünü takip eden hassas tasarım ve kontrol seansı planlaması.</p>
+                        <span class="pillar-link" onclick="navigateTo('services')">Detayları Gör →</span>
+                    </div>
+                </div>
+
+                <div class="pillar-card reveal">
+                    <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=800&q=80" alt="Kaş Bakım Ürünleri Satışı">
+                    <div class="pillar-body">
+                        <h3>4. Kaş Serumu, Jel & Fırça Satışı</h3>
+                        <p>Besleyici kaş yağları/serumları, gün boyu form tutan sabitleyici jeller, eğik fırçalar ve ince uçlu kaş kalemleri.</p>
+                        <span class="pillar-link" onclick="navigateTo('services')">Ürünleri İncele →</span>
+                    </div>
+                </div>
+
+                <div class="pillar-card reveal">
+                    <img src="https://images.unsplash.com/photo-1522337094846-8a818192de1f?auto=format&fit=crop&w=800&q=80" alt="Kaş Boyama ve Şekillendirme">
+                    <div class="pillar-body">
+                        <h3>5. Kaş Boyama & Tonlama</h3>
+                        <p>Saç ve ten tonunuza uyumlu doğal pigmentlerle kaş rengini derinleştirme, gri/açık telleri dengeleme ve temizleme.</p>
+                        <span class="pillar-link" onclick="navigateTo('services')">Detayları Gör →</span>
+                    </div>
+                </div>
+
+                <div class="pillar-card reveal">
+                    <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=80" alt="Bakım ve Rötuş Takibi">
+                    <div class="pillar-body">
+                        <h3>6. Uygulama Sonrası Bakım & Rötuş</h3>
+                        <p>İlk 24-48 saat bakım kuralları, düzenli şekillendirme ve zamanı gelen danışanlar için planlı bakım desteği.</p>
+                        <span class="pillar-link" onclick="navigateTo('projects')">Uygulamalarımız →</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== SAYFA 2: UYGULAMALAR & ÜRÜNLER ==================== -->
+    <main id="page-services" class="page-view">
+        <div class="sub-hero">
+            <div class="breadcrumb"><span onclick="navigateTo('home')">Ana Sayfa</span> / Uygulamalar & Ürünler</div>
+            <h1>Kaş Uygulamaları ve Bakım Ürünleri</h1>
+            <p>Stüdyo uygulamalarımızı ve ev kullanımına yönelik kaş bakım/şekillendirme ürünlerimizi kategorilere göre inceleyin.</p>
+        </div>
+
+        <section>
+            <div class="filter-bar">
+                <button class="filter-chip active" onclick="filterCatalog('all', this)">Tümü</button>
+                <button class="filter-chip" onclick="filterCatalog('uygulama', this)">Kaş Uygulamaları</button>
+                <button class="filter-chip" onclick="filterCatalog('urun', this)">Kaş Ürünleri Satışı</button>
+            </div>
+
+            <div class="catalog-grid">
+                <div class="catalog-item" data-cat="uygulama">
+                    <img src="https://jadoreinstytut.com/media/zabiegi/laminacja-brwi/lead.jpg" alt="Altın Oran Tasarım">
+                    <div class="catalog-content">
+                        <span class="badge-cat">UYGULAMA</span>
+                        <h3>Altın Oran Kaş Tasarımı & Temizlik</h3>
+                        <p>Yüz ölçülerine göre başlangıç, kavis ve bitiş noktalarının belirlenmesi; ip veya cımbız ile form verme.</p>
+                        <div class="price-tag">₺550</div>
+                    </div>
+                </div>
+
+                <div class="catalog-item" data-cat="uygulama">
+                    <img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=800&q=80" alt="Kaş Laminasyonu">
+                    <div class="catalog-content">
+                        <span class="badge-cat">UYGULAMA</span>
+                        <h3>Kaş Laminasyonu & Besleyici Keratin</h3>
+                        <p>Kaş tellerini esnek ve düzenli şekilde sabitleyen, keratin ve vitamin bakımıyla desteklenen uygulama.</p>
+                        <div class="price-tag">₺1.250</div>
+                    </div>
+                </div>
+
+                <div class="catalog-item" data-cat="uygulama">
+                    <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=800&q=80" alt="Microblading">
+                    <div class="catalog-content">
+                        <span class="badge-cat">UYGULAMA</span>
+                        <h3>Microblading & Kıl Tekniği Tasarımı</h3>
+                        <p>Doğal kaş kıllarıyla uyumlu ince çizim tekniğiyle boşlukların dengelenmesi ve 1. ay kontrol seansı.</p>
+                        <div class="price-tag">₺4.200</div>
+                    </div>
+                </div>
+
+                <div class="catalog-item" data-cat="urun">
+                    <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=800&q=80" alt="Kaş Besleyici Serum">
+                    <div class="catalog-content">
+                        <span class="badge-cat">ÜRÜN SATIŞI</span>
+                        <h3>X Kaş Besleyici & Güçlendirici Serum</h3>
+                        <p>Kıl köklerini beslemeye yardımcı bitkisel yağlar ve peptit içeriğiyle günlük bakım rutini ürünü.</p>
+                        <div class="price-tag">₺680</div>
+                    </div>
+                </div>
+
+                <div class="catalog-item" data-cat="urun">
+                    <img src="https://images.unsplash.com/photo-1522337094846-8a818192de1f?auto=format&fit=crop&w=800&q=80" alt="Kaş Sabitleyici Jel">
+                    <div class="catalog-content">
+                        <span class="badge-cat">ÜRÜN SATIŞI</span>
+                        <h3>Şeffaf Kaş Sabitleyici Jel & Fırça Seti</h3>
+                        <p>Beyaz kalıntı bırakmayan, gün boyu form koruyan sabitleyici jel ve çift taraflı kaş tarama/fırça seti.</p>
+                        <div class="price-tag">₺490</div>
+                    </div>
+                </div>
+
+                <div class="catalog-item" data-cat="urun">
+                    <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=800&q=80" alt="İnce Uçlu Kaş Kalemi">
+                    <div class="catalog-content">
+                        <span class="badge-cat">ÜRÜN SATIŞI</span>
+                        <h3>Mikro İnce Uçlu Kaş Kalemi (4 Ton)</h3>
+                        <p>Kıl efekti veren 1.5 mm mikro uç, küllü kahve, koyu kahve, kestane ve espresso ton seçenekleriyle.</p>
+                        <div class="price-tag">₺390</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== SAYFA 3: UYGULAMALARIMIZ & REFERANSLAR ==================== -->
+    <main id="page-projects" class="page-view">
+        <div class="sub-hero">
+            <div class="breadcrumb"><span onclick="navigateTo('home')">Ana Sayfa</span> / Uygulamalarımız & Referanslar</div>
+            <h1>Yaptığımız Uygulamalar ve Referanslarımız</h1>
+            <p>Danışanlarımız için gerçekleştirdiğimiz doğal kaş uygulamalarından örnekler ve memnuniyet alanlarımız.</p>
+        </div>
+
+        <section>
+            <div class="section-head reveal">
+                <span class="tag">STÜDYO ÇALIŞMALARI</span>
+                <h2>Öne Çıkan Uygulamalarımız</h2>
+                <p>Yüz hatlarına göre uyarlanan doğal tasarımlar ve düzenli bakım uygulamalarımız.</p>
+            </div>
+
+            <div class="projects-grid">
+                <div class="proj-card reveal">
+                    <img src="https://jadoreinstytut.com/media/zabiegi/laminacja-brwi/lead.jpg" alt="Doğal Laminasyon Sonucu">
+                    <div class="proj-body">
+                        <span class="proj-type">KAŞ LAMİNASYONU + TASARIM</span>
+                        <h3>Dolgun ve Düzenli Doğal Form</h3>
+                        <p>Düşük yönlü kaş tellerine altın oran ölçümü ve laminasyon uygulanarak doğal, taranmış ve dengeli bir görünüm elde edildi.</p>
+                        <div class="proj-foot">
+                            <span>Kalıcılık: 6 - 8 Hafta</span>
+                            <span>Süre: 45 Dakika</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="proj-card reveal">
+                    <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=800&q=80" alt="Kıl Tekniği Dengeleme">
+                    <div class="proj-body">
+                        <span class="proj-type">KIL TEKNİĞİ + RÖTUŞ</span>
+                        <h3>Seyrek Kuyruk Bölgesi Dengeleme</h3>
+                        <p>Kaş başlangıcı doğallığı korunarak uç kısımdaki seyrelmeler kıl yönüne uyumlu ince çalışmayla tamamlandı.</p>
+                        <div class="proj-foot">
+                            <span>Kontrol Seansı: Dahil</span>
+                            <span>Doğal Ton Eşleşmesi</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="proj-card reveal">
+                    <img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=800&q=80" alt="Bakım ve Form Koruma">
+                    <div class="proj-body">
+                        <span class="proj-type">TASARIM + EV BAKIM SETİ</span>
+                        <h3>İnce Kaşları Güçlendirme ve Şekillendirme</h3>
+                        <p>Aşırı inceltilmiş kaşlar kademeli form çalışması ve besleyici serum/fırça rutiniyle daha dolgun bir çizgiye kavuşturuldu.</p>
+                        <div class="proj-foot">
+                            <span>Düzenli Takip</span>
+                            <span>Memnun Danışan</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-head reveal" style="margin-top: 65px; margin-bottom: 24px;">
+                <span class="tag">GÜVEN & MEMNUNİYET</span>
+                <h2>Bizi Tercih Eden Danışanlarımız</h2>
+            </div>
+
+            <div class="ref-logos reveal">
+                <div class="ref-box">Doğal Görünüm Arayanlar<span>Abartısız & Yüz Uyumlu Form</span></div>
+                <div class="ref-box">Sabah Zaman Kazananlar<span>Laminasyon & Pratik Şekillendirme</span></div>
+                <div class="ref-box">Seyrek Kaş Danışanları<span>Kıl Tekniği & Besleyici Bakım</span></div>
+                <div class="ref-box">Ürün Tedarik Edenler<span>Serum, Jel, Fırça & Kalem</span></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== SAYFA 4: HAKKIMIZDA ==================== -->
+    <main id="page-about" class="page-view">
+        <div class="sub-hero">
+            <div class="breadcrumb"><span onclick="navigateTo('home')">Ana Sayfa</span> / Hakkımızda</div>
+            <h1>X Kaş Tasarım Hakkında</h1>
+            <p>Her yüzün kendine özgü oranlarını koruyan, hijyenik, sakin ve ulaşılabilir bir yerel kaş tasarım stüdyosu olarak hizmet veriyoruz.</p>
+        </div>
+
+        <section>
+            <div class="about-grid reveal">
+                <img src="https://www.browbeatstudio.com/wp-content/uploads/2026/09/Photo-Aug-31-2026-9-05-12-PM-2-1.jpg" alt="X Kaş Tasarım Stüdyosu" class="about-img">
+                <div>
+                    <span class="tag" style="color:var(--rose); font-weight:800; font-size:0.82rem;">X KAŞ TASARIM YAKLAŞIMI</span>
+                    <h2 style="font-size:2rem; color:var(--dark); margin:6px 0 14px;">Kalıp Değil, Size Özel Doğal Çizgi</h2>
+                    <p style="color:var(--muted);">Kaş tasarımında tek bir moda kalıbı herkese uygulamak yerine önce yüz şeklinizi, kemik yapınızı ve mevcut kaş yoğunluğunuzu analiz ediyoruz. Uygulama sonrasında da kullanabileceğiniz bakım ürünleriyle kaş sağlığını koruyoruz.</p>
+                    <ul class="checklist">
+                        <li>✓ Kişiye özel altın oran ölçümü ve ön çizim onayı</li>
+                        <li>✓ Tek kullanımlık uç, fırça ve hijyenik çalışma düzeni</li>
+                        <li>✓ Doğal tonlarda boyama, laminasyon ve kıl tekniği</li>
+                        <li>✓ Stüdyodan güvenle temin edebileceğiniz bakım ve şekillendirme ürünleri</li>
+                        <li>✓ Randevu saatine sadık, sakin ve özenli hizmet anlayışı</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== ORTAK RANDEVU & İLETİŞİM BÖLÜMÜ ==================== -->
+    <div id="iletisim-form" class="contact-panel">
+        <div>
+            <span style="color:var(--gold-bright); font-weight:800; font-size:0.82rem;">RANDEVU & İLETİŞİM</span>
+            <h2 style="font-size:2rem; margin:6px 0 14px;">X Kaş Tasarım İle Randevu Planlayın</h2>
+            <p style="color:#e7d8e0; margin-bottom:22px;">Kaş tasarımı, laminasyon, microblading veya kaş bakım ürünlerimiz hakkında bilgi ve randevu almak için formu doldurun.</p>
+            <p style="margin-bottom:10px;"><strong>📍 Stüdyo Adresi:</strong> Merkez / Çarşı & Güzellik Sokağı</p>
+            <p style="margin-bottom:10px;"><strong>📞 Telefon:</strong> 0 (850) 000 00 00</p>
+            <p style="margin-bottom:10px;"><strong>✉️ E-Posta:</strong> info@xkastasarim.com</p>
+            <p><strong>🕒 Çalışma Saatleri:</strong> Pazartesi - Cumartesi (09:00 - 19:30)</p>
+        </div>
+
+        <form class="c-form" onsubmit="event.preventDefault(); alert('Randevu ve bilgi talebiniz X Kaş Tasarım stüdyosuna iletildi! En kısa sürede dönüş yapılacaktır.'); this.reset();">
+            <input type="text" placeholder="Adınız Soyadınız" required>
+            <input type="tel" placeholder="Telefon Numaranız" required>
+            <select required>
+                <option value="">Uygulama veya Ürün Konusu</option>
+                <option value="tasarim">Altın Oran Kaş Tasarımı</option>
+                <option value="laminasyon">Kaş Laminasyonu & Keratin</option>
+                <option value="microblading">Microblading / Kıl Tekniği</option>
+                <option value="boya">Kaş Boyama & Şekillendirme</option>
+                <option value="urun">Kaş Serumu, Jel, Fırça & Kalem Satışı</option>
+            </select>
+            <textarea rows="4" placeholder="Tercih ettiğiniz gün/saat aralığını veya sormak istediğiniz ürünü yazın..."></textarea>
+            <button type="submit">Randevu / Ürün Talebi Gönder</button>
+        </form>
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <h4 style="color:var(--gold-bright);">X KAŞ TASARIM</h4>
+                <p style="font-size:0.88rem;">Altın oran kaş tasarımı, laminasyon, microblading, kaş boyama ve kaş bakım ürünlerinde yerel stüdyo kalitesi.</p>
+            </div>
+            <div>
+                <h4>Sayfalar</h4>
+                <ul class="footer-links">
+                    <li><a onclick="navigateTo('home')">Ana Sayfa</a></li>
+                    <li><a onclick="navigateTo('services')">Uygulamalar & Ürünler</a></li>
+                    <li><a onclick="navigateTo('projects')">Uygulamalarımız & Referanslar</a></li>
+                    <li><a onclick="navigateTo('about')">Hakkımızda</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Uygulama & Ürünler</h4>
+                <ul class="footer-links">
+                    <li><a onclick="navigateTo('services')">Altın Oran & Laminasyon</a></li>
+                    <li><a onclick="navigateTo('services')">Microblading & Kıl Tekniği</a></li>
+                    <li><a onclick="navigateTo('services')">Kaş Serumu & Sabitleyici Jel</a></li>
+                    <li><a onclick="navigateTo('services')">Fırça & Mikro Kaş Kalemi</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2026 X Kaş Tasarım. Tüm Hakları Saklıdır.
+        </div>
+    </footer>
+
+    <script>
+        function navigateTo(pageId) {
+            document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
+            const target = document.getElementById('page-' + pageId);
+            if (target) {
+                target.classList.add('active');
+            }
+
+            document.querySelectorAll('.nav-link').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-page') === pageId);
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            triggerRevealCheck();
+        }
+
+        function filterCatalog(cat, btn) {
+            document.querySelectorAll('.filter-chip').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            document.querySelectorAll('.catalog-item').forEach(item => {
+                if (cat === 'all' || item.getAttribute('data-cat') === cat) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // Kaydırma ile görünürlük (Scroll Reveal) animasyonu
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        function triggerRevealCheck() {
+            document.querySelectorAll('.page-view.active .reveal').forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight * 0.92) {
+                    el.classList.add('visible');
+                }
+            });
+        }
+
+        // Sayı sayacı animasyonu
+        const counters = document.querySelectorAll('.counter');
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !entry.target.dataset.done) {
+                    entry.target.dataset.done = 'true';
+                    const target = parseInt(entry.target.getAttribute('data-target'), 10);
+                    let current = 0;
+                    const step = Math.max(1, Math.ceil(target / 45));
+                    const timer = setInterval(() => {
+                        current += step;
+                        if (current >= target) {
+                            entry.target.textContent = target + '+';
+                            clearInterval(timer);
+                        } else {
+                            entry.target.textContent = current;
+                        }
+                    }, 25);
+                }
+            });
+        }, { threshold: 0.3 });
+
+        counters.forEach(c => counterObserver.observe(c));
+        window.addEventListener('load', triggerRevealCheck);
+    </script>
+<style>.uek-back{position:fixed;left:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:1px solid rgba(226,182,92,.55);border-radius:999px;background:rgba(8,9,11,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#f3f0e8;font:600 14px/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;box-shadow:0 10px 30px -10px rgba(0,0,0,.7)}.uek-back:hover{border-color:#f7dc95;color:#f7dc95}</style><script>if(self===top)document.write('<a class="uek-back" href="../">\u2190 UEK Designer \u00b7 Taslaklar</a>')</script>
+</body>
+</html>

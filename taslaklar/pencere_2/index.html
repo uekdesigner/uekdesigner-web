@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALUPEN PENCERE ATÖLYESİ | Ölçünü Gir, Pencereni Tasarla, Fiyatı Anında Gör</title>
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--ink:#0f1f33;--mut:#5b6b82;--line:#dbe3ee;--acc:#1f6feb;--acc2:#0ea5a4;--dark:#0b1b30}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+a{color:inherit}
+.wrap{width:min(1180px,calc(100% - 40px));margin-inline:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(243,246,251,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.04em;text-decoration:none}
+.logo i{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--acc);color:#fff;font-style:normal}
+.logo b{color:var(--acc)}
+nav{display:flex;gap:22px;align-items:center;font-size:15px;font-weight:600}
+nav a{text-decoration:none;color:var(--mut)}nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border:0;border-radius:12px;background:var(--acc);color:#fff;font:700 15px inherit;text-decoration:none;cursor:pointer;transition:.2s}
+.btn:hover{background:#1858c4;transform:translateY(-1px)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{background:#eef3fb}
+.hero{padding:56px 0 28px;text-align:center}
+.tag{display:inline-block;padding:5px 14px;border-radius:999px;background:#e3eeff;color:var(--acc);font-size:13px;font-weight:700}
+.hero h1{margin:16px auto 12px;max-width:820px;font-size:clamp(32px,5vw,56px);line-height:1.08;letter-spacing:-.03em}
+.hero h1 span{color:var(--acc)}
+.hero p{max-width:640px;margin:0 auto;color:var(--mut);font-size:18px}
+.cfg{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;margin:34px 0 70px;padding:24px;background:var(--card);border:1px solid var(--line);border-radius:28px;box-shadow:0 30px 70px -40px rgba(15,31,51,.4)}
+.stage{position:relative;display:grid;place-items:center;min-height:440px;border-radius:20px;background:radial-gradient(circle at 30% 20%,#fff,#e6eef9 70%)}
+.stage svg{width:100%;max-width:460px;height:auto}
+.badge{position:absolute;left:16px;bottom:14px;display:flex;gap:8px;flex-wrap:wrap}
+.badge span{padding:4px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--mut)}
+.ctl{display:grid;gap:18px;align-content:start}
+.ctl h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
+.dim{display:grid;grid-template-columns:70px 1fr 92px;gap:12px;align-items:center;margin-bottom:8px}
+.dim label{font-weight:700}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.num{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden}
+.num input{width:100%;min-width:0;border:0;padding:9px 10px;font:700 15px inherit;color:var(--ink);text-align:right;outline:none}
+.num span{padding:0 10px 0 0;color:var(--mut);font-size:13px}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.opt div{display:grid;gap:6px;justify-items:center;padding:10px 6px;border:1.5px solid var(--line);border-radius:12px;font-size:12.5px;font-weight:700;text-align:center;background:#fff;transition:.15s}
+.opt svg{width:38px;height:38px}
+.opt input:checked+div{border-color:var(--acc);background:#eaf2ff;color:var(--acc)}
+.opt input:focus-visible+div{outline:2px solid var(--acc);outline-offset:2px}
+.sw{display:flex;gap:10px;flex-wrap:wrap}
+.sw label{position:relative;cursor:pointer}
+.sw input{position:absolute;opacity:0}
+.sw i{display:block;width:44px;height:44px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--line);transition:.15s}
+.sw input:checked+i{box-shadow:0 0 0 3px var(--acc)}
+.sw span{display:block;margin-top:4px;font-size:11.5px;color:var(--mut);text-align:center}
+.glass{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.glass .opt div{padding:12px 8px}
+.meter{height:8px;border-radius:99px;background:#e3eaf4;overflow:hidden;margin-top:6px}
+.meter b{display:block;height:100%;width:50%;border-radius:99px;background:linear-gradient(90deg,#f59e0b,#16a34a);transition:width .35s}
+.price{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px;border-radius:18px;background:var(--dark);color:#fff}
+.price small{display:block;color:#9fb3cc;font-size:13px}
+.price strong{font-size:clamp(24px,3vw,32px);letter-spacing:-.02em;line-height:1.15}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:36px;height:36px;border:1px solid var(--line);border-radius:10px;background:#fff;font:700 18px inherit;cursor:pointer}
+.qty b{min-width:28px;text-align:center}
+section{padding:30px 0 56px}
+h2{font-size:clamp(26px,3.4vw,38px);letter-spacing:-.025em;line-height:1.15;margin-bottom:10px}
+.lead{color:var(--mut);max-width:620px;margin-bottom:28px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{padding:26px;background:var(--card);border:1px solid var(--line);border-radius:20px}
+.card .ic{display:grid;place-items:center;width:46px;height:46px;margin-bottom:14px;border-radius:13px;background:#e3eeff;font-size:22px}
+.card h3{margin-bottom:6px}.card p{color:var(--mut);font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+.step{position:relative;padding:24px;border-radius:20px;background:#fff;border:1px solid var(--line)}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:38px;height:38px;margin-bottom:12px;border-radius:50%;background:var(--acc);color:#fff;font-weight:800}
+.step p{color:var(--mut);font-size:15px}
+details{margin-bottom:10px;border:1px solid var(--line);border-radius:14px;background:#fff}
+summary{padding:16px 20px;font-weight:700;cursor:pointer}
+details p{padding:0 20px 18px;color:var(--mut)}
+footer{margin-top:20px;padding:30px 0;background:var(--dark);color:#9fb3cc;text-align:center;font-size:14px}
+@media(max-width:900px){.cfg{grid-template-columns:1fr;padding:14px}.stage{min-height:340px}.grid3,.steps{grid-template-columns:1fr}nav a:not(.btn){display:none}.opts{grid-template-columns:repeat(2,1fr)}}
+</style>
+<meta name="robots" content="noindex,nofollow">
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="logo" href="#"><i>▦</i><span>ALU<b>PEN</b></span></a>
+<nav><a href="#sihirbaz">Fiyat Hesapla</a><a href="#neden">Neden Biz</a><a href="#surec">Süreç</a><a href="#sss">SSS</a><a class="btn" href="#sihirbaz">Pencereni Tasarla</a></nav>
+</div></header>
+
+<div class="wrap hero">
+<span class="tag">PVC · ALÜMİNYUM · CAM BALKON</span>
+<h1>Ölçünü gir, pencereni tasarla, <span>fiyatı anında gör.</span></h1>
+<p>Hesaplama sihirbazıyla ölçü, renk ve cam tipini seç; canlı çizimi ve tahmini fiyatı gör, ölçülerinle birlikte tek dokunuşla WhatsApp'tan gönder.</p>
+</div>
+
+<main class="wrap">
+<div class="cfg" id="sihirbaz">
+<div class="stage">
+<svg id="win" viewBox="0 0 400 400" role="img" aria-label="Pencere çizimi"></svg>
+<div class="badge"><span id="bArea">—</span><span id="bType">—</span><span id="bGlass">—</span></div>
+</div>
+<div class="ctl">
+<div>
+<h3>1 · Ölçü</h3>
+<div class="dim"><label for="wR">Genişlik</label><input type="range" id="wR" min="50" max="300" value="140"><div class="num"><input type="number" id="wN" min="50" max="300" value="140"><span>cm</span></div></div>
+<div class="dim"><label for="hR">Yükseklik</label><input type="range" id="hR" min="50" max="260" value="130"><div class="num"><input type="number" id="hN" min="50" max="260" value="130"><span>cm</span></div></div>
+</div>
+<div>
+<h3>2 · Açılım tipi</h3>
+<div class="opts" id="types"></div>
+</div>
+<div>
+<h3>3 · Profil rengi</h3>
+<div class="sw" id="cols"></div>
+</div>
+<div>
+<h3>4 · Cam tipi</h3>
+<div class="glass opts" id="glasses"></div>
+<div style="display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:10px"><span>Isı yalıtımı</span><b id="uTxt"></b></div>
+<div class="meter"><b id="uBar"></b></div>
+</div>
+<div class="price">
+<div><small>Tahmini fiyat (KDV dahil)</small><strong id="pTxt">—</strong><small id="pSub"></small></div>
+<div class="qty"><button type="button" id="qM" aria-label="Azalt">−</button><b id="qN">1</b><button type="button" id="qP" aria-label="Artır">+</button><span style="color:#9fb3cc;font-size:13px">adet</span></div>
+</div>
+<a class="btn" id="wa" href="#" target="_blank" rel="noopener">Ölçülerimle WhatsApp'tan Gönder</a>
+</div>
+</div>
+</main>
+
+<section id="neden"><div class="wrap">
+<h2>Neden ALUPEN?</h2><p class="lead">Ölçüden montaja kadar tek ekip; fiyatı da şeffaf.</p>
+<div class="grid3">
+<div class="card"><div class="ic">📐</div><h3>Ücretsiz keşif ve ölçü</h3><p>Tahmini fiyat sihirbazdan, kesin fiyat yerinde ölçüden sonra. Sürpriz ek ücret yok.</p></div>
+<div class="card"><div class="ic">🔇</div><h3>Isı ve ses yalıtımı</h3><p>Low-E ve üçlü cam seçenekleriyle faturalarınızı ve dış gürültüyü düşürün.</p></div>
+<div class="card"><div class="ic">🛠️</div><h3>Temiz montaj, 5 yıl garanti</h3><p>Sökümden sıva-boyaya hazır teslime kadar düzenli ve garantili iş.</p></div>
+</div></div></section>
+
+<section id="surec"><div class="wrap">
+<h2>Dört adımda yeni pencereler</h2><p class="lead">Siparişten montaja süreç net ve takip edilebilir.</p>
+<div class="steps">
+<div class="step"><h3>Tasarla</h3><p>Sihirbazla ölçü, renk ve cam seç.</p></div>
+<div class="step"><h3>Keşif</h3><p>Ekibimiz ölçüyü yerinde doğrular.</p></div>
+<div class="step"><h3>Üretim</h3><p>Ölçüye özel profil kesimi ve cam montajı.</p></div>
+<div class="step"><h3>Montaj</h3><p>Aynı gün söküm, kurulum ve temizlik.</p></div>
+</div></div></section>
+
+<section id="sss"><div class="wrap" style="max-width:820px">
+<h2>Sık sorulanlar</h2><p class="lead">Fiyat ve süreçle ilgili merak edilenler.</p>
+<details><summary>Sihirbazdaki fiyat kesin mi?</summary><p>Hayır, ölçü ve seçimlerinize göre tahmini aralıktır. Kesin fiyat ücretsiz keşifte çıkar.</p></details>
+<details><summary>Teslim süresi ne kadar?</summary><p>Ölçü onayından sonra ortalama 7–12 iş günü içinde üretim ve montaj tamamlanır.</p></details>
+<details><summary>Eski pencerelerimi siz söker misiniz?</summary><p>Evet. Söküm, yeni pencere montajı ve moloz temizliği hizmete dahildir.</p></details>
+<details><summary>Hangi renkler stoktan çıkar?</summary><p>Beyaz, antrasit gri, altın meşe ve ceviz kaplamalı profiller standart seçeneklerdir.</p></details>
+</div></section>
+
+<footer>© 2026 ALUPEN PENCERE ATÖLYESİ — Taslak tasarım (demo)</footer>
+
+<script>
+const TYPES=[{k:'tek',n:'Tek kanat',base:2100},{k:'cift',n:'Çift kanat',base:2350},{k:'surme',n:'Sürme',base:2900},{k:'sabit',n:'Üstte sabit',base:1750}];
+const COLS=[{k:'beyaz',n:'Beyaz',c:'#f6f7f9',f:1},{k:'antrasit',n:'Antrasit',c:'#3a4048',f:1.12},{k:'altin',n:'Altın meşe',c:'#b57a3c',f:1.18},{k:'ceviz',n:'Ceviz',c:'#5b3b26',f:1.18}];
+const GLS=[{k:'cift',n:'Çift cam',f:1,u:1.3,pct:45},{k:'lowe',n:'Low-E ısıcam',f:1.1,u:1.1,pct:68},{k:'uclu',n:'Üçlü cam',f:1.18,u:0.9,pct:90}];
+const st={w:140,h:130,type:'cift',col:'beyaz',gl:'lowe',q:1};
+const $=s=>document.querySelector(s);
+const ico=k=>({tek:'<svg viewBox="0 0 40 40"><rect x="8" y="5" width="24" height="30" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M8 5l24 15L8 35" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 2.5"/></svg>',
+cift:'<svg viewBox="0 0 40 40"><rect x="4" y="5" width="32" height="30" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M20 5v30M4 5l16 15L4 35M36 5L20 20l16 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 2.5"/></svg>',
+surme:'<svg viewBox="0 0 40 40"><rect x="4" y="5" width="32" height="30" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M20 5v30M9 20h7m-3-3l3 3-3 3M24 20h7m-3-3l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
+sabit:'<svg viewBox="0 0 40 40"><rect x="6" y="5" width="28" height="30" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M6 17h28M6 35l14-18 14 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 2.5"/></svg>'}[k]);
+$('#types').innerHTML=TYPES.map(t=>`<label class="opt"><input type="radio" name="t" value="${t.k}"${t.k===st.type?' checked':''}><div>${ico(t.k)}${t.n}</div></label>`).join('');
+$('#cols').innerHTML=COLS.map(c=>`<label><input type="radio" name="c" value="${c.k}"${c.k===st.col?' checked':''}><i style="background:${c.c}"></i><span>${c.n}</span></label>`).join('');
+$('#glasses').innerHTML=GLS.map(g=>`<label class="opt"><input type="radio" name="g" value="${g.k}"${g.k===st.gl?' checked':''}><div>${g.n}</div></label>`).join('');
+const fmt=n=>n.toLocaleString('tr-TR');
+function draw(){
+  const maxd=Math.max(st.w,st.h),sc=300/maxd,pw=st.w*sc,ph=st.h*sc,x=(400-pw)/2,y=(400-ph)/2;
+  const col=COLS.find(c=>c.k===st.col).c,fr=Math.max(9,Math.min(pw,ph)*.075);
+  const ix=x+fr,iy=y+fr,iw=pw-2*fr,ih=ph-2*fr;
+  const line='stroke="#1f6feb" stroke-width="1.6" stroke-dasharray="6 5" fill="none" opacity=".75"';
+  let s=`<defs><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfe6ff"/><stop offset="1" stop-color="#8fc0f2"/></linearGradient><linearGradient id="sh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>`;
+  s+=`<rect x="${x+6}" y="${y+10}" width="${pw}" height="${ph}" rx="6" fill="#0f1f33" opacity=".12"/>`;
+  s+=`<rect x="${x}" y="${y}" width="${pw}" height="${ph}" rx="5" fill="${col}" stroke="#0f1f33" stroke-opacity=".35" stroke-width="1.5"/>`;
+  s+=`<rect x="${ix}" y="${iy}" width="${iw}" height="${ih}" fill="url(#gl)" stroke="#0f1f33" stroke-opacity=".3"/>`;
+  s+=`<path d="M${ix} ${iy+ih}L${ix+iw*.55} ${iy}H${ix+iw*.8}L${ix+iw*.25} ${iy+ih}Z" fill="url(#sh)"/>`;
+  const bar=(x1,y1,w1,h1)=>`<rect x="${x1}" y="${y1}" width="${w1}" height="${h1}" fill="${col}" stroke="#0f1f33" stroke-opacity=".3"/>`;
+  if(st.type==='tek'){ s+=`<path d="M${ix} ${iy}L${ix+iw} ${iy+ih/2}L${ix} ${iy+ih}" ${line}/>`; }
+  if(st.type==='cift'){ const m=ix+iw/2; s+=bar(m-fr/2,iy,fr,ih)+`<path d="M${ix} ${iy}L${m-fr/2} ${iy+ih/2}L${ix} ${iy+ih}M${ix+iw} ${iy}L${m+fr/2} ${iy+ih/2}L${ix+iw} ${iy+ih}" ${line}/>`; }
+  if(st.type==='surme'){ const m=ix+iw/2; s+=bar(m-fr/2,iy,fr,ih)+`<path d="M${ix+iw*.12} ${iy+ih/2}H${ix+iw*.38}m-10-8l10 8-10 8M${ix+iw*.88} ${iy+ih/2}H${ix+iw*.62}m10-8l-10 8 10 8" stroke="#1f6feb" stroke-width="2.2" fill="none" stroke-linecap="round"/>`; }
+  if(st.type==='sabit'){ const m=iy+ih*.32; s+=bar(ix,m-fr/2,iw,fr)+`<path d="M${ix} ${iy+ih}L${ix+iw/2} ${m+fr/2}L${ix+iw} ${iy+ih}" ${line}/>`; }
+  s+=`<g font-size="12" font-weight="700" fill="#5b6b82" text-anchor="middle"><path d="M${x} ${y+ph+22}H${x+pw}M${x} ${y+ph+17}v10M${x+pw} ${y+ph+17}v10" stroke="#5b6b82" fill="none"/><text x="200" y="${y+ph+40}">${st.w} cm</text><path d="M${x-22} ${y}V${y+ph}M${x-27} ${y}h10M${x-27} ${y+ph}h10" stroke="#5b6b82" fill="none"/><text transform="translate(${x-30} ${y+ph/2}) rotate(-90)">${st.h} cm</text></g>`;
+  $('#win').innerHTML=s;
+}
+function calc(){
+  const t=TYPES.find(t=>t.k===st.type),c=COLS.find(c=>c.k===st.col),g=GLS.find(g=>g.k===st.gl);
+  const area=Math.max(1,st.w*st.h/10000);
+  const one=area*t.base*c.f*g.f, tot=one*st.q;
+  const lo=Math.round(tot*.93/50)*50, hi=Math.round(tot*1.07/50)*50;
+  $('#pTxt').textContent=fmt(lo)+' – '+fmt(hi)+' ₺';
+  $('#pSub').textContent=st.q>1?`${st.q} adet · adet başı ≈ ${fmt(Math.round(one/50)*50)} ₺`:`${(st.w*st.h/10000).toFixed(2)} m² · tek pencere`;
+  $('#bArea').textContent=(st.w*st.h/10000).toFixed(2)+' m²';$('#bType').textContent=t.n;$('#bGlass').textContent=g.n;
+  $('#uTxt').textContent=`Uw ≈ ${g.u} W/m²K`;$('#uBar').style.width=g.pct+'%';
+  const msg=`Merhaba, ALUPEN pencere sihirbazından yazıyorum.%0AÖlçü: ${st.w} x ${st.h} cm (${st.q} adet)%0ATip: ${t.n}%0ARenk: ${c.n}%0ACam: ${g.n}%0ATahmini: ${fmt(lo)} - ${fmt(hi)} TL`;
+  $('#wa').href='https://wa.me/905000000000?text='+msg;
+  $('#qN').textContent=st.q;
+}
+function sync(){draw();calc()}
+const link=(r,n,k,mn,mx)=>{const set=v=>{v=Math.max(mn,Math.min(mx,+v||mn));st[k]=v;$(r).value=v;$(n).value=v;sync()};$(r).addEventListener('input',e=>set(e.target.value));$(n).addEventListener('change',e=>set(e.target.value))};
+link('#wR','#wN','w',50,300);link('#hR','#hN','h',50,260);
+document.addEventListener('change',e=>{const n=e.target.name;if(n==='t')st.type=e.target.value;if(n==='c')st.col=e.target.value;if(n==='g')st.gl=e.target.value;if(['t','c','g'].includes(n))sync()});
+$('#qM').onclick=()=>{st.q=Math.max(1,st.q-1);sync()};$('#qP').onclick=()=>{st.q=Math.min(20,st.q+1);sync()};
+sync();
+</script>
+<style>.uek-back{position:fixed;left:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:1px solid rgba(226,182,92,.55);border-radius:999px;background:rgba(8,9,11,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#f3f0e8;font:600 14px/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;box-shadow:0 10px 30px -10px rgba(0,0,0,.7)}.uek-back:hover{border-color:#f7dc95;color:#f7dc95}</style><script>if(self===top)document.write('<a class="uek-back" href="../">\u2190 UEK Designer \u00b7 Taslaklar</a>')</script>
+</body>
+</html>

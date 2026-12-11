@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EFTENİ VADİ EVLERİ | Bungalov &amp; Pansiyon — Müsait Tarihleri Gör, Rezervasyon Talebi Gönder</title>
+<style>
+:root{--bg:#f6f1e5;--card:#fffdf7;--ink:#1d2a22;--mut:#667366;--line:#e2dac6;--g:#1f3d2b;--g2:#2f5d41;--acc:#d98e3b;--bad:#c8c1ad}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 "Segoe UI",system-ui,sans-serif}
+h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.01em}
+a{color:inherit}
+.wrap{width:min(1160px,calc(100% - 40px));margin-inline:auto}
+header{position:absolute;inset:0 0 auto;z-index:10}
+.nav{display:flex;align-items:center;justify-content:space-between;height:78px;color:#fff}
+.logo{font-family:Georgia,serif;font-size:21px;letter-spacing:.14em;text-decoration:none}
+.logo small{display:block;font:600 10.5px "Segoe UI",sans-serif;letter-spacing:.3em;opacity:.8}
+nav{display:flex;gap:26px;align-items:center;font-size:14.5px}
+nav a{text-decoration:none;opacity:.88}nav a:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border:0;border-radius:999px;background:var(--acc);color:#1e1305;font:700 15px inherit;text-decoration:none;cursor:pointer;transition:.2s}
+.btn:hover{background:#e6a04f;transform:translateY(-1px)}
+.btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+.hero{position:relative;min-height:560px;display:flex;align-items:center;padding:120px 0 150px;color:#fff;background:linear-gradient(180deg,#9cc8c4 0%,#e9dcb6 52%,#f2c78c 70%);overflow:hidden}
+.hero svg{position:absolute;inset:auto 0 0 0;width:100%;height:68%}
+.hero .in{position:relative;z-index:2;max-width:640px}
+.eye{font-size:12px;letter-spacing:.26em;text-transform:uppercase;font-weight:700;color:#fff}
+.hero h1{margin:14px 0 14px;font-size:clamp(40px,6.4vw,78px);line-height:1.02;text-shadow:0 2px 24px rgba(20,40,28,.35)}
+.hero p{max-width:480px;font-size:18px;text-shadow:0 1px 12px rgba(20,40,28,.4)}
+.book{position:relative;z-index:5;margin:-110px auto 0;padding:26px;background:var(--card);border:1px solid var(--line);border-radius:30px;box-shadow:0 40px 80px -40px rgba(31,61,43,.55)}
+.book h2{font-size:clamp(24px,3vw,32px);margin-bottom:4px}
+.book>p{color:var(--mut);margin-bottom:18px}
+.bgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px}
+.rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.room{position:relative}
+.room input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.room div{height:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:16px;background:#fff;transition:.15s}
+.room b{display:block;font-size:14.5px;line-height:1.25}.room span{font-size:12.5px;color:var(--mut)}
+.room em{display:block;margin-top:4px;font-style:normal;font-weight:800;color:var(--g2);font-size:14px}
+.room input:checked+div{border-color:var(--g2);background:#eef5ea;box-shadow:0 0 0 3px rgba(47,93,65,.12)}
+.room input:focus-visible+div{outline:2px solid var(--acc);outline-offset:2px}
+.cal{padding:14px;border:1px solid var(--line);border-radius:20px;background:#fff}
+.chead{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.chead b{font-family:Georgia,serif;font-size:19px;font-weight:500}
+.chead button{width:38px;height:38px;border:1px solid var(--line);border-radius:50%;background:#fff;font-size:17px;cursor:pointer}
+.chead button:disabled{opacity:.3;cursor:default}
+.dow,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.dow span{font-size:12px;color:var(--mut);padding:4px 0}
+.d{position:relative;aspect-ratio:1;display:grid;place-items:center;border:0;border-radius:12px;background:#f3efe2;color:var(--ink);font:600 14px inherit;cursor:pointer;transition:background .12s}
+.d:hover:not(:disabled){background:#dfeed8}
+.d:disabled{background:transparent;color:var(--bad);cursor:not-allowed}
+.d.bk{background:repeating-linear-gradient(45deg,#ebe5d2,#ebe5d2 4px,#e0d9c3 4px,#e0d9c3 8px);color:#a39b82;text-decoration:line-through}
+.d.in{background:#cfe5c6;border-radius:4px}
+.d.sel{background:var(--g2);color:#fff;border-radius:12px}
+.d.sel:hover{background:var(--g2)}
+.d.sel.s{border-radius:12px 4px 4px 12px}.d.sel.e{border-radius:4px 12px 12px 4px}
+.d.we::after{content:"";position:absolute;bottom:5px;width:4px;height:4px;border-radius:50%;background:var(--acc)}
+.leg{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:12.5px;color:var(--mut)}
+.leg i{display:inline-block;width:12px;height:12px;margin-right:6px;border-radius:4px;vertical-align:-1px}
+.sum{display:flex;flex-direction:column;gap:12px;padding:20px;border-radius:22px;background:var(--g);color:#fff}
+.sum h3{font-size:20px}
+.row{display:flex;justify-content:space-between;gap:10px;font-size:14.5px;color:#cfe0d2}
+.row b{color:#fff;font-weight:600}
+.row.disc{color:#ffd9a6}
+.tot{display:flex;justify-content:space-between;align-items:baseline;padding-top:12px;border-top:1px solid rgba(255,255,255,.2)}
+.tot strong{font-family:Georgia,serif;font-size:32px;font-weight:500}
+.gst{display:flex;align-items:center;justify-content:space-between;font-size:14.5px}
+.gst div{display:flex;align-items:center;gap:10px}
+.gst button{width:34px;height:34px;border:1px solid rgba(255,255,255,.35);border-radius:50%;background:none;color:#fff;font-size:18px;cursor:pointer}
+.hint{font-size:12.5px;color:#a9c3b0}
+section{padding:80px 0 10px}
+.s h2,section h2{font-size:clamp(30px,4vw,46px);margin-bottom:10px}
+.lead{color:var(--mut);max-width:560px;margin-bottom:32px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rc{overflow:hidden;border:1px solid var(--line);border-radius:26px;background:var(--card)}
+.rc .pic{height:170px;position:relative;overflow:hidden}
+.rc .pic svg{position:absolute;inset:0;width:100%;height:100%}
+.rc .tx{padding:20px 22px 24px}
+.rc h3{font-size:22px}.rc p{color:var(--mut);font-size:15px;margin:6px 0 12px}
+.rc ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.rc li{padding:2px 12px;border-radius:99px;background:#eef2e4;color:var(--g2);font-size:12.5px;font-weight:600}
+.gd{padding:24px;border:1px solid var(--line);border-radius:22px;background:var(--card)}
+.gd .e{font-size:30px}.gd h3{font-size:20px;margin:8px 0 4px}.gd p{color:var(--mut);font-size:15px}
+.am{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.am div{padding:18px;border-radius:18px;background:var(--g);color:#e8f1ea;font-size:14.5px}
+.am b{display:block;font-size:26px;margin-bottom:2px}
+details{margin-bottom:10px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+summary{padding:16px 20px;font-weight:700;cursor:pointer}
+details p{padding:0 20px 18px;color:var(--mut)}
+footer{margin-top:80px;padding:34px 0;background:var(--g);color:#bcd2c1;text-align:center;font-size:14px}
+@media(max-width:900px){.bgrid{grid-template-columns:1fr}.g3{grid-template-columns:1fr}.am{grid-template-columns:repeat(2,1fr)}nav a:not(.btn){display:none}.rooms{grid-template-columns:1fr}.book{margin-top:-90px;padding:16px;border-radius:24px}}
+</style>
+<meta name="robots" content="noindex,nofollow">
+</head>
+<body>
+<header><div class="wrap nav"><a class="logo" href="#">EFTENİ<small>VADİ EVLERİ</small></a>
+<nav><a href="#rezervasyon">Müsaitlik</a><a href="#odalar">Konaklama</a><a href="#cevre">Çevre</a><a href="#sss">SSS</a><a class="btn" href="#rezervasyon">Rezervasyon</a></nav></div></header>
+
+<div class="hero">
+<svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 220 L180 90 L330 190 L520 60 L720 200 L900 100 L1200 230 V420 H0Z" fill="#7fa98d" opacity=".55"/><path d="M0 280 L220 160 L400 260 L640 130 L860 270 L1040 180 L1200 280 V420H0Z" fill="#4f8566"/><path d="M0 340 Q300 290 600 330 T1200 320 V420 H0Z" fill="#2f5d41"/><ellipse cx="880" cy="372" rx="260" ry="26" fill="#8ac2c4" opacity=".9"/><g fill="#1f3d2b"><path d="M120 380l18-70 18 70zM170 390l14-56 14 56zM60 392l12-48 12 48zM1050 388l16-62 16 62zM1100 392l12-46 12 46z"/></g><circle cx="980" cy="86" r="34" fill="#fff6d7" opacity=".9"/></svg>
+<div class="wrap"><div class="in"><span class="eye">Düzce · Bungalov &amp; Pansiyon</span><h1>Vadide sessiz bir <br>hafta sonu.</h1><p>Ahşap bungalovlar, göl manzarası ve şelale yürüyüşleri. Müsait tarihleri anında görün, rezervasyon talebinizi tek dokunuşla gönderin.</p></div></div>
+</div>
+
+<div class="wrap">
+<div class="book" id="rezervasyon">
+<h2>Müsaitlik takvimi</h2><p>Konaklama tipini seçin, giriş ve çıkış tarihlerini takvimden işaretleyin.</p>
+<div class="rooms" id="rooms"></div>
+<div class="bgrid">
+<div><div class="cal">
+<div class="chead"><button type="button" id="pv" aria-label="Önceki ay">‹</button><b id="mt"></b><button type="button" id="nx" aria-label="Sonraki ay">›</button></div>
+<div class="dow"><span>Pzt</span><span>Sal</span><span>Çar</span><span>Per</span><span>Cum</span><span>Cmt</span><span>Paz</span></div>
+<div class="days" id="days"></div>
+</div>
+<div class="leg"><span><i style="background:#f3efe2"></i>Müsait</span><span><i style="background:repeating-linear-gradient(45deg,#ebe5d2,#ebe5d2 3px,#d8d0b8 3px,#d8d0b8 6px)"></i>Dolu</span><span><i style="background:var(--g2)"></i>Seçili</span><span><i style="background:var(--acc);border-radius:50%;width:8px;height:8px"></i>Hafta sonu gecesi</span></div></div>
+<div class="sum">
+<h3 id="sr">—</h3>
+<div class="row"><span>Giriş</span><b id="si">Seçin</b></div>
+<div class="row"><span>Çıkış</span><b id="so">Seçin</b></div>
+<div class="gst"><span>Misafir</span><div><button type="button" id="gm" aria-label="Azalt">−</button><b id="gn">2</b><button type="button" id="gp" aria-label="Artır">+</button></div></div>
+<div id="lines"></div>
+<div class="tot"><span>Toplam</span><strong id="tt">—</strong></div>
+<a class="btn" id="wa" href="#" target="_blank" rel="noopener" aria-disabled="true">Rezervasyon Talebi Gönder</a>
+<p class="hint">Talep ön rezervasyondur; WhatsApp'tan onay verilince kesinleşir. Kahvaltı dahildir.</p>
+</div>
+</div>
+</div>
+</div>
+
+<section id="odalar"><div class="wrap">
+<h2 class="serif">Konaklama seçenekleri</h2><p class="lead">Hepsinde ahşap iç mekân, şömine ve özel teras.</p>
+<div class="g3" id="rcards"></div></div></section>
+
+<section id="cevre"><div class="wrap">
+<h2 class="serif">Çevrede keşfedin</h2><p class="lead">Konaklamanız boyunca kısa araç yolculuğuyla ulaşabileceğiniz rotalar.</p>
+<div class="g3">
+<div class="gd"><div class="e">🏞️</div><h3>Efteni Gölü</h3><p>Kuş gözlemi ve göl çevresinde sakin yürüyüş.</p></div>
+<div class="gd"><div class="e">💦</div><h3>Güzeldere Şelalesi</h3><p>Yeşil vadide yürüyüş ve piknik için ideal.</p></div>
+<div class="gd"><div class="e">🏖️</div><h3>Akçakoca sahili</h3><p>Karadeniz kıyısında yüzme, balık ve gün batımı.</p></div>
+<div class="gd"><div class="e">🏛️</div><h3>Konuralp Antik Kenti</h3><p>Prusias ad Hypium kalıntıları ve müze gezisi.</p></div>
+<div class="gd"><div class="e">🥾</div><h3>Doğa yürüyüşleri</h3><p>İşaretli parkurlar; isteyene rehberli tur.</p></div>
+<div class="gd"><div class="e">🍽️</div><h3>Yöresel lezzetler</h3><p>Kahvaltıda köy ürünleri, akşam ocakbaşı yemeği.</p></div>
+</div></div></section>
+
+<section><div class="wrap"><div class="am">
+<div><b>🌿</b>Doğa içinde, sessiz konum</div><div><b>🍳</b>Köy kahvaltısı dahil</div><div><b>🔥</b>Şömine &amp; mangal alanı</div><div><b>🐾</b>Evcil hayvan kabul edilir</div>
+</div></div></section>
+
+<section id="sss"><div class="wrap" style="max-width:800px">
+<h2 class="serif">Sık sorulanlar</h2><p class="lead">Giriş, çıkış ve rezervasyon hakkında.</p>
+<details><summary>Giriş ve çıkış saatleri nedir?</summary><p>Giriş 14.00'ten, çıkış 11.00'e kadardır. Erken giriş müsaitliğe göre mümkündür.</p></details>
+<details><summary>İptal ve değişiklik koşulları?</summary><p>Giriş tarihinden 7 gün öncesine kadar ücretsiz iptal veya tarih değişikliği yapılır.</p></details>
+<details><summary>Fiyatlara neler dahil?</summary><p>Konaklama, köy kahvaltısı, otopark ve Wi-Fi dahildir. Hafta sonu ve yaz sezonu fiyatları farklıdır.</p></details>
+</div></section>
+<footer>© 2026 EFTENİ VADİ EVLERİ — Bungalov &amp; Pansiyon · Taslak tasarım (demo)</footer>
+
+<script>
+const $=s=>document.querySelector(s);
+const R=[{k:'gol',n:'Göl Manzaralı Bungalov',s:'2 kişi',p:2400,max:3,c:['#9cc8c4','#2f5d41'],f:['Çift kişilik yatak','Göl manzaralı teras','Şömine']},
+{k:'dag',n:'Ahşap Dağ Evi',s:'4 kişi',p:3200,max:5,c:['#f2c78c','#8a5a2f'],f:['2 yatak odası','Mutfak köşesi','Mangal alanı']},
+{k:'suit',n:'Aile Süiti',s:'6 kişi',p:4100,max:7,c:['#cfe0b8','#1f3d2b'],f:['3 yatak odası','Büyük salon','Özel bahçe']}];
+const MON=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+const today=new Date();today.setHours(0,0,0,0);
+let ri=0,gst=2,a=null,b=null,hov=null,vy=today.getFullYear(),vm=today.getMonth();
+const key=d=>d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
+const fmtD=d=>d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear();
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const booked=(d,r)=>{let h=key(d)*2654435761+(r+1)*40503;h^=h>>>13;h=Math.imul(h,1274126177);h^=h>>>16;return (h>>>0)%100<(r===0?34:r===1?28:22)};
+const fmt=n=>Math.round(n).toLocaleString('tr-TR')+' ₺';
+$('#rooms').innerHTML=R.map((r,i)=>`<label class="room"><input type="radio" name="r" value="${i}"${i===0?' checked':''}><div><b>${r.n}</b><span>${r.s}</span><em>${fmt(r.p)} / gece</em></div></label>`).join('');
+$('#rcards').innerHTML=R.map(r=>`<article class="rc"><div class="pic"><svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice"><rect width="400" height="170" fill="${r.c[0]}"/><path d="M0 120L90 60 170 110 270 40 400 120V170H0Z" fill="${r.c[1]}" opacity=".6"/><path d="M0 150Q120 120 240 145T400 135V170H0Z" fill="${r.c[1]}"/><path d="M150 150V110L200 80 250 110V150Z" fill="#5a3a22"/><path d="M142 112L200 72 258 112" stroke="#3b2414" stroke-width="8" fill="none" stroke-linejoin="round"/><rect x="188" y="120" width="24" height="30" fill="#f2d28a"/></svg></div><div class="tx"><h3>${r.n}</h3><p>${r.s} · gecelik ${fmt(r.p)}'den başlayan fiyatlarla.</p><ul>${r.f.map(x=>`<li>${x}</li>`).join('')}</ul></div></article>`).join('');
+function nightPrice(d){const w=d.getDay();let p=R[ri].p;if(w===5||w===6)p*=1.2;const m=d.getMonth();if(m===6||m===7)p*=1.25;return p}
+function rangeOk(x,y){for(let d=new Date(x);d<y;d=addD(d,1))if(booked(d,ri))return false;return true}
+function paint(){
+  const end=b||hov;
+  document.querySelectorAll('#days .d').forEach(el=>{
+    const k=+el.dataset.d,d=new Date(Math.floor(k/10000),Math.floor(k/100)%100-1,k%100);
+    el.classList.remove('sel','s','e','in');
+    if(a&&key(a)===k){el.classList.add('sel');if(end&&end>a)el.classList.add('s')}
+    else if(b&&k===key(b))el.classList.add('sel','e');
+    else if(a&&end&&d>a&&d<end)el.classList.add('in');
+    else if(a&&!b&&hov&&k===key(hov)&&hov>a)el.classList.add('in');
+  });
+}
+function cal(){
+  $('#mt').textContent=MON[vm]+' '+vy;
+  $('#pv').disabled=vy===today.getFullYear()&&vm===today.getMonth();
+  $('#nx').disabled=(vy-today.getFullYear())*12+vm-today.getMonth()>=11;
+  const first=new Date(vy,vm,1),lead=(first.getDay()+6)%7,n=new Date(vy,vm+1,0).getDate();
+  let h='<span></span>'.repeat(lead);
+  for(let i=1;i<=n;i++){
+    const d=new Date(vy,vm,i),past=d<today,bk=!past&&booked(d,ri),k=key(d);
+    const dis=past||(bk&&!(a&&!b&&d>a&&rangeOk(a,d)));
+    let c='d';if(bk)c+=' bk';if(d.getDay()===5||d.getDay()===6)c+=' we';
+    h+=`<button type="button" class="${c}" data-d="${k}" ${dis?'disabled':''} aria-label="${fmtD(d)}${bk?' dolu':''}">${i}</button>`;
+  }
+  $('#days').innerHTML=h;paint();
+}
+function sum(){
+  const r=R[ri];$('#sr').textContent=r.n;$('#gn').textContent=gst;
+  $('#si').textContent=a?fmtD(a):'Seçin';$('#so').textContent=b?fmtD(b):'Seçin';
+  let L='',tot=0,wa='#';
+  if(a&&b){
+    let sub=0,nn=0;for(let d=new Date(a);d<b;d=addD(d,1)){sub+=nightPrice(d);nn++}
+    tot=sub;L=`<div class="row"><span>${nn} gece</span><b>${fmt(sub)}</b></div>`;
+    const days=(a-today)/864e5;
+    if(days>=30){L+=`<div class="row disc"><span>Erken rezervasyon %10</span><b>−${fmt(sub*.1)}</b></div>`;tot-=sub*.1}
+    if(nn>=3){L+=`<div class="row disc"><span>3+ gece %5</span><b>−${fmt(sub*.05)}</b></div>`;tot-=sub*.05}
+    const msg=`Merhaba, EFTENİ VADİ EVLERİ sitesinden rezervasyon talebi:\n${r.n}\nGiriş: ${fmtD(a)}\nÇıkış: ${fmtD(b)} (${nn} gece)\nMisafir: ${gst}\nTahmini toplam: ${fmt(tot)}`;
+    wa='https://wa.me/905000000000?text='+encodeURIComponent(msg);
+  } else L='<div class="row"><span>Tarih seçince fiyat görünür</span><b>—</b></div>';
+  $('#lines').innerHTML=L;$('#tt').textContent=tot?fmt(tot):'—';
+  const w=$('#wa');w.href=wa;w.setAttribute('aria-disabled',a&&b?'false':'true');
+}
+function reset(){a=b=hov=null}
+$('#days').addEventListener('click',e=>{
+  const t=e.target.closest('[data-d]');if(!t||t.disabled)return;
+  const k=+t.dataset.d,d=new Date(Math.floor(k/10000),Math.floor(k/100)%100-1,k%100);
+  if(!a||b||d<=a){a=d;b=null;hov=null}
+  else if(rangeOk(a,d)){b=d}
+  else{a=d;b=null}
+  cal();sum();
+});
+$('#days').addEventListener('mouseover',e=>{const t=e.target.closest('[data-d]');if(a&&!b&&t&&!t.disabled){const k=+t.dataset.d;hov=new Date(Math.floor(k/10000),Math.floor(k/100)%100-1,k%100);paint()}});
+$('#pv').onclick=()=>{vm--;if(vm<0){vm=11;vy--}cal()};$('#nx').onclick=()=>{vm++;if(vm>11){vm=0;vy++}cal()};
+document.addEventListener('change',e=>{if(e.target.name==='r'){ri=+e.target.value;gst=Math.min(gst,R[ri].max);if(a&&b&&!rangeOk(a,b))reset();cal();sum()}});
+$('#gm').onclick=()=>{gst=Math.max(1,gst-1);sum()};$('#gp').onclick=()=>{gst=Math.min(R[ri].max,gst+1);sum()};
+cal();sum();
+</script>
+<style>.uek-back{position:fixed;left:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:1px solid rgba(226,182,92,.55);border-radius:999px;background:rgba(8,9,11,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#f3f0e8;font:600 14px/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;box-shadow:0 10px 30px -10px rgba(0,0,0,.7)}.uek-back:hover{border-color:#f7dc95;color:#f7dc95}</style><script>if(self===top)document.write('<a class="uek-back" href="../">\u2190 UEK Designer \u00b7 Taslaklar</a>')</script>
+</body>
+</html>

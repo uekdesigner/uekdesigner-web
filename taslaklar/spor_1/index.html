@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PowerFit | Spor Salonu</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#0a0a0a;color:#fff}
+nav{padding:20px 8%;display:flex;justify-content:space-between;align-items:center;background:#000;border-bottom:2px solid #e63946}
+.logo{font-size:26px;font-weight:900;color:#e63946;letter-spacing:2px}
+nav ul{display:flex;gap:30px;list-style:none}
+nav a{color:#fff;text-decoration:none;text-transform:uppercase;font-size:14px;transition:.3s}
+nav a:hover{color:#e63946}
+.hero{height:90vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.9)),url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1600') center/cover}
+.hero h1{font-size:72px;font-weight:900;color:#e63946;letter-spacing:3px;margin-bottom:20px}
+.hero p{font-size:22px;margin-bottom:40px}
+.btn{padding:18px 50px;background:#e63946;color:#fff;text-decoration:none;font-weight:bold;text-transform:uppercase;letter-spacing:2px;transition:.3s;clip-path:polygon(10% 0,100% 0,90% 100%,0 100%)}
+.btn:hover{background:#fff;color:#e63946}
+section{padding:100px 8%}
+h2{font-size:44px;text-align:center;margin-bottom:60px;color:#e63946;text-transform:uppercase}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px}
+.plan{background:#1a1a1a;padding:40px 30px;border:2px solid #333;border-radius:10px;text-align:center;transition:.3s}
+.plan:hover{border-color:#e63946;transform:scale(1.05)}
+.plan.featured{border-color:#e63946;background:linear-gradient(180deg,#1a1a1a,#2a1515)}
+.plan h3{font-size:24px;margin-bottom:20px;color:#fff}
+.plan .price{font-size:48px;color:#e63946;font-weight:900;margin-bottom:20px}
+.plan .price span{font-size:16px;color:#888}
+.plan ul{list-style:none;margin:25px 0;text-align:left}
+.plan li{padding:10px 0;color:#ccc;border-bottom:1px solid #333}
+.plan .btn-small{display:block;padding:12px;background:#e63946;color:#fff;text-decoration:none;font-weight:bold;margin-top:20px;transition:.3s}
+.plan .btn-small:hover{background:#fff;color:#e63946}
+footer{background:#000;padding:40px;text-align:center;color:#888;border-top:2px solid #e63946}
+@media(max-width:700px){nav{flex-wrap:wrap;justify-content:center;gap:12px;padding:14px 5%}nav ul{flex-wrap:wrap;justify-content:center;gap:8px 16px}nav a{font-size:13px}.hero h1{font-size:clamp(32px,10vw,44px)}h2{font-size:clamp(26px,8vw,34px)}}
+</style>
+<meta name="robots" content="noindex,nofollow">
+</head>
+<body>
+<nav>
+<div class="logo">POWERFIT</div>
+<ul><li><a href="#planlar">Üyelik</a></li><li><a href="#dersler">Dersler</a></li><li><a href="#iletisim">İletişim</a></li></ul>
+</nav>
+<div class="hero">
+<h1>GÜCÜNÜ KEŞFET</h1>
+<p>Profesyonel eğitmenler, modern ekipmanlar</p>
+<a href="#planlar" class="btn">Hemen Başla</a>
+</div>
+<section id="planlar">
+<h2>Üyelik Planları</h2>
+<div class="plans">
+<div class="plan">
+<h3>BAŞLANGIÇ</h3>
+<div class="price">₺599<span>/ay</span></div>
+<ul><li>✔ Spor salonu erişimi</li><li>✔ Soyunma odası</li><li>✔ Ücretsiz danışmanlık</li></ul>
+<a href="#" class="btn-small">SEÇ</a>
+</div>
+<div class="plan featured">
+<h3>PRO</h3>
+<div class="price">₺899<span>/ay</span></div>
+<ul><li>✔ Tüm salon erişimi</li><li>✔ Grup dersleri</li><li>✔ Kişisel antrenör (4 seans)</li><li>✔ Sauna & spa</li></ul>
+<a href="#" class="btn-small">SEÇ</a>
+</div>
+<div class="plan">
+<h3>ELITE</h3>
+<div class="price">₺1499<span>/ay</span></div>
+<ul><li>✔ 7/24 erişim</li><li>✔ Sınırsız grup dersleri</li><li>✔ Kişisel antrenör (sınırsız)</li><li>✔ Beslenme danışmanlığı</li></ul>
+<a href="#" class="btn-small">SEÇ</a>
+</div>
+</div>
+</section>
+<section id="dersler" style="background:#111">
+<h2>Grup Dersleri</h2>
+<div class="plans">
+<div class="plan"><h3>🏋️ CrossFit</h3><p style="margin-top:15px;color:#ccc">Yüksek yoğunluklu antrenman</p></div>
+<div class="plan"><h3>🧘 Yoga</h3><p style="margin-top:15px;color:#ccc">Zihin ve beden dengesi</p></div>
+<div class="plan"><h3>🥊 Boks</h3><p style="margin-top:15px;color:#ccc">Profesyonel boks eğitimi</p></div>
+<div class="plan"><h3>🚴 Spinning</h3><p style="margin-top:15px;color:#ccc">Yüksek enerjili kardiyo</p></div>
+</div>
+</section>
+<footer id="iletisim">
+<p>📍 İstanbul | ☎ 0212 000 00 00 | ✉ info@powerfit.com</p>
+<p style="margin-top:15px">© 2024 PowerFit Gym</p>
+</footer>
+<style>.uek-back{position:fixed;left:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:1px solid rgba(226,182,92,.55);border-radius:999px;background:rgba(8,9,11,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#f3f0e8;font:600 14px/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;box-shadow:0 10px 30px -10px rgba(0,0,0,.7)}.uek-back:hover{border-color:#f7dc95;color:#f7dc95}</style><script>if(self===top)document.write('<a class="uek-back" href="../">\u2190 UEK Designer \u00b7 Taslaklar</a>')</script>
+</body>
+</html>

@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOVA MEDYA & REKLAM | Markanızı Büyüten Kreatif Çözümler</title>
+    <style>
+        :root {
+            --bg-dark: #09090b;
+            --bg-card: #18181b;
+            --bg-light: #fafafa;
+            --primary: #e11d48;
+            --primary-hover: #be123c;
+            --secondary: #7c3aed;
+            --accent: #fbbf24;
+            --text-dark: #18181b;
+            --text-muted: #71717a;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Canlı Kampanya / Reklam Bandı */
+        .campaign-strip {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: var(--white);
+            padding: 10px 5%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            flex-wrap: wrap;
+            text-align: center;
+        }
+
+        .countdown {
+            background: rgba(0, 0, 0, 0.35);
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 1rem;
+            color: var(--accent);
+        }
+
+        /* Header */
+        header {
+            background-color: var(--bg-dark);
+            color: var(--white);
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        nav a {
+            color: #e4e4e7;
+            text-decoration: none;
+            margin-left: 26px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .btn-header {
+            background-color: var(--primary);
+            color: var(--white) !important;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 700 !important;
+        }
+
+        .btn-header:hover {
+            background-color: var(--primary-hover);
+        }
+
+        /* Hero Bölümü */
+        .hero {
+            background: radial-gradient(circle at top right, rgba(124, 58, 237, 0.25), transparent 45%),
+                        radial-gradient(circle at bottom left, rgba(225, 29, 72, 0.25), transparent 45%),
+                        var(--bg-dark);
+            color: var(--white);
+            padding: 100px 8%;
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.4rem;
+            max-width: 850px;
+            margin: 0 auto 20px;
+            line-height: 1.15;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: #a1a1aa;
+            font-size: 1.15rem;
+            max-width: 650px;
+            margin: 0 auto 35px;
+        }
+
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+            padding: 15px 32px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            border: 1px solid #52525b;
+            color: var(--white);
+            padding: 15px 32px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--white);
+        }
+
+        /* Bölüm Genel */
+        section {
+            padding: 80px 8%;
+        }
+
+        .section-head {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-head h2 {
+            font-size: 2.3rem;
+            margin-bottom: 10px;
+        }
+
+        .section-head p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Hizmetler */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .service-box {
+            background: var(--white);
+            padding: 32px;
+            border-radius: 14px;
+            box-shadow: 0 6px 24px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            border-bottom: 4px solid transparent;
+        }
+
+        .service-box:hover {
+            transform: translateY(-6px);
+            border-bottom-color: var(--primary);
+        }
+
+        .service-box h3 {
+            margin: 14px 0 10px;
+            font-size: 1.25rem;
+        }
+
+        .service-box p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Kampanya / Paket Kartları */
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 30px;
+            align-items: stretch;
+        }
+
+        .package-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 35px;
+            border: 1px solid #e4e4e7;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .package-card.featured {
+            background: var(--bg-dark);
+            color: var(--white);
+            border: 2px solid var(--primary);
+            transform: scale(1.02);
+        }
+
+        .popular-tag {
+            position: absolute;
+            top: -14px;
+            right: 24px;
+            background: var(--primary);
+            color: var(--white);
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 5px 14px;
+            border-radius: 20px;
+        }
+
+        .price {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin: 15px 0;
+            color: var(--primary);
+        }
+
+        .package-card.featured .price {
+            color: var(--accent);
+        }
+
+        .package-list {
+            list-style: none;
+            margin: 20px 0 30px;
+        }
+
+        .package-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(161, 161, 170, 0.2);
+            font-size: 0.95rem;
+        }
+
+        /* Portfolyo / Başarı Hikayeleri */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .work-card {
+            border-radius: 12px;
+            overflow: hidden;
+            background: var(--white);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+        }
+
+        .work-card img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+        }
+
+        .work-body {
+            padding: 22px;
+        }
+
+        .work-metric {
+            display: inline-block;
+            background: #ffe4e6;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.82rem;
+            padding: 4px 10px;
+            border-radius: 4px;
+            margin-bottom: 8px;
+        }
+
+        /* İletişim / Teklif Alanı */
+        .cta-box {
+            background: linear-gradient(135deg, var(--bg-dark), #27272a);
+            color: var(--white);
+            border-radius: 20px;
+            padding: 50px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .cta-form input, .cta-form select, .cta-form textarea {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 14px;
+            border-radius: 8px;
+            border: none;
+            font-size: 0.95rem;
+        }
+
+        .cta-form button {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        footer {
+            background: var(--bg-dark);
+            color: #71717a;
+            text-align: center;
+            padding: 30px 5%;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 850px) {
+            .hero h1 { font-size: 2.3rem; }
+            .cta-box { grid-template-columns: 1fr; padding: 30px; }
+            .package-card.featured { transform: none; }
+            nav { display: none; }
+        }
+    </style>
+<meta name="robots" content="noindex,nofollow">
+</head>
+<body>
+
+    <!-- Canlı Reklam & İndirim Bandı -->
+    <div class="campaign-strip">
+        <span>🔥 YIL SONU MARKA LANSMAN KAMPANYASI: Tüm Dijital Reklam & Tanıtım Paketlerinde %25 İndirim!</span>
+        <span class="countdown" id="timer">02g 14s 35d 49sn</span>
+    </div>
+
+    <!-- Üst Menü -->
+    <header>
+        <div class="logo">NOVA<span>MEDYA</span></div>
+        <nav>
+            <a href="#hizmetler">Hizmetler</a>
+            <a href="#paketler">Reklam Paketleri</a>
+            <a href="#portfolyo">Başarı Hikayeleri</a>
+            <a href="#teklif" class="btn-header">Ücretsiz Marka Analizi</a>
+        </nav>
+    </header>
+
+    <!-- Hero Vitrin -->
+    <div class="hero">
+        <span class="hero-badge">360° TİCARİ REKLAM & DİJİTAL PAZARLAMA AJANSI</span>
+        <h1>Markanızı Görünür Kılın, <span>Satışlarınızı Katlayın</span></h1>
+        <p>Sosyal medya yönetimi, Google & Meta performans reklamları, kurumsal kimlik tasarımı ve tanıtım filmi prodüksiyonu ile işletmenizi rakiplerinizin önüne taşıyoruz.</p>
+        <div class="hero-actions">
+            <a href="#teklif" class="btn-primary">Hemen Teklif Al</a>
+            <a href="#portfolyo" class="btn-outline">Referanslarımızı İncele</a>
+        </div>
+    </div>
+
+    <!-- Hizmetler -->
+    <section id="hizmetler">
+        <div class="section-head">
+            <h2>Ticari Reklam ve Tanıtım Çözümlerimiz</h2>
+            <p>Hedef kitlenize doğru mesajla, doğru zamanda ve en yüksek geri dönüşüm oranıyla ulaşmanızı sağlıyoruz.</p>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-box">
+                <div style="font-size: 2rem;">🎯</div>
+                <h3>Performans Reklam Yönetimi</h3>
+                <p>Instagram, Facebook, Google Ads ve YouTube reklamlarıyla doğrudan müşteri ve talep odaklı kampanyalar.</p>
+            </div>
+            <div class="service-box">
+                <div style="font-size: 2rem;">🎬</div>
+                <h3>Tanıtım Filmi & Reels Prodüksiyon</h3>
+                <p>İşletmeniz, fabrikanız veya ürünleriniz için drone çekimleri, profesyonel kurgu ve viral kısa video içerikleri.</p>
+            </div>
+            <div class="service-box">
+                <div style="font-size: 2rem;">🎨</div>
+                <h3>Kurumsal Kimlik & Katalog</h3>
+                <p>Logo tasarımı, dijital/baskı ürün katalogları, ambalaj tasarımları ve fuar standı görsel uygulamaları.</p>
+            </div>
+            <div class="service-box">
+                <div style="font-size: 2rem;">🌐</div>
+                <h3>Kurumsal Web & E-Ticaret</h3>
+                <p>Hızlı açılan, SEO uyumlu, dönüşüm odaklı kurumsal vitrin siteleri ve online satış altyapıları.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reklam Paketleri -->
+    <section id="paketler" style="background: #f4f4f5;">
+        <div class="section-head">
+            <h2>Aylık Reklam & Büyüme Paketleri</h2>
+            <p>İşletmenizin ölçeğine uygun şeffaf ve sonuç odaklı tanıtım paketlerimiz.</p>
+        </div>
+
+        <div class="packages-grid">
+            <div class="package-card">
+                <div>
+                    <h3>Başlangıç Paketi</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Yerel işletmeler ve yeni markalar için</p>
+                    <div class="price">₺12.500 <span style="font-size: 0.9rem; font-weight: 400;">/ ay</span></div>
+                    <ul class="package-list">
+                        <li>✓ Aylık 12 Sosyal Medya Post Tasarımı</li>
+                        <li>✓ 4 Adet Kurgu Reels Videosu</li>
+                        <li>✓ Meta (Instagram/Facebook) Reklam Kurulumu</li>
+                        <li>✓ Google İşletme Profili Optimizasyonu</li>
+                        <li>✓ Aylık Performans Raporu</li>
+                    </ul>
+                </div>
+                <a href="#teklif" class="btn-primary" style="text-align: center;">Paketi Seç</a>
+            </div>
+
+            <div class="package-card featured">
+                <span class="popular-tag">EN ÇOK TERCİH EDİLEN</span>
+                <div>
+                    <h3>Kurumsal Büyüme Paketi</h3>
+                    <p style="color: #a1a1aa; font-size: 0.9rem;">Satış ve marka bilinirliği hedefleyen firmalar</p>
+                    <div class="price">₺24.000 <span style="font-size: 0.9rem; font-weight: 400; color: #d4d4d8;">/ ay</span></div>
+                    <ul class="package-list">
+                        <li>✓ Aylık 20 Özel Tasarım + 8 Profesyonel Reels</li>
+                        <li>✓ Yerinde Fotoğraf & Video Çekim Günü (1 Gün)</li>
+                        <li>✓ Google Ads + Meta Reklam Yönetimi</li>
+                        <li>✓ Rakip Analizi ve Özel Kampanya Kurgusu</li>
+                        <li>✓ Haftalık Optimizasyon & Canlı Destek</li>
+                    </ul>
+                </div>
+                <a href="#teklif" class="btn-primary" style="text-align: center;">Hemen Başla</a>
+            </div>
+
+            <div class="package-card">
+                <div>
+                    <h3>360° Marka & Lansman</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Fabrikalar, zincir mağazalar ve büyük projeler</p>
+                    <div class="price">Özel Teklif</div>
+                    <ul class="package-list">
+                        <li>✓ Tam Kapsamlı Sosyal Medya & İçerik Üretimi</li>
+                        <li>✓ Kurumsal Tanıtım Filmi & Drone Çekimi</li>
+                        <li>✓ Açık Hava (Billboard) & Basılı Katalog Tasarımı</li>
+                        <li>✓ Özel Landing Page (Reklam Açılış Sayfası)</li>
+                        <li>✓ Özel Müşteri Temsilcisi</li>
+                    </ul>
+                </div>
+                <a href="#teklif" class="btn-primary" style="text-align: center;">Teklif İste</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolyo / Başarı Hikayeleri -->
+    <section id="portfolyo">
+        <div class="section-head">
+            <h2>Reklam Kampanyası Başarı Hikayeleri</h2>
+            <p>Markalarımız için ürettiğimiz yaratıcı kampanyalar ve ölçülebilir sonuçlar.</p>
+        </div>
+
+        <div class="portfolio-grid">
+            <div class="work-card">
+                <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=800&q=80" alt="E-Ticaret Kampanyası">
+                <div class="work-body">
+                    <span class="work-metric">+%340 SATIŞ ARTIŞI</span>
+                    <h3>Moda & Tekstil Markası Lansmanı</h3>
+                    <p>Dinamik ürün reklamları ve influencer iş birlikleriyle 3 ayda 4.2 kat yatırım getirisi (ROAS) sağlandı.</p>
+                </div>
+            </div>
+
+            <div class="work-card">
+                <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=800&q=80" alt="B2B Sanayi Reklamı">
+                <div class="work-body">
+                    <span class="work-metric">280+ KURUMSAL TALEP</span>
+                    <h3>Yapı & İnşaat Malzemeleri Firması</h3>
+                    <p>Google Arama Ağı ve katalog indirme reklamlarıyla Türkiye genelinden bayilik ve toptan satış talepleri toplandı.</p>
+                </div>
+            </div>
+
+            <div class="work-card">
+                <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=800&q=80" alt="Yerel Marka Bilinirliği">
+                <div class="work-body">
+                    <span class="work-metric">1.2 MİLYON GÖSTERİM</span>
+                    <h3>Restoran Zinciri Açılış Kampanyası</h3>
+                    <p>Bölge hedefli Reels videoları ve açılışa özel kampanya kurgusuyla ilk haftada tam doluluk yakalandı.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- İletişim & Teklif Formu -->
+    <section id="teklif" style="padding-top: 20px;">
+        <div class="cta-box">
+            <div>
+                <h2 style="font-size: 2.2rem; margin-bottom: 15px;">Markanız İçin Ücretsiz Reklam ve Dijital Analiz İsteyin</h2>
+                <p style="color: #d4d4d8; margin-bottom: 20px;">Mevcut sosyal medya hesaplarınızı, web sitenizi ve rakiplerinizi inceleyip size özel büyüme planı hazırlayalım.</p>
+                <p><strong>📞 Ajans Direkt Hattı:</strong> 0 (850) 000 00 00</p>
+                <p><strong>✉️ E-Posta:</strong> merhaba@novamedyaajans.com</p>
+            </div>
+
+            <form class="cta-form" onsubmit="event.preventDefault(); alert('Talebiniz alındı! Marka stratejistimiz bugün içinde sizinle iletişime geçecek.'); this.reset();">
+                <input type="text" placeholder="Adınız Soyadınız" required>
+                <input type="text" placeholder="Firma / Marka Adı" required>
+                <input type="tel" placeholder="Telefon Numaranız" required>
+                <select required>
+                    <option value="">İhtiyacınız Olan Hizmet</option>
+                    <option value="sosyal">Sosyal Medya & İçerik Yönetimi</option>
+                    <option value="reklam">Google & Instagram Reklamları</option>
+                    <option value="video">Tanıtım Filmi & Ürün Çekimi</option>
+                    <option value="kurumsal">Kurumsal Kimlik / Web Tasarım</option>
+                </select>
+                <button type="submit">Ücretsiz Analiz & Teklif Al</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Nova Medya & Ticari Reklam Ajansı. Tüm Hakları Saklıdır.</p>
+    </footer>
+
+    <script>
+        // Basit geri sayım sayacı
+        let totalSeconds = (2 * 86400) + (14 * 3600) + (35 * 60) + 49;
+        setInterval(() => {
+            if (totalSeconds <= 0) return;
+            totalSeconds--;
+            const d = Math.floor(totalSeconds / 86400);
+            const h = Math.floor((totalSeconds % 86400) / 3600);
+            const m = Math.floor((totalSeconds % 3600) / 60);
+            const s = totalSeconds % 60;
+            document.getElementById('timer').textContent =
+                `${String(d).padStart(2, '0')}g ${String(h).padStart(2, '0')}s ${String(m).padStart(2, '0')}d ${String(s).padStart(2, '0')}sn`;
+        }, 1000);
+    </script>
+<style>.uek-back{position:fixed;left:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:1px solid rgba(226,182,92,.55);border-radius:999px;background:rgba(8,9,11,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#f3f0e8;font:600 14px/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;box-shadow:0 10px 30px -10px rgba(0,0,0,.7)}.uek-back:hover{border-color:#f7dc95;color:#f7dc95}</style><script>if(self===top)document.write('<a class="uek-back" href="../">\u2190 UEK Designer \u00b7 Taslaklar</a>')</script>
+</body>
+</html>

@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AKDENİZ GAYRİMENKUL | Konut, Villa & Ticari Gayrimenkul Danışmanlığı</title>
+    <style>
+        :root {
+            --navy: #0f172a;
+            --navy-soft: #1e293b;
+            --gold: #c59b27;
+            --gold-hover: #a8821b;
+            --bg: #f8fafc;
+            --text: #334155;
+            --muted: #64748b;
+            --white: #ffffff;
+            --border: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--navy);
+            color: var(--white);
+            padding: 16px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        .logo {
+            font-size: 1.55rem;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        nav a {
+            color: #e2e8f0;
+            text-decoration: none;
+            margin-left: 24px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--gold);
+        }
+
+        .btn-nav {
+            background-color: var(--gold);
+            color: var(--navy) !important;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-weight: 700 !important;
+        }
+
+        .btn-nav:hover {
+            background-color: var(--gold-hover);
+        }
+
+        /* Hero & İlan Arama Çubuğu */
+        .hero {
+            background: linear-gradient(rgba(15, 23, 42, 0.78), rgba(15, 23, 42, 0.88)),
+                        url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            padding: 95px 6%;
+            color: var(--white);
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            max-width: 820px;
+            margin: 0 auto 14px;
+            line-height: 1.18;
+        }
+
+        .hero p {
+            color: #cbd5e1;
+            max-width: 640px;
+            margin: 0 auto 32px;
+            font-size: 1.08rem;
+        }
+
+        .search-bar {
+            background: var(--white);
+            color: var(--navy);
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 18px;
+            border-radius: 12px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr) auto;
+            gap: 12px;
+            box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+        }
+
+        .search-bar select, .search-bar input {
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.94rem;
+            width: 100%;
+        }
+
+        .search-bar button {
+            padding: 12px 24px;
+            background: var(--gold);
+            color: var(--navy);
+            border: none;
+            border-radius: 6px;
+            font-weight: 800;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        /* Genel Bölüm */
+        section {
+            padding: 75px 6%;
+        }
+
+        .section-head {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-head h2 {
+            font-size: 2.2rem;
+            color: var(--navy);
+            margin-bottom: 10px;
+        }
+
+        .section-head p {
+            color: var(--muted);
+            max-width: 620px;
+            margin: 0 auto;
+        }
+
+        /* Filtre Butonları */
+        .filter-row {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+        }
+
+        .f-btn {
+            padding: 9px 20px;
+            border: 1px solid #cbd5e1;
+            background: var(--white);
+            color: var(--navy);
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .f-btn.active, .f-btn:hover {
+            background: var(--navy);
+            color: var(--white);
+            border-color: var(--navy);
+        }
+
+        /* İlan Kartları */
+        .listings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 26px;
+        }
+
+        .listing-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .listing-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .listing-badge {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: var(--navy);
+            color: var(--white);
+            padding: 5px 12px;
+            border-radius: 4px;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .listing-badge.rent {
+            background: #0284c7;
+        }
+
+        .listing-card img {
+            width: 100%;
+            height: 215px;
+            object-fit: cover;
+        }
+
+        .listing-body {
+            padding: 20px;
+        }
+
+        .listing-price {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--navy);
+            margin-bottom: 6px;
+        }
+
+        .listing-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 6px;
+        }
+
+        .listing-loc {
+            font-size: 0.88rem;
+            color: var(--muted);
+            margin-bottom: 14px;
+        }
+
+        .listing-meta {
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid var(--border);
+            padding-top: 12px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: #475569;
+        }
+
+        .detail-link {
+            display: inline-block;
+            margin-top: 14px;
+            color: var(--gold-hover);
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        /* Kredi & Taksit Hesaplayıcı */
+        .calc-box {
+            background: var(--navy);
+            color: var(--white);
+            border-radius: 14px;
+            padding: 45px;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .calc-inputs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-top: 18px;
+        }
+
+        .calc-inputs label {
+            display: block;
+            font-size: 0.84rem;
+            color: #cbd5e1;
+            margin-bottom: 5px;
+        }
+
+        .calc-inputs input {
+            width: 100%;
+            padding: 11px;
+            border-radius: 6px;
+            border: 1px solid #334155;
+            background: var(--navy-soft);
+            color: var(--white);
+            font-size: 0.95rem;
+        }
+
+        .calc-output {
+            background: var(--navy-soft);
+            border: 1px solid #334155;
+            padding: 28px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .calc-output strong {
+            display: block;
+            font-size: 2.1rem;
+            color: var(--gold);
+            margin: 10px 0;
+        }
+
+        /* Mülk Değerleme & Danışmanlık Formu */
+        .valuation-box {
+            background: var(--white);
+            padding: 45px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .val-form input, .val-form select, .val-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.94rem;
+        }
+
+        .val-form button {
+            width: 100%;
+            padding: 14px;
+            background: var(--navy);
+            color: var(--white);
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        /* İlan Detay Modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 20px;
+        }
+
+        .modal-card {
+            background: var(--white);
+            max-width: 540px;
+            width: 100%;
+            border-radius: 12px;
+            padding: 28px;
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 16px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--navy);
+        }
+
+        footer {
+            background: var(--navy);
+            color: #94a3b8;
+            text-align: center;
+            padding: 30px 6%;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 900px) {
+            .search-bar { grid-template-columns: 1fr; }
+            .calc-box, .valuation-box, .calc-inputs { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2.2rem; }
+            nav { display: none; }
+        }
+    </style>
+<meta name="robots" content="noindex,nofollow">
+</head>
+<body>
+
+    <header>
+        <div class="logo">AKDENİZ <span>EMLAK</span></div>
+        <nav>
+            <a href="#ilanlar">Portföy & İlanlar</a>
+            <a href="#kredi">Kredi Hesapla</a>
+            <a href="#degerleme">Mülk Değerleme</a>
+            <a href="#degerleme" class="btn-nav">İlan / Mülk Ver</a>
+        </nav>
+    </header>
+
+    <!-- Hero & Hızlı Arama -->
+    <div class="hero">
+        <h1>Doğru Lokasyon, Şeffaf Değerleme ve Güvenilir Gayrimenkul Yatırımı</h1>
+        <p>Satılık ve kiralık daireler, müstakil villalar, ticari mağazalar ve yatırım arsaları için uzman gayrimenkul danışmanlığı.</p>
+
+        <form class="search-bar" onsubmit="event.preventDefault(); applySearchFilters();">
+            <select id="searchStatus">
+                <option value="all">Satılık & Kiralık</option>
+                <option value="satilik">Satılık</option>
+                <option value="kiralik">Kiralık</option>
+            </select>
+            <select id="searchType">
+                <option value="all">Tüm Emlak Tipleri</option>
+                <option value="daire">Daire / Rezidans</option>
+                <option value="villa">Müstakil Villa</option>
+                <option value="ticari">Ticari / İş Yeri</option>
+            </select>
+            <input type="text" id="searchDistrict" placeholder="İlçe veya Mahalle (Örn: Merkez)">
+            <input type="number" id="searchMaxPrice" placeholder="Maks. Fiyat (TL)">
+            <button type="submit">İlan Ara</button>
+        </form>
+    </div>
+
+    <!-- İlan Vitrini -->
+    <section id="ilanlar">
+        <div class="section-head">
+            <h2>Güncel Gayrimenkul Portföyümüz</h2>
+            <p>Ekspertiz ve tapu incelemesi tamamlanmış seçili satılık ve kiralık portföyler.</p>
+        </div>
+
+        <div class="filter-row">
+            <button class="f-btn active" onclick="quickFilter('all', this)">Tümü</button>
+            <button class="f-btn" onclick="quickFilter('satilik', this)">Satılık İlanlar</button>
+            <button class="f-btn" onclick="quickFilter('kiralik', this)">Kiralık İlanlar</button>
+            <button class="f-btn" onclick="quickFilter('villa', this)">Villalar</button>
+            <button class="f-btn" onclick="quickFilter('ticari', this)">Ticari / Ofis</button>
+        </div>
+
+        <div class="listings-grid" id="listingsContainer">
+            <div class="listing-card" data-status="satilik" data-type="daire" data-price="6850000" data-loc="merkez bahçelievler">
+                <span class="listing-badge">SATILIK</span>
+                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="3+1 Ara Kat Daire">
+                <div class="listing-body">
+                    <div class="listing-price">6.850.000 TL</div>
+                    <div class="listing-title">Site İçinde Geniş Balkonlu 3+1 Daire</div>
+                    <div class="listing-loc">📍 Merkez / Bahçelievler Mah.</div>
+                    <div class="listing-meta">
+                        <span>145 m² Brüt</span>
+                        <span>3+1 Oda</span>
+                        <span>4. Kat / 8</span>
+                    </div>
+                    <span class="detail-link" onclick="openModal('Site İçinde Geniş Balkonlu 3+1 Daire', '6.850.000 TL', 'Merkez / Bahçelievler Mah.', 'Yerinde ısı yalıtımlı, kapalı otoparklı, çocuk oyun alanlı ve okul/hastane ulaşımına yürüme mesafesinde krediye uygun daire.')">İlan Detayını Gör →</span>
+                </div>
+            </div>
+
+            <div class="listing-card" data-status="satilik" data-type="villa" data-price="18500000" data-loc="çamlık müstakil">
+                <span class="listing-badge">SATILIK VİLLA</span>
+                <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" alt="Müstakil Bahçeli Villa">
+                <div class="listing-body">
+                    <div class="listing-price">18.500.000 TL</div>
+                    <div class="listing-title">Özel Bahçeli 4+1 Müstakil Villa</div>
+                    <div class="listing-loc">📍 Çamlık Bölgesi / 520 m² Arsa</div>
+                    <div class="listing-meta">
+                        <span>260 m² Net</span>
+                        <span>4+1 Oda</span>
+                        <span>Müstakil Tapu</span>
+                    </div>
+                    <span class="detail-link" onclick="openModal('Özel Bahçeli 4+1 Müstakil Villa', '18.500.000 TL', 'Çamlık Bölgesi', 'Yerden ısıtmalı, şömineli salon, veranda, 2 araçlık açık/kapalı park alanı ve peyzajlı bahçeye sahip müstakil yaşam alanı.')">İlan Detayını Gör →</span>
+                </div>
+            </div>
+
+            <div class="listing-card" data-status="satilik" data-type="ticari" data-price="9200000" data-loc="sanayi bulvarı cadde">
+                <span class="listing-badge">SATILIK TİCARİ</span>
+                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" alt="Cadde Üstü Ticari Alan">
+                <div class="listing-body">
+                    <div class="listing-price">9.200.000 TL</div>
+                    <div class="listing-title">Ana Cadde Üzeri Giriş + Bodrum İş Yeri</div>
+                    <div class="listing-loc">📍 Cumhuriyet Bulvarı / Yüksek Cephe</div>
+                    <div class="listing-meta">
+                        <span>190 m² Alan</span>
+                        <span>Vitrin Cephe</span>
+                        <span>Kiracılı Yatırım</span>
+                    </div>
+                    <span class="detail-link" onclick="openModal('Ana Cadde Üzeri Giriş + Bodrum İş Yeri', '9.200.000 TL', 'Cumhuriyet Bulvarı', 'Yoğun yaya ve araç trafiğine açık, kurumsal kiracı potansiyeli yüksek, showroom, klinik veya mağaza kullanımına uygun ticari mülk.')">İlan Detayını Gör →</span>
+                </div>
+            </div>
+
+            <div class="listing-card" data-status="kiralik" data-type="daire" data-price="24000" data-loc="yeni mahalle merkez">
+                <span class="listing-badge rent">KİRALIK</span>
+                <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80" alt="Kiralık 2+1 Daire">
+                <div class="listing-body">
+                    <div class="listing-price">24.000 TL / ay</div>
+                    <div class="listing-title">Yeni Bina 2+1 Modern Kiralık Daire</div>
+                    <div class="listing-loc">📍 Yeni Mahalle / Asansörlü Bina</div>
+                    <div class="listing-meta">
+                        <span>105 m² Brüt</span>
+                        <span>2+1 Oda</span>
+                        <span>Kombi Doğalgaz</span>
+                    </div>
+                    <span class="detail-link" onclick="openModal('Yeni Bina 2+1 Modern Kiralık Daire', '24.000 TL / ay', 'Yeni Mahalle', 'Ankastre mutfaklı, çift asansörlü, toplu taşıma duraklarına yakın bakımlı kiralık daire.')">İlan Detayını Gör →</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kredi & Taksit Hesaplayıcı -->
+    <section id="kredi" style="padding-top: 0;">
+        <div class="calc-box">
+            <div>
+                <span style="color: var(--gold); font-weight: 700; font-size: 0.85rem;">FİNANSMAN PLANLAYICI</span>
+                <h2 style="font-size: 2rem; margin: 6px 0 12px;">Tahmini Konut Kredisi Taksit Hesaplayıcı</h2>
+                <p style="color: #cbd5e1; font-size: 0.94rem;">Almak istediğiniz taşınmaz tutarını, peşinatı, vadeyi ve aylık faiz oranını girerek tahmini aylık taksit tutarını görün.</p>
+
+                <div class="calc-inputs">
+                    <div>
+                        <label>Gayrimenkul Tutarı (TL)</label>
+                        <input type="number" id="propPrice" value="6850000" step="50000" oninput="calcLoan()">
+                    </div>
+                    <div>
+                        <label>Peşinat Tutarı (TL)</label>
+                        <input type="number" id="downPay" value="2850000" step="50000" oninput="calcLoan()">
+                    </div>
+                    <div>
+                        <label>Vade (Ay)</label>
+                        <input type="number" id="loanMonths" value="60" min="6" max="120" oninput="calcLoan()">
+                    </div>
+                    <div>
+                        <label>Aylık Faiz Oranı (%)</label>
+                        <input type="number" id="monthlyRate" value="2.89" step="0.05" oninput="calcLoan()">
+                    </div>
+                </div>
+            </div>
+
+            <div class="calc-output">
+                <span style="color: #cbd5e1; font-size: 0.9rem;">Kredi Tutarı: <b id="loanPrincipal">4.000.000 TL</b></span>
+                <strong id="monthlyInstallment">141.240 TL</strong>
+                <span style="color: #94a3b8; font-size: 0.85rem;">Tahmini Aylık Taksit Tutarı</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mülk Değerleme & İlan Verme Formu -->
+    <section id="degerleme">
+        <div class="valuation-box">
+            <div>
+                <h2 style="color: var(--navy); margin-bottom: 14px;">Mülkünüzün Güncel Piyasa Değerini Öğrenin</h2>
+                <p style="color: var(--muted); margin-bottom: 20px;">Daire, villa, iş yeri veya arsanızı satmak ya da kiraya vermek istiyorsanız bölge emsal analiziyle ücretsiz değerleme raporunuzu hazırlayalım.</p>
+                <p style="margin-bottom: 10px;"><strong>📍 Ofis Adresi:</strong> Atatürk Caddesi No: 94 Kat: 2</p>
+                <p style="margin-bottom: 10px;"><strong>📞 Danışmanlık Hattı:</strong> 0 (850) 000 00 00</p>
+                <p><strong>✉️ E-Posta:</strong> portfoy@akdenizemlak.com</p>
+            </div>
+
+            <form class="val-form" onsubmit="event.preventDefault(); alert('Mülk değerleme ve danışmanlık talebiniz alındı! Uzman gayrimenkul danışmanımız sizinle iletişime geçecektir.'); this.reset();">
+                <input type="text" placeholder="Adınız Soyadınız" required>
+                <input type="tel" placeholder="Telefon Numaranız" required>
+                <select required>
+                    <option value="">Talep Türü Seçiniz</option>
+                    <option value="degerleme">Ücretsiz Mülk Değerleme (Satış / Kira)</option>
+                    <option value="alici">Özel Portföy Alım Danışmanlığı</option>
+                    <option value="yatirim">Yatırımlık Proje & Arsa Danışmanlığı</option>
+                </select>
+                <input type="text" placeholder="Mülk Konumu (İlçe / Mahalle) & m²">
+                <textarea rows="3" placeholder="Oda sayısı, bina yaşı, kat durumu veya beklentileriniz..."></textarea>
+                <button type="submit">Ücretsiz Değerleme / Danışmanlık İste</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- İlan Detay Penceresi -->
+    <div class="modal-backdrop" id="detailModal" onclick="if(event.target === this) closeModal()">
+        <div class="modal-card">
+            <button class="close-btn" onclick="closeModal()">×</button>
+            <h3 id="modalTitle" style="color: var(--navy); margin-bottom: 6px;"></h3>
+            <div id="modalPrice" style="font-size: 1.3rem; font-weight: 800; color: var(--gold-hover); margin-bottom: 6px;"></div>
+            <div id="modalLoc" style="font-size: 0.9rem; color: var(--muted); margin-bottom: 14px;"></div>
+            <p id="modalDesc" style="margin-bottom: 20px; font-size: 0.95rem;"></p>
+            <a href="#degerleme" onclick="closeModal()" style="display:inline-block; background:var(--navy); color:#fff; padding:11px 20px; border-radius:6px; text-decoration:none; font-weight:700;">Yer Gösterme Randevusu Al</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 Akdeniz Gayrimenkul Danışmanlık Hizmetleri. Tüm Hakları Saklıdır.</p>
+    </footer>
+
+    <script>
+        function quickFilter(key, btn) {
+            document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            document.querySelectorAll('.listing-card').forEach(card => {
+                const status = card.getAttribute('data-status');
+                const type = card.getAttribute('data-type');
+                if (key === 'all' || status === key || type === key) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function applySearchFilters() {
+            const st = document.getElementById('searchStatus').value;
+            const tp = document.getElementById('searchType').value;
+            const loc = document.getElementById('searchDistrict').value.trim().toLowerCase();
+            const maxP = parseFloat(document.getElementById('searchMaxPrice').value);
+
+            document.querySelectorAll('.listing-card').forEach(card => {
+                const cStatus = card.getAttribute('data-status');
+                const cType = card.getAttribute('data-type');
+                const cLoc = card.getAttribute('data-loc').toLowerCase();
+                const cPrice = parseFloat(card.getAttribute('data-price'));
+
+                const matchStatus = (st === 'all' || st === cStatus);
+                const matchType = (tp === 'all' || tp === cType);
+                const matchLoc = (!loc || cLoc.includes(loc));
+                const matchPrice = (!maxP || cPrice <= maxP);
+
+                card.style.display = (matchStatus && matchType && matchLoc && matchPrice) ? 'block' : 'none';
+            });
+
+            document.getElementById('ilanlar').scrollIntoView();
+        }
+
+        function calcLoan() {
+            const price = parseFloat(document.getElementById('propPrice').value) || 0;
+            const down = parseFloat(document.getElementById('downPay').value) || 0;
+            const months = parseInt(document.getElementById('loanMonths').value) || 1;
+            const r = (parseFloat(document.getElementById('monthlyRate').value) || 0) / 100;
+
+            const principal = Math.max(0, price - down);
+            document.getElementById('loanPrincipal').textContent = principal.toLocaleString('tr-TR') + ' TL';
+
+            let installment = 0;
+            if (r > 0) {
+                const factor = Math.pow(1 + r, months);
+                installment = principal * (r * factor) / (factor - 1);
+            } else {
+                installment = principal / months;
+            }
+
+            document.getElementById('monthlyInstallment').textContent = Math.round(installment).toLocaleString('tr-TR') + ' TL';
+        }
+
+        function openModal(title, price, loc, desc) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalPrice').textContent = price;
+            document.getElementById('modalLoc').textContent = '📍 ' + loc;
+            document.getElementById('modalDesc').textContent = desc;
+            document.getElementById('detailModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('detailModal').style.display = 'none';
+        }
+
+        calcLoan();
+    </script>
+<style>.uek-back{position:fixed;left:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:1px solid rgba(226,182,92,.55);border-radius:999px;background:rgba(8,9,11,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#f3f0e8;font:600 14px/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;box-shadow:0 10px 30px -10px rgba(0,0,0,.7)}.uek-back:hover{border-color:#f7dc95;color:#f7dc95}</style><script>if(self===top)document.write('<a class="uek-back" href="../">\u2190 UEK Designer \u00b7 Taslaklar</a>')</script>
+</body>
+</html>

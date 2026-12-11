@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APEX GARAGE | Oto Servis, Yedek Parça & Araç Bakım Merkezi</title>
+    <style>
+        :root {
+            --bg-dark: #111317;
+            --bg-card: #1b1f26;
+            --bg-light: #f4f6f8;
+            --primary: #dc2626;
+            --primary-hover: #b91c1c;
+            --accent: #f59e0b;
+            --text: #1f2937;
+            --text-muted: #6b7280;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .top-alert {
+            background-color: var(--bg-dark);
+            color: #e5e7eb;
+            padding: 8px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.88rem;
+            border-bottom: 1px solid #272c36;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .top-alert strong {
+            color: var(--accent);
+        }
+
+        header {
+            background-color: var(--white);
+            padding: 16px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        }
+
+        .logo {
+            font-size: 1.55rem;
+            font-weight: 900;
+            color: var(--bg-dark);
+            letter-spacing: 0.5px;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        nav a {
+            color: var(--bg-dark);
+            text-decoration: none;
+            margin-left: 24px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .btn-nav {
+            background-color: var(--primary);
+            color: var(--white) !important;
+            padding: 10px 18px;
+            border-radius: 6px;
+        }
+
+        .btn-nav:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .hero {
+            background: linear-gradient(120deg, rgba(17, 19, 23, 0.92), rgba(17, 19, 23, 0.78)),
+                        url('https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            padding: 90px 8%;
+            color: var(--white);
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: rgba(220, 38, 38, 0.2);
+            border: 1px solid var(--primary);
+            color: #fca5a5;
+            padding: 5px 14px;
+            border-radius: 4px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 {
+            font-size: 2.9rem;
+            line-height: 1.18;
+            margin-bottom: 18px;
+        }
+
+        .hero p {
+            color: #d1d5db;
+            font-size: 1.08rem;
+            margin-bottom: 28px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+            padding: 14px 26px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .btn-outline {
+            border: 1px solid #9ca3af;
+            color: var(--white);
+            padding: 14px 26px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .booking-card {
+            background: var(--white);
+            color: var(--text);
+            padding: 28px;
+            border-radius: 12px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+        }
+
+        .booking-card h3 {
+            margin-bottom: 6px;
+            color: var(--bg-dark);
+        }
+
+        .booking-card p {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        .booking-card input, .booking-card select {
+            width: 100%;
+            padding: 11px;
+            margin-bottom: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 0.95rem;
+        }
+
+        .booking-card button {
+            width: 100%;
+            padding: 13px;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        section {
+            padding: 80px 8%;
+        }
+
+        .section-head {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-head h2 {
+            font-size: 2.2rem;
+            color: var(--bg-dark);
+            margin-bottom: 10px;
+        }
+
+        .section-head p {
+            color: var(--text-muted);
+            max-width: 620px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 28px;
+            border-radius: 10px;
+            border-bottom: 4px solid var(--primary);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+        }
+
+        .service-card h3 {
+            margin: 12px 0 8px;
+            color: var(--bg-dark);
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+        }
+
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 28px;
+        }
+
+        .pkg-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 32px;
+            border: 1px solid #e5e7eb;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .pkg-card.popular {
+            background: var(--bg-dark);
+            color: var(--white);
+            border: 2px solid var(--accent);
+        }
+
+        .pkg-price {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 14px 0;
+        }
+
+        .pkg-card.popular .pkg-price {
+            color: var(--accent);
+        }
+
+        .pkg-list {
+            list-style: none;
+            margin: 16px 0 26px;
+            font-size: 0.92rem;
+        }
+
+        .pkg-list li {
+            padding: 7px 0;
+            border-bottom: 1px solid rgba(156, 163, 175, 0.2);
+        }
+
+        .brands-strip {
+            background: var(--white);
+            padding: 40px 8%;
+            text-align: center;
+            border-top: 1px solid #e5e7eb;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .brands-list {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin-top: 18px;
+        }
+
+        .brand-pill {
+            background: var(--bg-light);
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--bg-dark);
+            border: 1px solid #e5e7eb;
+        }
+
+        footer {
+            background: var(--bg-dark);
+            color: #9ca3af;
+            text-align: center;
+            padding: 28px 5%;
+        }
+
+        @media (max-width: 850px) {
+            .hero { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2.2rem; }
+            nav { display: none; }
+        }
+    </style>
+<meta name="robots" content="noindex,nofollow">
+</head>
+<body>
+
+    <div class="top-alert">
+        <span>🔧 <strong>Garantili İşçilik & Orijinal / OEM Yedek Parça</strong> — Hafta İçi 08:30 - 19:00 Açık</span>
+        <span>📞 Servis & Yol Yardım Hattı: <strong>0 (850) 000 00 00</strong></span>
+    </div>
+
+    <header>
+        <div class="logo">APEX<span>GARAGE</span></div>
+        <nav>
+            <a href="#hizmetler">Servis Hizmetleri</a>
+            <a href="#paketler">Bakım Paketleri</a>
+            <a href="#markalar">Markalar</a>
+            <a href="#randevu" class="btn-nav">Randevu Al</a>
+        </nav>
+    </header>
+
+    <div class="hero" id="randevu">
+        <div>
+            <span class="hero-tag">MULTİ-MARKA OTO SERVİS & DİAGNOSTİK MERKEZİ</span>
+            <h1>Aracınız İçin Profesyonel Bakım, Hızlı Arıza Tespiti ve Güvenli Sürüş</h1>
+            <p>Periyodik yağ-filtre bakımı, fren ve süspansiyon onarımı, bilgisayarlı arıza tespiti ve yedek parça tedarikini şeffaf fiyatlandırma ile sunuyoruz.</p>
+            <div class="hero-btns">
+                <a href="#paketler" class="btn-primary">Bakım Paketlerini Gör</a>
+                <a href="#hizmetler" class="btn-outline">Tüm Hizmetler</a>
+            </div>
+        </div>
+
+        <div class="booking-card">
+            <h3>Hızlı Servis Randevusu</h3>
+            <p>Aracınızı getirmeden önce lift ve usta saati ayırtın.</p>
+            <form onsubmit="event.preventDefault(); alert('Servis randevu talebiniz alındı! Danışmanımız saat onayı için sizi arayacaktır.'); this.reset();">
+                <input type="text" placeholder="Adınız Soyadınız" required>
+                <input type="tel" placeholder="Telefon Numaranız" required>
+                <input type="text" placeholder="Araç Marka / Model / Yıl (Örn: VW Golf 1.6 TDI 2018)" required>
+                <select required>
+                    <option value="">İşlem Türü Seçiniz</option>
+                    <option value="periyodik">Periyodik Bakım (Yağ + Filtreler)</option>
+                    <option value="fren-alt">Fren Balata / Disk & Ön Takım</option>
+                    <option value="diagnostik">Bilgisayarlı Arıza Tespiti</option>
+                    <option value="klima-aku">Klima Gaz Dolumu / Akü / Lastik</option>
+                </select>
+                <button type="submit">Randevu Talebi Gönder</button>
+            </form>
+        </div>
+    </div>
+
+    <section id="hizmetler">
+        <div class="section-head">
+            <h2>Servis ve Yedek Parça Hizmetlerimiz</h2>
+            <p>Aracınızın tüm mekanik, elektriksel ve periyodik ihtiyaçlarını tek noktada karşılıyoruz.</p>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <div style="font-size: 1.8rem;">🛢️</div>
+                <h3>Periyodik Yağ & Filtre Bakımı</h3>
+                <p>Motor üreticisinin viskozite standardına uygun tam sentetik motor yağı, hava, yağ, polen ve yakıt filtresi değişimi.</p>
+            </div>
+            <div class="service-card">
+                <div style="font-size: 1.8rem;">🛑</div>
+                <h3>Fren, Disk & Süspansiyon</h3>
+                <p>Ön-arka fren balatası ve disk yenileme, amortisör, rotil, salıncak ve direksiyon kutusu kontrol ve onarımı.</p>
+            </div>
+            <div class="service-card">
+                <div style="font-size: 1.8rem;">💻</div>
+                <h3>Bilgisayarlı Diagnostik & Elektrik</h3>
+                <p>OBD hata kodu okuma, canlı sensör verisi analizi, akü test cihazı ölçümü, marş/şarj dinamosu ve aydınlatma onarımı.</p>
+            </div>
+            <div class="service-card">
+                <div style="font-size: 1.8rem;">⚙️</div>
+                <h3>Triger, Debriyaj & Yedek Parça</h3>
+                <p>Triger seti ve devirdaim değişimi, baskı-balata-volan uygulamaları ile orijinal/OEM yedek parça tedariki.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="paketler" style="padding-top: 0;">
+        <div class="section-head">
+            <h2>Standart Bakım Paketleri</h2>
+            <p>Sürpriz kalemler olmadan, parça ve işçilik dahil net bakım seçenekleri.</p>
+        </div>
+
+        <div class="packages-grid">
+            <div class="pkg-card">
+                <div>
+                    <h3>Temel Yağ & Filtre Bakımı</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Araç içi hava kalitesi ve temel yağ değişimi</p>
+                    <div class="pkg-price">₺3.450</div>
+                    <ul class="pkg-list">
+                        <li>✓ 4-5 Lt Tam Sentetik Motor Yağı</li>
+                        <li>✓ Yağ Filtresi & Polen Filtresi</li>
+                        <li>✓ 25 Nokta Görsel Kontrol</li>
+                        <li>✓ Cam Suyu & Lastik Basınç Ayarı</li>
+                    </ul>
+                </div>
+                <a href="#randevu" class="btn-primary" style="text-align: center;">Randevu Al</a>
+            </div>
+
+            <div class="pkg-card popular">
+                <div>
+                    <span style="color: var(--accent); font-size: 0.78rem; font-weight: 700;">EN ÇOK TERCİH EDİLEN</span>
+                    <h3 style="margin-top: 4px;">Tam Periyodik Bakım</h3>
+                    <p style="color: #9ca3af; font-size: 0.9rem;">Yıllık veya 10.000-15.000 km kapsamlı bakım</p>
+                    <div class="pkg-price">₺5.200</div>
+                    <ul class="pkg-list">
+                        <li>✓ Tam Sentetik Motor Yağı (Standart Uyumlu)</li>
+                        <li>✓ Yağ + Hava + Polen + Yakıt Filtreleri</li>
+                        <li>✓ Bilgisayarlı Arıza Tespiti & Servis Sıfırlama</li>
+                        <li>✓ Fren, Alt Takım ve Sıvı Seviye Raporu</li>
+                    </ul>
+                </div>
+                <a href="#randevu" class="btn-primary" style="text-align: center;">Paketi Seç</a>
+            </div>
+
+            <div class="pkg-card">
+                <div>
+                    <h3>Mevsimsel & Yol Öncesi Kontrol</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Uzun yol ve kış/yaz geçişi güvenlik paketi</p>
+                    <div class="pkg-price">₺1.650</div>
+                    <ul class="pkg-list">
+                        <li>✓ Akü Yük Testi & Şarj Dinamosu Kontrolü</li>
+                        <li>✓ Antifriz Derece Ölçümü</li>
+                        <li>✓ Fren Balata/Disk Kalınlık Ölçümü</li>
+                        <li>✓ Silecek, Far Ayarı ve Lastik Diş Kontrolü</li>
+                    </ul>
+                </div>
+                <a href="#randevu" class="btn-primary" style="text-align: center;">Randevu Al</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="brands-strip" id="markalar">
+        <h3 style="color: var(--bg-dark);">Hizmet Verdiğimiz Başlıca Araç Markaları</h3>
+        <div class="brands-list">
+            <span class="brand-pill">Volkswagen</span>
+            <span class="brand-pill">Renault / Dacia</span>
+            <span class="brand-pill">Ford</span>
+            <span class="brand-pill">Fiat / Tofaş</span>
+            <span class="brand-pill">Hyundai / Kia</span>
+            <span class="brand-pill">Toyota</span>
+            <span class="brand-pill">Peugeot / Opel</span>
+            <span class="brand-pill">BMW / Mercedes</span>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 Apex Garage Oto Servis & Yedek Parça Merkezi. Tüm Hakları Saklıdır.</p>
+    </footer>
+
+<style>.uek-back{position:fixed;left:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:1px solid rgba(226,182,92,.55);border-radius:999px;background:rgba(8,9,11,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#f3f0e8;font:600 14px/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;box-shadow:0 10px 30px -10px rgba(0,0,0,.7)}.uek-back:hover{border-color:#f7dc95;color:#f7dc95}</style><script>if(self===top)document.write('<a class="uek-back" href="../">\u2190 UEK Designer \u00b7 Taslaklar</a>')</script>
+</body>
+</html>

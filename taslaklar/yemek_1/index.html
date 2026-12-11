@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VELVET ROAST & PATISSERIE | Artizan Kafe, Restoran & QR Menü</title>
+    <style>
+        :root {
+            --bg-dark: #18120e;
+            --bg-card: #241b15;
+            --bg-cream: #fcf9f5;
+            --primary: #b45309;
+            --primary-hover: #92400e;
+            --gold: #d97706;
+            --green: #15803d;
+            --text: #292524;
+            --muted: #78716c;
+            --white: #ffffff;
+            --border: #e7e5e4;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-cream);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Üst Bilgi Bandı */
+        .top-bar {
+            background-color: var(--bg-dark);
+            color: #e7e5e4;
+            padding: 8px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.86rem;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .top-bar strong {
+            color: #fbbf24;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--white);
+            padding: 16px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 14px rgba(0,0,0,0.06);
+        }
+
+        .logo {
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: var(--bg-dark);
+            letter-spacing: 0.5px;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        nav a {
+            color: var(--bg-dark);
+            text-decoration: none;
+            margin-left: 24px;
+            font-weight: 600;
+            font-size: 0.94rem;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .btn-nav {
+            background-color: var(--primary);
+            color: var(--white) !important;
+            padding: 10px 18px;
+            border-radius: 30px;
+        }
+
+        .btn-nav:hover {
+            background-color: var(--primary-hover);
+        }
+
+        /* Hero Bölümü */
+        .hero {
+            background: linear-gradient(rgba(24, 18, 14, 0.72), rgba(24, 18, 14, 0.85)),
+                        url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            padding: 95px 6%;
+            color: var(--white);
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(217, 119, 6, 0.25);
+            border: 1px solid #fbbf24;
+            color: #fde68a;
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 {
+            font-size: 3.1rem;
+            max-width: 800px;
+            margin: 0 auto 16px;
+            line-height: 1.18;
+        }
+
+        .hero p {
+            color: #e7e5e4;
+            max-width: 620px;
+            margin: 0 auto 30px;
+            font-size: 1.1rem;
+        }
+
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+            padding: 14px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .btn-outline {
+            border: 2px solid var(--white);
+            color: var(--white);
+            padding: 14px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Bölüm Genel */
+        section {
+            padding: 75px 6%;
+        }
+
+        .section-head {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-head h2 {
+            font-size: 2.2rem;
+            color: var(--bg-dark);
+            margin-bottom: 10px;
+        }
+
+        .section-head p {
+            color: var(--muted);
+            max-width: 620px;
+            margin: 0 auto;
+        }
+
+        /* QR Menü & Masa Sipariş Düzeni */
+        .menu-layout {
+            display: grid;
+            grid-template-columns: 1.35fr 0.65fr;
+            gap: 30px;
+            align-items: start;
+        }
+
+        .cat-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .cat-btn {
+            padding: 9px 18px;
+            border: 1px solid #d6d3d1;
+            background: var(--white);
+            color: var(--bg-dark);
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .cat-btn.active, .cat-btn:hover {
+            background: var(--bg-dark);
+            color: var(--white);
+            border-color: var(--bg-dark);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .menu-item {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+        }
+
+        .menu-item img {
+            width: 100%;
+            height: 165px;
+            object-fit: cover;
+        }
+
+        .item-body {
+            padding: 16px;
+        }
+
+        .item-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 6px;
+        }
+
+        .item-top h4 {
+            color: var(--bg-dark);
+            font-size: 1.05rem;
+        }
+
+        .item-price {
+            font-weight: 800;
+            color: var(--primary);
+            font-size: 1.05rem;
+        }
+
+        .item-desc {
+            font-size: 0.86rem;
+            color: var(--muted);
+            margin-bottom: 14px;
+        }
+
+        .add-btn {
+            width: 100%;
+            padding: 9px;
+            background: #fef3c7;
+            color: var(--primary-hover);
+            border: 1px solid #fcd34d;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .add-btn:hover {
+            background: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+        }
+
+        /* Masa Sipariş / QR Sepet Kutusu */
+        .order-panel {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 24px;
+            position: sticky;
+            top: 90px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+        }
+
+        .order-panel h3 {
+            color: var(--bg-dark);
+            margin-bottom: 4px;
+        }
+
+        .table-select {
+            width: 100%;
+            padding: 10px;
+            margin: 12px 0;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .cart-list {
+            list-style: none;
+            margin: 14px 0;
+            max-height: 240px;
+            overflow-y: auto;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .cart-list li {
+            padding: 10px 0;
+            border-bottom: 1px dashed #e7e5e4;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.15rem;
+            font-weight: 800;
+            margin: 14px 0;
+            color: var(--bg-dark);
+        }
+
+        .order-submit {
+            width: 100%;
+            padding: 13px;
+            background: var(--green);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.98rem;
+            cursor: pointer;
+        }
+
+        /* Müşteri Yorumları */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 24px;
+        }
+
+        .review-card {
+            background: var(--white);
+            padding: 26px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .stars {
+            color: #f59e0b;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        /* Rezervasyon & Şube Bilgisi */
+        .res-box {
+            background: var(--bg-dark);
+            color: var(--white);
+            border-radius: 16px;
+            padding: 45px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .res-form input, .res-form select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 12px;
+            border-radius: 6px;
+            border: none;
+            font-size: 0.94rem;
+        }
+
+        .res-form button {
+            width: 100%;
+            padding: 14px;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        footer {
+            background: #0f0b09;
+            color: #a8a29e;
+            text-align: center;
+            padding: 28px 6%;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 900px) {
+            .menu-layout, .res-box { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2.2rem; }
+            nav { display: none; }
+        }
+    </style>
+<meta name="robots" content="noindex,nofollow">
+</head>
+<body>
+
+    <div class="top-bar">
+        <span>☕ <strong>Taze Kavrulmuş Nitelikli Kahveler & Günlük Butik Pastane</strong> — Her Gün 08:00 - 23:30</span>
+        <span>📍 Merkez Şube • Ücretsiz Wi-Fi & Bahçe Oturma Alanı</span>
+    </div>
+
+    <header>
+        <div class="logo">VELVET<span>ROAST</span></div>
+        <nav>
+            <a href="#qrmenu">Dijital QR Menü</a>
+            <a href="#yorumlar">Misafir Yorumları</a>
+            <a href="#rezervasyon">Şube & İletişim</a>
+            <a href="#rezervasyon" class="btn-nav">Masa Rezervasyonu</a>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <div class="hero">
+        <span class="hero-badge">ARTİZAN FIRIN • NİTELİKLİ KAHVE • DÜNYA MUTFAĞI</span>
+        <h1>Günün Her Saatine Eşlik Eden Taze Lezzetler ve Sıcak Bir Atmosfer</h1>
+        <p>Sabah serpme kahvaltıdan el yapımı ekşi mayalı sandviçlere, üçüncü nesil kahvelerden günlük çıkan San Sebastian cheesecake çeşitlerine kadar tüm menümüzü inceleyin.</p>
+        <div class="hero-btns">
+            <a href="#qrmenu" class="btn-primary">QR Menüyü Aç & Sipariş Oluştur</a>
+            <a href="#rezervasyon" class="btn-outline">Masa Ayırt</a>
+        </div>
+    </div>
+
+    <!-- Dijital QR Menü & Masa Sipariş Sistemi -->
+    <section id="qrmenu">
+        <div class="section-head">
+            <h2>Dijital QR Menü & Masa Sipariş Listesi</h2>
+            <p>Kategorilere göz atın, seçtiğiniz ürünleri masa listenize ekleyip tek tıkla mutfağa/garsona iletin.</p>
+        </div>
+
+        <div class="menu-layout">
+            <div>
+                <div class="cat-tabs">
+                    <button class="cat-btn active" onclick="filterMenu('all', this)">Tümü</button>
+                    <button class="cat-btn" onclick="filterMenu('kahve', this)">Sıcak & Soğuk Kahveler</button>
+                    <button class="cat-btn" onclick="filterMenu('tatli', this)">Butik Pastane & Tatlılar</button>
+                    <button class="cat-btn" onclick="filterMenu('yemek', this)">Kahvaltı & Ana Yemek</button>
+                </div>
+
+                <div class="menu-grid">
+                    <div class="menu-item" data-cat="kahve">
+                        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=700&q=80" alt="Flat White">
+                        <div class="item-body">
+                            <div class="item-top">
+                                <h4>Velvet Flat White</h4>
+                                <span class="item-price">115 TL</span>
+                            </div>
+                            <p class="item-desc">Çift shot Etiyopya çekirdeği espresso ve kadifemsi mikro süt kreması.</p>
+                            <button class="add-btn" onclick="addToOrder('Velvet Flat White', 115)">+ Masa Listesine Ekle</button>
+                        </div>
+                    </div>
+
+                    <div class="menu-item" data-cat="tatli">
+                        <img src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=700&q=80" alt="San Sebastian Cheesecake">
+                        <div class="item-body">
+                            <div class="item-top">
+                                <h4>San Sebastian Cheesecake</h4>
+                                <span class="item-price">185 TL</span>
+                            </div>
+                            <p class="item-desc">Akışkan iç dokusu ve yanında sıcak Belçika sütlü çikolata sosu ile.</p>
+                            <button class="add-btn" onclick="addToOrder('San Sebastian Cheesecake', 185)">+ Masa Listesine Ekle</button>
+                        </div>
+                    </div>
+
+                    <div class="menu-item" data-cat="yemek">
+                        <img src="https://images.unsplash.com/photo-1525351484163-7529414342d8?auto=format&fit=crop&w=700&q=80" alt="Avokadolu Poşe Yumurta">
+                        <div class="item-body">
+                            <div class="item-top">
+                                <h4>Ekşi Mayalı Avokado Toast</h4>
+                                <span class="item-price">240 TL</span>
+                            </div>
+                            <p class="item-desc">Kızarmış ekşi mayalı ekmek üzerinde ezilmiş avokado, iki poşe yumurta ve yeşillik.</p>
+                            <button class="add-btn" onclick="addToOrder('Ekşi Mayalı Avokado Toast', 240)">+ Masa Listesine Ekle</button>
+                        </div>
+                    </div>
+
+                    <div class="menu-item" data-cat="kahve">
+                        <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=700&q=80" alt="Iced Spanish Latte">
+                        <div class="item-body">
+                            <div class="item-top">
+                                <h4>Iced Spanish Latte</h4>
+                                <span class="item-price">135 TL</span>
+                            </div>
+                            <p class="item-desc">Buz üzerinde yoğun espresso, soğuk süt ve karamelize süt reçeli dokunuşu.</p>
+                            <button class="add-btn" onclick="addToOrder('Iced Spanish Latte', 135)">+ Masa Listesine Ekle</button>
+                        </div>
+                    </div>
+
+                    <div class="menu-item" data-cat="tatli">
+                        <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=700&q=80" alt="Tereyağlı Kruvasan">
+                        <div class="item-body">
+                            <div class="item-top">
+                                <h4>Antep Fıstıklı Kruvasan</h4>
+                                <span class="item-price">165 TL</span>
+                            </div>
+                            <p class="item-desc">24 kat Fransız tereyağlı çıtır hamur içinde özel fıstık kreması dolgusu.</p>
+                            <button class="add-btn" onclick="addToOrder('Antep Fıstıklı Kruvasan', 165)">+ Masa Listesine Ekle</button>
+                        </div>
+                    </div>
+
+                    <div class="menu-item" data-cat="yemek">
+                        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80" alt="Brioche Burger">
+                        <div class="item-body">
+                            <div class="item-top">
+                                <h4>Truffle Brioche Burger</h4>
+                                <span class="item-price">320 TL</span>
+                            </div>
+                            <p class="item-desc">180 gr dana köfte, karamelize soğan, cheddar peyniri, trüflü mayonez ve baharatlı patates.</p>
+                            <button class="add-btn" onclick="addToOrder('Truffle Brioche Burger', 320)">+ Masa Listesine Ekle</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sağ Masa Sipariş Paneli -->
+            <div class="order-panel">
+                <h3>📱 Masa Sipariş Özeti</h3>
+                <p style="font-size: 0.84rem; color: var(--muted);">QR kod ile masanızdan sipariş oluşturun.</p>
+
+                <select class="table-select" id="tableNo">
+                    <option value="Masa 04 (Bahçe)">Masa 04 (Bahçe Bölümü)</option>
+                    <option value="Masa 01 (Salon)">Masa 01 (İç Salon)</option>
+                    <option value="Masa 08 (Teras)">Masa 08 (Teras)</option>
+                    <option value="Gel-Al Paket">Gel-Al Paket Sipariş</option>
+                </select>
+
+                <ul class="cart-list" id="cartList">
+                    <li style="color: var(--muted); justify-content: center;">Henüz ürün eklenmedi.</li>
+                </ul>
+
+                <div class="cart-total">
+                    <span>Toplam:</span>
+                    <span id="cartTotal">0 TL</span>
+                </div>
+
+                <button class="order-submit" onclick="submitTableOrder()">Siparişi Mutfağa Gönder</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Google & Misafir Yorumları -->
+    <section id="yorumlar" style="padding-top: 0;">
+        <div class="section-head">
+            <h2>Misafirlerimizin Değerlendirmeleri (4.9 ★)</h2>
+            <p>Google İşletme profilimizdeki gerçek misafir deneyimleri.</p>
+        </div>
+
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>"San Sebastian cheesecake ve Flat White ikilisi şehirdeki en iyisi. Bahçe kısmı çalışmak ve dinlenmek için çok sakin."</p>
+                <strong style="display: block; margin-top: 12px; font-size: 0.9rem;">— Zeynep K.</strong>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>"QR menü üzerinden sipariş verdik, 10 dakika içinde sıcak ve taze şekilde masamıza geldi. Servis kalitesi harika."</p>
+                <strong style="display: block; margin-top: 12px; font-size: 0.9rem;">— Burak T.</strong>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>"Hafta sonu kahvaltısı için rezervasyon yaptık. Ekşi mayalı ekmekleri ve kruvasanları günlük taze çıkıyor."</p>
+                <strong style="display: block; margin-top: 12px; font-size: 0.9rem;">— Selin A.</strong>
+            </div>
+        </div>
+    </section>
+
+    <!-- Masa Rezervasyonu & Şube İletişim -->
+    <section id="rezervasyon" style="padding-top: 10px;">
+        <div class="res-box">
+            <div>
+                <h2 style="font-size: 2.1rem; margin-bottom: 14px;">Masa Rezervasyonu & Özel Kutlama</h2>
+                <p style="color: #d6d3d1; margin-bottom: 20px;">Hafta sonu kahvaltıları, kalabalık arkadaş buluşmaları veya doğum günü organizasyonları için önceden masanızı ayırtın.</p>
+                <p style="margin-bottom: 8px;"><strong>📍 Şube Adresi:</strong> Kültür Mahallesi Bağdat Cad. No: 56</p>
+                <p style="margin-bottom: 8px;"><strong>📞 Rezervasyon Hattı:</strong> 0 (850) 000 00 00</p>
+                <p><strong>🕒 Çalışma Saatleri:</strong> Her Gün 08:00 - 23:30</p>
+            </div>
+
+            <form class="res-form" onsubmit="event.preventDefault(); alert('Masa rezervasyon talebiniz alındı! SMS ile onay bilgisi gönderilecektir.'); this.reset();">
+                <input type="text" placeholder="Adınız Soyadınız" required>
+                <input type="tel" placeholder="Telefon Numaranız" required>
+                <select required>
+                    <option value="">Kişi Sayısı Seçiniz</option>
+                    <option value="2">2 Kişilik Masa</option>
+                    <option value="4">4 Kişilik Masa</option>
+                    <option value="6">6+ Kişilik Grup Masası</option>
+                </select>
+                <input type="datetime-local" required>
+                <button type="submit">Masa Rezervasyonunu Tamamla</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Velvet Roast & Patisserie. Tüm Hakları Saklıdır.</p>
+    </footer>
+
+    <script>
+        let cart = [];
+
+        function filterMenu(cat, btn) {
+            document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            document.querySelectorAll('.menu-item').forEach(item => {
+                if (cat === 'all' || item.getAttribute('data-cat') === cat) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        function addToOrder(name, price) {
+            const existing = cart.find(i => i.name === name);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ name, price, qty: 1 });
+            }
+            renderCart();
+        }
+
+        function removeFromOrder(index) {
+            cart.splice(index, 1);
+            renderCart();
+        }
+
+        function renderCart() {
+            const list = document.getElementById('cartList');
+            const totalEl = document.getElementById('cartTotal');
+
+            if (cart.length === 0) {
+                list.innerHTML = '<li style="color: var(--muted); justify-content: center;">Henüz ürün eklenmedi.</li>';
+                totalEl.textContent = '0 TL';
+                return;
+            }
+
+            let total = 0;
+            list.innerHTML = cart.map((item, idx) => {
+                const sub = item.price * item.qty;
+                total += sub;
+                return `
+                    <li>
+                        <span><b>${item.qty}x</b> ${item.name}</span>
+                        <span>${sub} TL <button onclick="removeFromOrder(${idx})" style="background:none; border:none; color:#dc2626; cursor:pointer; font-weight:700; margin-left:6px;">✕</button></span>
+                    </li>
+                `;
+            }).join('');
+
+            totalEl.textContent = total.toLocaleString('tr-TR') + ' TL';
+        }
+
+        function submitTableOrder() {
+            if (cart.length === 0) {
+                alert('Lütfen önce menüden en az bir ürün ekleyin.');
+                return;
+            }
+            const table = document.getElementById('tableNo').value;
+            alert(`${table} için siparişiniz mutfağa iletildi! Ortalama hazırlık süresi: 12 dakika.`);
+            cart = [];
+            renderCart();
+        }
+    </script>
+<style>.uek-back{position:fixed;left:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:1px solid rgba(226,182,92,.55);border-radius:999px;background:rgba(8,9,11,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#f3f0e8;font:600 14px/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;box-shadow:0 10px 30px -10px rgba(0,0,0,.7)}.uek-back:hover{border-color:#f7dc95;color:#f7dc95}</style><script>if(self===top)document.write('<a class="uek-back" href="../">\u2190 UEK Designer \u00b7 Taslaklar</a>')</script>
+</body>
+</html>

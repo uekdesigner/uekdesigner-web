@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>X ELEKTRİK | Yerel Elektrikçi, Tesisat, Pano, Abonelik Evrak, Avize & Akıllı Ev</title>
+    <style>
+        /* =========================================================
+           1. ARKA PLAN KATMANI (Mevcut sayfanın arka planını bozmadan
+              sabit/temiz tutmak için ayrı bir katman olarak kurgulandı)
+           ========================================================= */
+        :root {
+            --surface: rgba(17, 24, 39, 0.88);
+            --surface-solid: #111827;
+            --card: rgba(30, 41, 59, 0.86);
+            --text: #f8fafc;
+            --muted: #cbd5e1;
+            --accent: #f59e0b;
+            --accent-2: #38bdf8;
+            --border: rgba(148, 163, 184, 0.22);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            color: var(--text);
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.65;
+            min-height: 100vh;
+            position: relative;
+            background-color: #0b1120;
+            /* Kendi sayfanın arka planını kullanacaksan bu background satırını kendi kodunla değiştir */
+            background-image:
+                radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.14), transparent 40%),
+                radial-gradient(circle at 85% 15%, rgba(245, 158, 11, 0.14), transparent 42%),
+                linear-gradient(180deg, #0b1120 0%, #0f172a 100%);
+            background-attachment: fixed;
+        }
+
+        /* =========================================================
+           2. ÜST MENÜ VE BAŞLIK GEÇİŞ SİSTEMİ
+           ========================================================= */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(11, 17, 32, 0.82);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-container {
+            max-width: 1220px;
+            margin: 0 auto;
+            padding: 14px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .brand-heading {
+            font-size: 1.35rem;
+            font-weight: 900;
+            letter-spacing: 0.03em;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .brand-heading span {
+            color: var(--accent);
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tab-trigger {
+            background: transparent;
+            color: var(--muted);
+            border: 1px solid transparent;
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: color 0.2s, background 0.2s, border-color 0.2s;
+        }
+
+        .tab-trigger:hover {
+            color: var(--text);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .tab-trigger.is-active {
+            color: #0b1120;
+            background: var(--accent);
+            border-color: var(--accent);
+            font-weight: 700;
+        }
+
+        /* =========================================================
+           3. GÖRÜNÜM GEÇİŞLERİ (Arka plan sabit kalır)
+           ========================================================= */
+        .page-container {
+            max-width: 1220px;
+            margin: 0 auto;
+            padding: 36px 24px 72px;
+        }
+
+        .page-view {
+            display: none;
+        }
+
+        .page-view.is-visible {
+            display: block;
+            animation: viewFade 0.35s ease;
+        }
+
+        @keyframes viewFade {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Tıklanabilir bölüm başlıkları */
+        .clickable-heading {
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.2s;
+        }
+
+        .clickable-heading:hover {
+            color: var(--accent);
+        }
+
+        .hero-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 36px;
+            margin-bottom: 32px;
+            display: grid;
+            grid-template-columns: 1.35fr 0.85fr;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .hero-box h1 {
+            font-size: clamp(1.9rem, 3.8vw, 2.8rem);
+            line-height: 1.15;
+            margin: 10px 0 14px;
+        }
+
+        .hero-box h1 span {
+            color: var(--accent-2);
+        }
+
+        .hero-box p {
+            color: var(--muted);
+            margin-bottom: 20px;
+        }
+
+        .pill {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--accent);
+            background: rgba(245, 158, 11, 0.14);
+            border: 1px solid rgba(245, 158, 11, 0.35);
+            padding: 4px 12px;
+            border-radius: 999px;
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background: var(--accent);
+            color: #0b1120;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-ghost {
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text);
+            border: 1px solid var(--border);
+            font-weight: 600;
+        }
+
+        .hero-img {
+            width: 100%;
+            height: 270px;
+            object-fit: cover;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+        }
+
+        .section-title-bar {
+            margin: 28px 0 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .section-title-bar h2 {
+            font-size: 1.55rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .card img {
+            width: 100%;
+            height: 165px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 6px;
+        }
+
+        .card h3 {
+            font-size: 1.12rem;
+        }
+
+        .card p {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .card-link {
+            color: var(--accent-2);
+            font-weight: 700;
+            font-size: 0.88rem;
+            background: none;
+            border: none;
+            text-align: left;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .card-link:hover {
+            color: var(--accent);
+        }
+
+        .form-box {
+            margin-top: 36px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 26px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .form-box input,
+        .form-box select,
+        .form-box textarea {
+            width: 100%;
+            background: rgba(11, 17, 32, 0.75);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 11px 13px;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.92rem;
+        }
+
+        .full {
+            grid-column: span 2;
+        }
+
+        /* =========================================================
+           4. SCROLL ANİMASYONU (IntersectionObserver)
+           ========================================================= */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .reveal.is-revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            background: rgba(11, 17, 32, 0.78);
+            padding: 20px 24px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.86rem;
+        }
+
+        @media (max-width: 860px) {
+            .hero-box, .form-box {
+                grid-template-columns: 1fr;
+            }
+            .full {
+                grid-column: span 1;
+            }
+        }
+    </style>
+<meta name="robots" content="noindex,nofollow">
+</head>
+<body>
+
+    <!-- Üst Menü: Başlıklara tıklandığında arka plan değişmeden sayfa/görünüm geçişi yapar -->
+    <header class="site-header">
+        <div class="nav-container">
+            <div class="brand-heading" data-target="home" onclick="switchPage('home')">
+                <span>⚡</span> X <span>ELEKTRİK</span>
+            </div>
+
+            <nav class="nav-tabs" aria-label="Sayfa Geçişleri">
+                <button class="tab-trigger is-active" data-target="home" onclick="switchPage('home')">Ana Sayfa</button>
+                <button class="tab-trigger" data-target="services" onclick="switchPage('services')">Hizmetler & Ürünler</button>
+                <button class="tab-trigger" data-target="projects" onclick="switchPage('projects')">İşlerimiz & Referanslar</button>
+                <button class="tab-trigger" data-target="about" onclick="switchPage('about')">Hakkımızda</button>
+            </nav>
+        </div>
+    </header>
+
+    <div class="page-container">
+
+        <!-- GÖRÜNÜM 1: ANA SAYFA -->
+        <section id="view-home" class="page-view is-visible">
+            <div class="hero-box reveal">
+                <div>
+                    <span class="pill">YEREL ELEKTRİKÇİ • TESİSAT • PANO • EVRAK • ÜRÜN • AKILLI EV</span>
+                    <h1>Kablo Tesisatından Pano ve <span>Akıllı Ev</span> Hattına X Elektrik</h1>
+                    <p>Kablo tesisatı döşüyor, elektrik panosu hazırlıyor, abonelik işlemleri için evrak hazırlıyor, avize-lamba ve elektrik ürünleri satıyor ve akıllı ev hattı çekiyoruz.</p>
+                    <div class="btn-row">
+                        <button class="btn" onclick="switchPage('services')">Hizmet & Ürünleri Aç</button>
+                        <button class="btn btn-ghost" onclick="switchPage('projects')">İşlerimiz & Referanslar</button>
+                    </div>
+                </div>
+                <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=900&q=80" alt="Elektrik tesisatı ve pano çalışması" class="hero-img">
+            </div>
+
+            <div class="section-title-bar reveal">
+                <h2 class="clickable-heading" onclick="switchPage('services')">Öne Çıkan Hizmet ve Ürünler →</h2>
+            </div>
+
+            <div class="grid-3">
+                <article class="card reveal">
+                    <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=800&q=80" alt="Kablo tesisatı ve pano">
+                    <div>
+                        <h3>Kablo Tesisatı & Pano Hazırlama</h3>
+                        <p>Daire, villa ve iş yerlerinde kablo tesisatı döşeme; sigorta, kaçak akım ve klemens düzenli pano hazırlama.</p>
+                    </div>
+                    <button class="card-link" onclick="switchPage('services')">Detayları Gör →</button>
+                </article>
+
+                <article class="card reveal">
+                    <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80" alt="Abonelik evrak işlemleri">
+                    <div>
+                        <h3>Abonelik Evrak & Akıllı Ev Hattı</h3>
+                        <p>Elektrik abonelik işlemleri evrak hazırlığı ve aydınlatma/panjur/otomasyon için akıllı ev hattı çekimi.</p>
+                    </div>
+                    <button class="card-link" onclick="switchPage('services')">Detayları Gör →</button>
+                </article>
+
+                <article class="card reveal">
+                    <img src="https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=800&q=80" alt="Avize ve lamba ürünleri">
+                    <div>
+                        <h3>Avize, Lamba & Elektrik Ürünleri</h3>
+                        <p>Avize, lamba, spot, aplik, priz-anahtar ve elektrik malzemelerinin satışı ve montaj desteği.</p>
+                    </div>
+                    <button class="card-link" onclick="switchPage('projects')">Referansları Gör →</button>
+                </article>
+            </div>
+        </section>
+
+        <!-- GÖRÜNÜM 2: HİZMETLER & ÜRÜNLER -->
+        <section id="view-services" class="page-view">
+            <div class="section-title-bar reveal">
+                <h2 class="clickable-heading" onclick="switchPage('home')">← Ana Sayfa / Hizmetler & Ürünler</h2>
+            </div>
+
+            <div class="grid-3">
+                <article class="card reveal">
+                    <div>
+                        <h3>Kablo Tesisatı Döşeme</h3>
+                        <p>Priz, aydınlatma, klima, fırın ve topraklama hatlarının çekimi, buat bağlantıları ve hat yenileme.</p>
+                    </div>
+                    <span class="pill">Tesisat</span>
+                </article>
+
+                <article class="card reveal">
+                    <div>
+                        <h3>Elektrik Panosu Hazırlama</h3>
+                        <p>Ana ve daire dağıtım panolarının sigorta, kaçak akım ve klemens düzeniyle toplanıp etiketlenmesi.</p>
+                    </div>
+                    <span class="pill">Pano</span>
+                </article>
+
+                <article class="card reveal">
+                    <div>
+                        <h3>Abonelik İşlemleri Evrak Hazırlığı</h3>
+                        <p>Yeni elektrik aboneliği, güç artırımı ve başvuru süreçleri için gerekli evrak ve dosya hazırlığı.</p>
+                    </div>
+                    <span class="pill">Abonelik Evrak</span>
+                </article>
+
+                <article class="card reveal">
+                    <div>
+                        <h3>Avize, Lamba & Elektrik Ürün Satışı</h3>
+                        <p>Avize, lamba, LED spot, aplik, priz-anahtar ve kablo/sigorta ürünlerinin temini ve montajı.</p>
+                    </div>
+                    <span class="pill">Ürün Satışı</span>
+                </article>
+
+                <article class="card reveal">
+                    <div>
+                        <h3>Akıllı Ev Sistemi Hattı Çekimi</h3>
+                        <p>Aydınlatma, panjur, sensör ve otomasyon hatlarının sıva altı kablolaması ve hat kontrolü.</p>
+                    </div>
+                    <span class="pill">Akıllı Ev</span>
+                </article>
+
+                <article class="card reveal">
+                    <div>
+                        <h3>Yerel Arıza & Bakım Servisi</h3>
+                        <p>Sigorta atması, priz/anahtar değişimi, avize asımı ve yerel elektrik arızalarına hızlı müdahale.</p>
+                    </div>
+                    <span class="pill">Yerel Servis</span>
+                </article>
+            </div>
+        </section>
+
+        <!-- GÖRÜNÜM 3: İŞLERİMİZ & REFERANSLAR -->
+        <section id="view-projects" class="page-view">
+            <div class="section-title-bar reveal">
+                <h2 class="clickable-heading" onclick="switchPage('home')">← Ana Sayfa / İşlerimiz & Referanslar</h2>
+            </div>
+
+            <div class="grid-3">
+                <article class="card reveal">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="Villa tesisat ve akıllı ev">
+                    <div>
+                        <h3>Villa Tesisat & Akıllı Ev Hattı</h3>
+                        <p>Kablo tesisatı yenileme, akıllı ev kontrol hatları ve avize/aplik montaj uygulaması.</p>
+                    </div>
+                    <span class="pill">Referans İş</span>
+                </article>
+
+                <article class="card reveal">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" alt="İş yeri pano ve evrak">
+                    <div>
+                        <h3>İş Yeri Panosu & Abonelik Dosyası</h3>
+                        <p>Dağıtım panosu kurulumu ve elektrik abonelik işlemleri için evrak hazırlık desteği.</p>
+                    </div>
+                    <span class="pill">Referans İş</span>
+                </article>
+
+                <article class="card reveal">
+                    <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80" alt="Daire aydınlatma ve tesisat">
+                    <div>
+                        <h3>Daire Kablo & Aydınlatma Uygulaması</h3>
+                        <p>Hat yenileme, sigorta kutusu düzeni ve avize/spot ürün satış-montaj teslimi.</p>
+                    </div>
+                    <span class="pill">Referans İş</span>
+                </article>
+            </div>
+        </section>
+
+        <!-- GÖRÜNÜM 4: HAKKIMIZDA -->
+        <section id="view-about" class="page-view">
+            <div class="section-title-bar reveal">
+                <h2 class="clickable-heading" onclick="switchPage('home')">← Ana Sayfa / Hakkımızda</h2>
+            </div>
+
+            <div class="card reveal">
+                <div>
+                    <h3>X Elektrik Hakkında</h3>
+                    <p>Yerel ulaşılabilirliği düzenli pano işçiliği, abonelik evrak hazırlığı, avize/lamba ürün satışı ve akıllı ev hat çekimiyle birleştiren elektrik hizmet ekibiyiz.</p>
+                </div>
+                <button class="card-link" onclick="switchPage('services')">Tüm Hizmetleri İncele →</button>
+            </div>
+        </section>
+
+        <!-- Hızlı Talep Formu -->
+        <form class="form-box reveal" onsubmit="event.preventDefault(); alert('X Elektrik talebiniz alındı!'); this.reset();">
+            <h3 class="full" style="font-size:1.2rem;">Hızlı Keşif, Evrak veya Ürün Talebi</h3>
+            <input type="text" placeholder="Adınız Soyadınız" required>
+            <input type="tel" placeholder="Telefon Numaranız" required>
+            <select class="full" required>
+                <option value="">Konu Seçin</option>
+                <option value="tesisat">Kablo Tesisatı Döşeme</option>
+                <option value="pano">Elektrik Panosu Hazırlama</option>
+                <option value="evrak">Abonelik İşlemleri Evrak Hazırlığı</option>
+                <option value="urun">Avize, Lamba & Elektrik Ürünleri</option>
+                <option value="akilli">Akıllı Ev Sistemi Hattı Çekimi</option>
+            </select>
+            <textarea rows="3" class="full" placeholder="İş detayı, adres bölgesi veya aradığınız ürün..."></textarea>
+            <button type="submit" class="btn full">Gönder</button>
+        </form>
+
+    </div>
+
+    <footer>
+        © 2026 X Elektrik — Çok Sayfalı Başlık Geçişi & Scroll Animasyonlu Arayüz
+    </footer>
+
+    <script>
+        // Başlıklara tıklandığında arka planı değiştirmeden görünüm geçişi yapar
+        function switchPage(pageKey) {
+            document.querySelectorAll('.page-view').forEach(view => {
+                view.classList.remove('is-visible');
+            });
+
+            const targetView = document.getElementById('view-' + pageKey);
+            if (targetView) {
+                targetView.classList.add('is-visible');
+            }
+
+            document.querySelectorAll('.tab-trigger').forEach(btn => {
+                btn.classList.toggle('is-active', btn.getAttribute('data-target') === pageKey);
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            refreshScrollAnimations();
+        }
+
+        // Scroll (kaydırma) animasyonu
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-revealed');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        function refreshScrollAnimations() {
+            document.querySelectorAll('.page-view.is-visible .reveal, .form-box.reveal').forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight * 0.95) {
+                    el.classList.add('is-revealed');
+                }
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', refreshScrollAnimations);
+        window.addEventListener('scroll', refreshScrollAnimations, { passive: true });
+    </script>
+<style>.uek-back{position:fixed;left:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:1px solid rgba(226,182,92,.55);border-radius:999px;background:rgba(8,9,11,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#f3f0e8;font:600 14px/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;box-shadow:0 10px 30px -10px rgba(0,0,0,.7)}.uek-back:hover{border-color:#f7dc95;color:#f7dc95}</style><script>if(self===top)document.write('<a class="uek-back" href="../">\u2190 UEK Designer \u00b7 Taslaklar</a>')</script>
+</body>
+</html>

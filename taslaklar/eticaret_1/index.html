@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atölye — Özenle Seçilmiş Yaşam Ürünleri</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --krem:#faf7f2;--krem-koyu:#f0ebe1;--terracotta:#c65d3b;--terracotta-koyu:#a84a2d;
+  --kahve:#2b2118;--kahve-acik:#5c5045;--adacayi:#8a9a7b;--cizgi:#e5ddd0;
+  --bg:var(--krem);--bg-alt:var(--krem-koyu);--text:var(--kahve);--text-soft:var(--kahve-acik);
+}
+[data-theme="dark"]{
+  --bg:#1a1613;--bg-alt:#221c17;--text:#f0ebe1;--text-soft:#b0a595;--cizgi:#3a3028;
+  --krem:#221c17;--krem-koyu:#2b231d;
+}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;line-height:1.6;overflow-x:hidden;transition:background .4s,color .4s}
+h1,h2,h3,h4{font-family:'Playfair Display',serif;font-weight:400;line-height:1.2}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+
+/* ===== DUYURU ===== */
+.announce{background:var(--kahve);color:var(--krem);text-align:center;padding:10px;font-size:12.5px;letter-spacing:1.5px;text-transform:uppercase}
+.announce span{color:var(--terracotta);font-weight:600}
+
+/* ===== NAV ===== */
+nav{padding:24px 6%;display:flex;justify-content:space-between;align-items:center;background:var(--bg);position:sticky;top:0;z-index:1000;border-bottom:1px solid var(--cizgi);transition:background .4s}
+.logo{font-family:'Playfair Display',serif;font-size:30px;letter-spacing:4px;font-weight:600;color:var(--text)}
+.logo em{color:var(--terracotta);font-style:italic}
+.nav-links{display:flex;gap:38px;list-style:none;font-size:14px;letter-spacing:.5px}
+.nav-links a{position:relative;padding-bottom:4px;transition:.3s;color:var(--text)}
+.nav-links a::after{content:"";position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--terracotta);transition:.3s}
+.nav-links a:hover::after{width:100%}
+.nav-links a:hover{color:var(--terracotta)}
+.nav-right{display:flex;gap:20px;align-items:center}
+.nav-icon{font-size:18px;cursor:pointer;transition:.3s;position:relative;background:none;border:none;color:var(--text)}
+.nav-icon:hover{color:var(--terracotta);transform:translateY(-2px)}
+.cart-dot{position:absolute;top:-6px;right:-10px;background:var(--terracotta);color:#fff;font-size:10px;width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Inter',sans-serif;font-weight:600}
+.menu-toggle{display:none;font-size:24px;background:none;border:none;cursor:pointer;color:var(--text)}
+
+/* MOBİL MENÜ */
+.mobile-menu{position:fixed;top:0;right:-100%;width:min(85%,340px);height:100vh;background:var(--bg);z-index:2000;padding:80px 40px 40px;transition:right .4s cubic-bezier(.77,0,.18,1);box-shadow:-10px 0 40px rgba(0,0,0,.15);border-left:1px solid var(--cizgi)}
+.mobile-menu.open{right:0}
+.mobile-menu a{display:block;font-family:'Playfair Display',serif;font-size:24px;padding:16px 0;border-bottom:1px solid var(--cizgi);color:var(--text);transition:.3s}
+.mobile-menu a:hover{color:var(--terracotta);padding-left:8px}
+.mm-close{position:absolute;top:24px;right:30px;font-size:28px;background:none;border:none;cursor:pointer;color:var(--text)}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1500;opacity:0;pointer-events:none;transition:.4s}
+.overlay.show{opacity:1;pointer-events:all}
+
+/* ===== HERO ===== */
+.hero{padding:80px 6% 100px;display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center;position:relative}
+.hero::before{content:"";position:absolute;top:40px;right:8%;width:380px;height:380px;background:var(--bg-alt);border-radius:50%;z-index:0;opacity:.6}
+.hero-content{position:relative;z-index:1}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--terracotta);margin-bottom:24px;font-weight:500}
+.hero .eyebrow::before{content:"";width:40px;height:1px;background:var(--terracotta)}
+.hero h1{font-size:clamp(42px,5.5vw,72px);line-height:1.05;margin-bottom:28px;letter-spacing:-1px}
+.hero h1 em{font-style:italic;color:var(--terracotta)}
+.hero p{font-size:17px;color:var(--text-soft);max-width:460px;margin-bottom:40px;line-height:1.8;font-weight:300}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 34px;font-size:14px;letter-spacing:1px;font-weight:500;transition:.35s;cursor:pointer;border:none;font-family:'Inter',sans-serif}
+.btn-solid{background:var(--kahve);color:var(--krem)}
+[data-theme="dark"] .btn-solid{background:var(--terracotta);color:#fff}
+.btn-solid:hover{background:var(--terracotta);transform:translateY(-3px);box-shadow:0 12px 28px rgba(198,93,59,.25)}
+.btn-link{background:none;color:var(--text);padding:16px 0;border-bottom:1px solid var(--text)}
+.btn-link:hover{color:var(--terracotta);border-color:var(--terracotta)}
+.hero-visual{position:relative;z-index:1}
+.hero-img{aspect-ratio:4/5;background:linear-gradient(155deg,#d8c3a5,#b89b78 60%,#9a7d5c);border-radius:200px 200px 20px 20px;position:relative;overflow:hidden;box-shadow:0 40px 80px -20px rgba(43,33,24,.35);display:flex;align-items:center;justify-content:center;font-size:180px}
+.hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(43,33,24,.25))}
+.hero-badge{position:absolute;bottom:30px;left:-30px;background:var(--bg);padding:20px 26px;border-radius:14px;box-shadow:0 20px 40px -10px rgba(43,33,24,.2);z-index:2;max-width:220px}
+.hero-badge .stars{color:var(--terracotta);font-size:14px;letter-spacing:2px;margin-bottom:6px}
+.hero-badge p{font-size:13px;line-height:1.5;color:var(--text-soft);font-style:italic}
+
+/* ===== MARQUEE ===== */
+.marquee{border-top:1px solid var(--cizgi);border-bottom:1px solid var(--cizgi);padding:22px 0;overflow:hidden;background:var(--bg)}
+.marquee-track{display:flex;gap:70px;animation:scroll 30s linear infinite;white-space:nowrap;width:fit-content}
+.marquee-track span{font-family:'Playfair Display',serif;font-size:20px;color:var(--text-soft);letter-spacing:3px;font-style:italic;opacity:.7}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ===== BÖLÜM ===== */
+.section{padding:90px 6%;max-width:1400px;margin:0 auto}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:45px;flex-wrap:wrap;gap:20px}
+.sec-head .kicker{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--terracotta);margin-bottom:14px;font-weight:500}
+.sec-head h2{font-size:clamp(32px,4vw,46px);letter-spacing:-.5px;color:var(--text)}
+.sec-head h2 em{font-style:italic;color:var(--terracotta)}
+.sec-head a{font-size:14px;color:var(--text);border-bottom:1px solid var(--cizgi);padding-bottom:4px;transition:.3s;white-space:nowrap}
+.sec-head a:hover{color:var(--terracotta);border-color:var(--terracotta)}
+
+/* ===== ARAMA & FİLTRE ===== */
+.shop-tools{display:flex;gap:14px;margin-bottom:40px;flex-wrap:wrap;align-items:center}
+.search-input{flex:1;min-width:220px;padding:14px 20px;background:var(--bg-alt);border:1px solid var(--cizgi);border-radius:50px;font-size:14px;color:var(--text);outline:none;font-family:'Inter',sans-serif;transition:.3s}
+.search-input:focus{border-color:var(--terracotta);box-shadow:0 0 0 4px rgba(198,93,59,.1)}
+.filter-chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{padding:10px 20px;background:var(--bg-alt);border:1px solid var(--cizgi);border-radius:50px;font-size:13px;cursor:pointer;transition:.3s;color:var(--text);font-family:'Inter',sans-serif;white-space:nowrap}
+.chip:hover{border-color:var(--terracotta);color:var(--terracotta)}
+.chip.active{background:var(--kahve);color:var(--krem);border-color:var(--kahve)}
+[data-theme="dark"] .chip.active{background:var(--terracotta);border-color:var(--terracotta)}
+.sort-select{padding:14px 20px;background:var(--bg-alt);border:1px solid var(--cizgi);border-radius:50px;font-size:13px;color:var(--text);outline:none;cursor:pointer;font-family:'Inter',sans-serif}
+.no-results{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--text-soft);font-size:16px}
+
+/* ===== KATEGORİ ===== */
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:20px}
+.cat{position:relative;aspect-ratio:3/4;border-radius:16px;overflow:hidden;cursor:pointer;transition:.4s;display:flex;align-items:flex-end;padding:24px}
+.cat::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(43,33,24,.75));transition:.4s}
+.cat:hover{transform:translateY(-8px);box-shadow:0 25px 50px -15px rgba(43,33,24,.3)}
+.cat-bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:90px;transition:.5s}
+.cat:hover .cat-bg{transform:scale(1.1)}
+.cat:nth-child(1) .cat-bg{background:linear-gradient(160deg,#e8d5c4,#c9a888)}
+.cat:nth-child(2) .cat-bg{background:linear-gradient(160deg,#d4ddca,#a8b89a)}
+.cat:nth-child(3) .cat-bg{background:linear-gradient(160deg,#e6d4c4,#c9a88e)}
+.cat:nth-child(4) .cat-bg{background:linear-gradient(160deg,#dcd6cc,#b8ae9e)}
+.cat-info{position:relative;z-index:2;color:#fff}
+.cat-info h4{font-size:20px;margin-bottom:4px}
+.cat-info span{font-size:12px;opacity:.85;letter-spacing:1px}
+
+/* ===== ÜRÜNLER ===== */
+.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:32px}
+.product{background:var(--bg);border-radius:18px;overflow:hidden;transition:.4s;position:relative;cursor:pointer;display:flex;flex-direction:column}
+.product:hover{transform:translateY(-6px)}
+.p-img{aspect-ratio:1;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:100px}
+.p-img.u1{background:linear-gradient(150deg,#f0e4d4,#d9c3a8)}
+.p-img.u2{background:linear-gradient(150deg,#e4ebe0,#c4d1ba)}
+.p-img.u3{background:linear-gradient(150deg,#ede0d8,#d4b8a8)}
+.p-img.u4{background:linear-gradient(150deg,#eae6de,#cfc6b6)}
+.p-tag{position:absolute;top:16px;left:16px;background:var(--bg);color:var(--text);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:6px 12px;border-radius:50px;font-weight:600;z-index:2}
+.p-tag.sale{background:var(--terracotta);color:#fff}
+.p-fav{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;background:rgba(250,247,242,.9);border:none;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;transition:.3s;z-index:2;backdrop-filter:blur(4px);color:#2b2118}
+.p-fav:hover{background:var(--terracotta);color:#fff;transform:scale(1.1)}
+.p-fav.active{background:var(--terracotta);color:#fff}
+.p-add{position:absolute;bottom:0;left:0;right:0;background:var(--kahve);color:var(--krem);padding:14px;text-align:center;font-size:13px;letter-spacing:1px;font-weight:500;transform:translateY(100%);transition:.35s;border:none;cursor:pointer;font-family:'Inter',sans-serif}
+.product:hover .p-add{transform:translateY(0)}
+.p-add:hover{background:var(--terracotta)}
+.p-body{padding:22px 6px 6px}
+.p-cat{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text-soft);margin-bottom:8px}
+.p-name{font-family:'Playfair Display',serif;font-size:20px;margin-bottom:10px;line-height:1.3;color:var(--text)}
+.p-rate{display:flex;align-items:center;gap:6px;margin-bottom:12px}
+.p-rate .stars{color:var(--terracotta);font-size:12px;letter-spacing:1px}
+.p-rate span{font-size:12px;color:var(--text-soft)}
+.p-price{display:flex;align-items:baseline;gap:10px}
+.p-now{font-size:19px;font-weight:600;color:var(--text)}
+.p-old{font-size:14px;color:var(--text-soft);text-decoration:line-through;opacity:.6}
+
+/* ===== HİKAYE ===== */
+.story{background:var(--bg-alt);padding:110px 6%;margin:40px 0;transition:background .4s}
+.story-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.story-visual{aspect-ratio:1;border-radius:20px;background:linear-gradient(150deg,#c9a888,#8a6f52);display:flex;align-items:center;justify-content:center;font-size:160px;position:relative;box-shadow:0 40px 80px -30px rgba(43,33,24,.4)}
+.story-visual::before{content:"“";position:absolute;top:-40px;left:20px;font-family:'Playfair Display',serif;font-size:160px;color:var(--terracotta);opacity:.3}
+.story-content .kicker{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--terracotta);margin-bottom:18px;font-weight:500}
+.story-content h2{font-size:clamp(30px,3.5vw,42px);margin-bottom:24px;letter-spacing:-.5px;color:var(--text)}
+.story-content p{font-size:16px;color:var(--text-soft);line-height:1.9;margin-bottom:20px;font-weight:300}
+.story-sign{font-family:'Playfair Display',serif;font-style:italic;font-size:22px;color:var(--terracotta);margin-top:10px}
+
+/* ===== DEĞERLER ===== */
+.values{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0;border-top:1px solid var(--cizgi);border-bottom:1px solid var(--cizgi)}
+.value{padding:50px 30px;text-align:center;border-right:1px solid var(--cizgi);transition:.3s}
+.value:last-child{border-right:none}
+.value:hover{background:var(--bg-alt)}
+.value .v-ic{font-size:34px;margin-bottom:16px}
+.value h4{font-family:'Playfair Display',serif;font-size:19px;margin-bottom:8px;color:var(--text)}
+.value p{font-size:13px;color:var(--text-soft);font-weight:300}
+
+/* ===== BÜLTEN ===== */
+.newsletter{background:var(--kahve);color:var(--krem);padding:90px 6%;text-align:center}
+.news-inner{max-width:620px;margin:0 auto}
+.newsletter .kicker{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--terracotta);margin-bottom:18px;font-weight:500}
+.newsletter h2{font-size:clamp(30px,4vw,44px);margin-bottom:18px;color:var(--krem)}
+.newsletter h2 em{font-style:italic;color:var(--terracotta)}
+.newsletter p{opacity:.7;margin-bottom:36px;font-weight:300;line-height:1.8}
+.news-form{display:flex;gap:0;max-width:480px;margin:0 auto;border-bottom:1px solid rgba(250,247,242,.3)}
+.news-form input{flex:1;padding:16px 0;background:none;border:none;color:var(--krem);font-size:15px;outline:none;font-family:'Inter',sans-serif}
+.news-form input::placeholder{color:rgba(250,247,242,.4)}
+.news-form button{padding:16px 8px 16px 24px;background:none;border:none;color:var(--terracotta);font-size:14px;letter-spacing:1px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif}
+
+/* ===== FOOTER ===== */
+footer{padding:70px 6% 30px;background:var(--bg)}
+.foot-grid{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:50px;margin-bottom:50px}
+.foot-brand .f-logo{font-family:'Playfair Display',serif;font-size:28px;letter-spacing:3px;margin-bottom:18px;font-weight:600;color:var(--text)}
+.foot-brand .f-logo em{color:var(--terracotta);font-style:italic}
+.foot-brand p{font-size:14px;color:var(--text-soft);line-height:1.9;font-weight:300;max-width:280px}
+.foot-col h4{font-size:13px;letter-spacing:2px;text-transform:uppercase;margin-bottom:20px;color:var(--text)}
+.foot-col a{display:block;font-size:14px;color:var(--text-soft);line-height:2.4;transition:.3s;font-weight:300}
+.foot-col a:hover{color:var(--terracotta);padding-left:4px}
+.foot-bottom{max-width:1400px;margin:0 auto;border-top:1px solid var(--cizgi);padding-top:28px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--text-soft);font-weight:300}
+.foot-bottom a{color:var(--text-soft)}
+.foot-bottom a:hover{color:var(--terracotta)}
+
+/* ===== SEPET ÇEKMECESİ ===== */
+.cart-drawer{position:fixed;top:0;right:-100%;width:min(90%,420px);height:100vh;background:var(--bg);z-index:2000;display:flex;flex-direction:column;transition:right .4s cubic-bezier(.77,0,.18,1);box-shadow:-10px 0 40px rgba(0,0,0,.15);border-left:1px solid var(--cizgi)}
+.cart-drawer.open{right:0}
+.cart-head{padding:28px 30px;border-bottom:1px solid var(--cizgi);display:flex;justify-content:space-between;align-items:center}
+.cart-head h3{font-family:'Playfair Display',serif;font-size:24px;color:var(--text)}
+.cart-close{background:none;border:none;font-size:26px;cursor:pointer;color:var(--text)}
+.cart-items{flex:1;overflow-y:auto;padding:20px 30px}
+.cart-empty{text-align:center;padding:60px 20px;color:var(--text-soft)}
+.cart-empty .ce-ic{font-size:60px;margin-bottom:16px;opacity:.5}
+.cart-item{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--cizgi)}
+.ci-img{width:70px;height:70px;border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:32px}
+.ci-info{flex:1;min-width:0}
+.ci-name{font-family:'Playfair Display',serif;font-size:15px;margin-bottom:4px;color:var(--text)}
+.ci-price{font-size:14px;font-weight:600;color:var(--terracotta);margin-bottom:8px}
+.ci-qty{display:flex;align-items:center;gap:10px}
+.qty-btn{width:26px;height:26px;border-radius:50%;border:1px solid var(--cizgi);background:var(--bg);cursor:pointer;color:var(--text);font-size:14px;display:flex;align-items:center;justify-content:center;transition:.3s}
+.qty-btn:hover{background:var(--terracotta);color:#fff;border-color:var(--terracotta)}
+.ci-qty span{font-size:14px;min-width:20px;text-align:center;color:var(--text)}
+.ci-remove{background:none;border:none;color:var(--text-soft);cursor:pointer;font-size:16px;transition:.3s}
+.ci-remove:hover{color:var(--terracotta)}
+.cart-foot{padding:24px 30px;border-top:1px solid var(--cizgi)}
+.cart-total{display:flex;justify-content:space-between;font-size:18px;margin-bottom:18px;color:var(--text)}
+.cart-total strong{font-family:'Playfair Display',serif;font-size:24px;color:var(--terracotta)}
+.checkout-btn{width:100%;padding:16px;background:var(--kahve);color:var(--krem);border:none;font-size:14px;letter-spacing:1px;font-weight:600;cursor:pointer;transition:.3s;font-family:'Inter',sans-serif}
+[data-theme="dark"] .checkout-btn{background:var(--terracotta)}
+.checkout-btn:hover{background:var(--terracotta)}
+
+/* ===== ÜRÜN DETAY MODAL ===== */
+.modal{position:fixed;inset:0;background:rgba(20,16,12,.6);backdrop-filter:blur(4px);z-index:2500;display:none;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
+.modal.open{display:flex}
+.modal-content{background:var(--bg);border-radius:20px;max-width:900px;width:100%;max-height:90vh;overflow-y:auto;display:grid;grid-template-columns:1fr 1fr;position:relative}
+.modal-close{position:absolute;top:18px;right:18px;width:38px;height:38px;border-radius:50%;background:var(--bg-alt);border:none;font-size:20px;cursor:pointer;z-index:3;color:var(--text);display:flex;align-items:center;justify-content:center;transition:.3s}
+.modal-close:hover{background:var(--terracotta);color:#fff}
+.m-img{display:flex;align-items:center;justify-content:center;font-size:160px;border-radius:20px 0 0 20px;min-height:300px}
+.m-body{padding:45px 40px}
+.m-cat{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--terracotta);margin-bottom:10px;font-weight:600}
+.m-title{font-family:'Playfair Display',serif;font-size:32px;margin-bottom:12px;line-height:1.2;color:var(--text)}
+.m-rate{display:flex;align-items:center;gap:8px;margin-bottom:18px}
+.m-rate .stars{color:var(--terracotta);letter-spacing:2px}
+.m-rate span{font-size:13px;color:var(--text-soft)}
+.m-desc{font-size:15px;color:var(--text-soft);line-height:1.8;margin-bottom:22px;font-weight:300}
+.m-price{display:flex;align-items:baseline;gap:12px;margin-bottom:24px}
+.m-now{font-size:32px;font-weight:600;color:var(--text)}
+.m-old{font-size:18px;color:var(--text-soft);text-decoration:line-through;opacity:.6}
+.m-variants{margin-bottom:24px}
+.m-variants label{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--text-soft);display:block;margin-bottom:10px;font-weight:500}
+.variant-chips{display:flex;gap:8px;flex-wrap:wrap}
+.variant-chip{padding:8px 18px;border:1px solid var(--cizgi);border-radius:50px;font-size:13px;cursor:pointer;transition:.3s;background:var(--bg);color:var(--text);font-family:'Inter',sans-serif}
+.variant-chip:hover,.variant-chip.active{border-color:var(--terracotta);background:var(--terracotta);color:#fff}
+.m-actions{display:flex;gap:12px}
+.m-add{flex:1;padding:16px;background:var(--kahve);color:var(--krem);border:none;font-size:14px;letter-spacing:1px;font-weight:600;cursor:pointer;transition:.3s;font-family:'Inter',sans-serif}
+[data-theme="dark"] .m-add{background:var(--terracotta)}
+.m-add:hover{background:var(--terracotta)}
+.m-fav{width:54px;border:1px solid var(--cizgi);background:var(--bg);cursor:pointer;font-size:20px;transition:.3s;color:var(--text)}
+.m-fav:hover{border-color:var(--terracotta);color:var(--terracotta)}
+.m-fav.active{background:var(--terracotta);color:#fff;border-color:var(--terracotta)}
+.m-reviews{margin-top:30px;border-top:1px solid var(--cizgi);padding-top:20px}
+.m-reviews h4{font-family:'Playfair Display',serif;font-size:18px;margin-bottom:14px;color:var(--text)}
+.review{padding:12px 0;border-bottom:1px solid var(--cizgi);font-size:13px;color:var(--text-soft)}
+.review strong{color:var(--text);display:block;margin-bottom:4px;font-size:13px}
+
+/* ===== BİLDİRİM (TOAST) ===== */
+.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--kahve);color:var(--krem);padding:15px 28px;border-radius:50px;font-size:14px;z-index:3000;transition:.4s cubic-bezier(.77,0,.18,1);display:flex;align-items:center;gap:10px;box-shadow:0 15px 40px rgba(0,0,0,.25)}
+[data-theme="dark"] .toast{background:var(--terracotta)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:960px){
+  .hero{grid-template-columns:1fr;gap:50px;padding:50px 6% 70px}
+  .hero::before{display:none}
+  .hero-img{max-width:400px;margin:0 auto}
+  .hero-badge{left:10px}
+  .story-inner{grid-template-columns:1fr;gap:50px}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .nav-links{display:none}
+  .menu-toggle{display:block}
+  .value{border-right:none;border-bottom:1px solid var(--cizgi)}
+  .modal-content{grid-template-columns:1fr}
+  .m-img{border-radius:20px 20px 0 0;min-height:240px;font-size:120px}
+  .m-body{padding:30px 28px}
+}
+@media(max-width:600px){
+  .hero h1{font-size:40px}
+  .hero-btns{flex-direction:column;align-items:stretch}
+  .btn{justify-content:center}
+  .foot-grid{grid-template-columns:1fr}
+  .products{grid-template-columns:1fr 1fr;gap:20px}
+  .p-name{font-size:17px}
+  .news-form{flex-direction:column;border:none;gap:14px}
+  .news-form input{border-bottom:1px solid rgba(250,247,242,.3)}
+  .shop-tools{flex-direction:column;align-items:stretch}
+  .sort-select{width:100%}
+}
+</style>
+<meta name="robots" content="noindex,nofollow">
+</head>
+<body>
+
+<!-- DUYURU -->
+<div class="announce">Yeni sezon koleksiyonu yayında · <span>250 TL üzeri ücretsiz kargo</span></div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">atölye<em>.</em></div>
+  <ul class="nav-links">
+    <li><a href="#kesfet">Keşfet</a></li>
+    <li><a href="#kategoriler">Kategoriler</a></li>
+    <li><a href="#hikaye">Hikayemiz</a></li>
+    <li><a href="#urunler">Mağaza</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="nav-icon" id="themeBtn" title="Tema değiştir">🌙</button>
+    <button class="nav-icon" id="favBtn" title="Favoriler">❤️</button>
+    <button class="nav-icon" id="cartBtn" title="Sepet">🛒<span class="cart-dot" id="cartDot">0</span></button>
+    <button class="menu-toggle" id="menuToggle">☰</button>
+  </div>
+</nav>
+
+<!-- MOBİL MENÜ -->
+<div class="overlay" id="overlay"></div>
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mm-close" id="mmClose">✕</button>
+  <a href="#kesfet">Keşfet</a>
+  <a href="#kategoriler">Kategoriler</a>
+  <a href="#hikaye">Hikayemiz</a>
+  <a href="#urunler">Mağaza</a>
+</div>
+
+<!-- SEPET ÇEKMECESİ -->
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-head">
+    <h3>Sepetiniz</h3>
+    <button class="cart-close" id="cartClose">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-foot" id="cartFoot" style="display:none">
+    <div class="cart-total">Toplam <strong id="cartTotal">0 TL</strong></div>
+    <button class="checkout-btn" id="checkoutBtn">Ödemeye Geç →</button>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="kesfet">
+  <div class="hero-content">
+    <div class="eyebrow">Özenle Seçilmiş Yaşam Ürünleri</div>
+    <h1>Az ama <em>öz</em>.<br>Her ürün bir <em>hikaye</em>.</h1>
+    <p>Raflarımızda yalnızca gerçekten ihtiyaç duyacağınız, uzun yıllar kullanacağınız ve her baktığınızda iyi hissedeceğiniz parçalar var. Çokluk değil, nitelik satıyoruz.</p>
+    <div class="hero-btns">
+      <a href="#urunler" class="btn btn-solid">Koleksiyonu Keşfet →</a>
+      <a href="#hikaye" class="btn btn-link">Hikayemizi Oku</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-img">🏺</div>
+    <div class="hero-badge">
+      <div class="stars">★★★★★</div>
+      <p>"Her parçası özenle seçilmiş. Alışveriş değil, deneyim."</p>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>el yapımı</span><span>sürdürülebilir</span><span>doğal malzeme</span><span>ustalık</span><span>sınırlı üretim</span><span>özenle seçilmiş</span>
+    <span>el yapımı</span><span>sürdürülebilir</span><span>doğal malzeme</span><span>ustalık</span><span>sınırlı üretim</span><span>özenle seçilmiş</span>
+  </div>
+</div>
+
+<!-- KATEGORİLER -->
+<section class="section" id="kategoriler">
+  <div class="sec-head">
+    <div><div class="kicker">Koleksiyonlar</div><h2>Bir ruh haline göre <em>keşfet</em></h2></div>
+    <a href="#urunler">Tümünü Gör →</a>
+  </div>
+  <div class="cats">
+    <div class="cat" data-cat="Ev Kokusu"><div class="cat-bg">🕯️</div><div class="cat-info"><h4>Ev & Aromalar</h4><span>42 ürün</span></div></div>
+    <div class="cat" data-cat="Cilt Bakımı"><div class="cat-bg">🌿</div><div class="cat-info"><h4>Doğal Bakım</h4><span>28 ürün</span></div></div>
+    <div class="cat" data-cat="Mutfak"><div class="cat-bg">☕</div><div class="cat-info"><h4>Mutfak & Sofra</h4><span>36 ürün</span></div></div>
+    <div class="cat" data-cat="Kırtasiye"><div class="cat-bg">📖</div><div class="cat-info"><h4>Kitap & Kırtasiye</h4><span>19 ürün</span></div></div>
+  </div>
+</section>
+
+<!-- MAĞAZA -->
+<section class="section" id="urunler">
+  <div class="sec-head">
+    <div><div class="kicker">Mağaza</div><h2>Bu haftanın <em>seçkisi</em></h2></div>
+  </div>
+  <div class="shop-tools">
+    <input type="text" class="search-input" id="searchInput" placeholder="Ürün ara... (mum, serum, kupa...)">
+    <select class="sort-select" id="sortSelect">
+      <option value="default">Sırala: Önerilen</option>
+      <option value="price-asc">Fiyat: Artan</option>
+      <option value="price-desc">Fiyat: Azalan</option>
+      <option value="name-asc">İsim: A-Z</option>
+    </select>
+  </div>
+  <div class="filter-chips" id="filterChips" style="margin-bottom:35px">
+    <button class="chip active" data-filter="all">Tümü</button>
+    <button class="chip" data-filter="Ev Kokusu">Ev Kokusu</button>
+    <button class="chip" data-filter="Cilt Bakımı">Cilt Bakımı</button>
+    <button class="chip" data-filter="Mutfak">Mutfak</button>
+    <button class="chip" data-filter="Kırtasiye">Kırtasiye</button>
+  </div>
+  <div class="products" id="productGrid"></div>
+</section>
+
+<!-- HİKAYE -->
+<section class="story" id="hikaye">
+  <div class="story-inner">
+    <div class="story-visual">🤲</div>
+    <div class="story-content">
+      <div class="kicker">Hikayemiz</div>
+      <h2>Neden <em>az</em> ürün satıyoruz?</h2>
+      <p>Çünkü inanıyoruz ki iyi bir ürün, binlerce vasat üründen daha değerlidir. Raflarımızdaki her parçayı tek tek seçtik; üreticisiyle tanıştık, malzemesini sorguladık, elimizde hissettik.</p>
+      <p>Burada alışveriş yaptığınızda bir tüketim çılgınlığına değil, özenle küratörlüğünü yaptığımız bir koleksiyona adım atıyorsunuz.</p>
+      <div class="story-sign">— Atölye Ekibi</div>
+    </div>
+  </div>
+</section>
+
+<!-- DEĞERLER -->
+<div class="values">
+  <div class="value"><div class="v-ic">🌱</div><h4>Sürdürülebilir</h4><p>Plastiksiz ambalaj, doğal malzeme</p></div>
+  <div class="value"><div class="v-ic">🚚</div><h4>Hızlı Kargo</h4><p>250 TL üzeri ücretsiz, 24 saatte kapınızda</p></div>
+  <div class="value"><div class="v-ic">↩️</div><h4>30 Gün İade</h4><p>Sorusuz, koşulsuz kolay iade</p></div>
+  <div class="value"><div class="v-ic">💬</div><h4>Gerçek Destek</h4><p>Bot değil, bir insan yanıtlıyor</p></div>
+</div>
+
+<!-- BÜLTEN -->
+<section class="newsletter">
+  <div class="news-inner">
+    <div class="kicker">Bültenimize Katıl</div>
+    <h2>Yeni gelenleri <em>ilk sen</em> keşfet</h2>
+    <p>Ayda bir, sadece gerçekten seveceğiniz ürünler ve hikayeleri. Spam yok, söz.</p>
+    <form class="news-form" onsubmit="showToast('🌿 Aramıza hoş geldiniz!');return false;">
+      <input type="email" placeholder="e-posta adresiniz" required>
+      <button type="submit">Katıl →</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <div class="f-logo">atölye<em>.</em></div>
+      <p>Özenle seçilmiş yaşam ürünleri. Az ama öz, her biri bir hikaye.</p>
+    </div>
+    <div class="foot-col"><h4>Mağaza</h4><a href="#urunler">Yeni Gelenler</a><a href="#kategoriler">Koleksiyonlar</a><a href="#">Hediye Kartı</a><a href="#">Çok Satanlar</a></div>
+    <div class="foot-col"><h4>Yardım</h4><a href="#">Kargo & Teslimat</a><a href="#">İade & Değişim</a><a href="#">Sipariş Takibi</a><a href="#">İletişim</a></div>
+    <div class="foot-col"><h4>Kurumsal</h4><a href="#hikaye">Hikayemiz</a><a href="#">Zanaatkarlar</a><a href="#">Sürdürülebilirlik</a><a href="#">Kariyer</a></div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2024 Atölye. Sevgiyle hazırlandı. 🌿</span>
+    <span><a href="#">Gizlilik</a> · <a href="#">Kullanım Şartları</a> · <a href="#">KVKK</a></span>
+  </div>
+</footer>
+
+<!-- ÜRÜN DETAY MODAL -->
+<div class="modal" id="productModal">
+  <div class="modal-content">
+    <button class="modal-close" id="modalClose">✕</button>
+    <div class="m-img" id="mImg"></div>
+    <div class="m-body">
+      <div class="m-cat" id="mCat"></div>
+      <h2 class="m-title" id="mTitle"></h2>
+      <div class="m-rate"><span class="stars" id="mStars"></span><span id="mRateCount"></span></div>
+      <p class="m-desc" id="mDesc"></p>
+      <div class="m-price"><span class="m-now" id="mNow"></span><span class="m-old" id="mOld"></span></div>
+      <div class="m-variants">
+        <label>Seçenek</label>
+        <div class="variant-chips" id="mVariantChips"></div>
+      </div>
+      <div class="m-actions">
+        <button class="m-add" id="mAdd">Sepete Ekle</button>
+        <button class="m-fav" id="mFav">♡</button>
+      </div>
+      <div class="m-reviews">
+        <h4>Yorumlar</h4>
+        <div id="mReviews"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BİLDİRİM -->
+<div class="toast" id="toast"></div>
+
+<script>
+/* ========== VERİ ========== */
+const products = [
+  { id:1, name:"Doğal Soya Mumu", cat:"Ev Kokusu", price:340, old:null, tag:"Yeni", emoji:"🕯️", cls:"u1", desc:"Sandal ağacı ve vanilya notalarıyla, el dökümü soya mumu. 45 saat yanma süresi. Pamuk fitil, plastiksiz cam kavanoz.", stars:5, rateCount:124, variants:["Sandal Ağacı","Lavanta","Vanilya"], reviews:[{n:"Elif K.",t:"Kokusu harika, tüm evi sarıyor. Kesinlikle tekrar alacağım."},{n:"Can T.",t:"Ambalajı çok özenliydi, hediye olarak aldım çok beğenildi."}] },
+  { id:2, name:"Organik Yüz Serumu", cat:"Cilt Bakımı", price:480, old:600, tag:"%20", emoji:"🧴", cls:"u2", desc:"Gül özlü, hyalüronik asitli organik yüz serumu. Cildi nemlendirir, parlaklık verir. 30ml cam damlalıklı şişe.", stars:5, rateCount:287, variants:["30ml","50ml"], reviews:[{n:"Zeynep A.",t:"2 haftadır kullanıyorum, cildim çok daha parlak."},{n:"Merve D.",t:"Hassas cildim var, hiç tahriş etmedi. Harika ürün."}] },
+  { id:3, name:"Toprak Kupa", cat:"Mutfak", price:220, old:null, tag:"El Yapımı", emoji:"🏺", cls:"u3", desc:"Çark işi, el yapımı seramik kupa. Her biri benzersiz. 300ml kapasite. Bulaşık makinesinde yıkanabilir.", stars:4, rateCount:96, variants:["Krem","Terracotta","Adaçayı"], reviews:[{n:"Ali B.",t:"Çok şık, elime çok iyi oturuyor. Sabah kahvemin vazgeçilmezi."}] },
+  { id:4, name:"Deri Kaplı Defter", cat:"Kırtasiye", price:560, old:null, tag:"Sınırlı", emoji:"📓", cls:"u4", desc:"El dikişi, hakiki deri kaplı defter. 160 sayfa, 100gr ivory kağıt. Fountain pen dostu. Her biri elle numaralandırılmış.", stars:5, rateCount:312, variants:["Kahverengi","Siyah","Konyak"], reviews:[{n:"Selin Y.",t:"Derisi çok kaliteli, gerçek bir zanaat işi."},{n:"Burak Ö.",t:"Yazmak için mükemmel, sayfalar çok kaliteli."}] },
+  { id:5, name:"Lavanta Sabunu", cat:"Cilt Bakımı", price:120, old:150, tag:"%20", emoji:"🧼", cls:"u2", desc:"Soğuk işlem, el yapımı lavanta sabunu. Zeytinyağı bazlı, cildi kurutmaz. 100gr.", stars:5, rateCount:198, variants:["Lavanta","Gül","Kekik"], reviews:[{n:"Ayşe M.",t:"Kokusu doğal, cildim yumuşacık oldu."}] },
+  { id:6, name:"Bambu Tepsi", cat:"Mutfak", price:380, old:null, tag:"", emoji:"🪵", cls:"u1", desc:"Sürdürülebilir bambudan üretilmiş servis tepsisi. 35x25cm. Doğal yağ ile işlenmiş.", stars:4, rateCount:74, variants:["Küçük","Büyük"], reviews:[{n:"Deniz K.",t:"Çok sağlam ve şık. Misafirlerime kullanıyorum."}] },
+  { id:7, name:"Keçe Kitap Ayracı", cat:"Kırtasiye", price:45, old:null, tag:"", emoji:"🔖", cls:"u4", desc:"El keçesi, işlemeli kitap ayracı. Her biri benzersiz desen. 15cm.", stars:5, rateCount:143, variants:["Çiçek","Geometrik","Hayvan"], reviews:[{n:"Gözde S.",t:"Çok tatlı, kitap kurdu arkadaşıma hediye aldım."}] },
+  { id:8, name:"Nar Çiçeği Oda Spreyi", cat:"Ev Kokusu", price:290, old:null, tag:"Yeni", emoji:"🌸", cls:"u1", desc:"Doğal esansiyel yağlarla hazırlanmış oda spreyi. 100ml cam şişe. Alkol bazlı, uzun süre kalıcı.", stars:5, rateCount:87, variants:["Nar Çiçeği","Yasemin","Bergamot"], reviews:[{n:"Ece T.",t:"Kokusu çok ferah, tüm odayı kaplıyor."}] },
+];
+
+/* ========== DURUM ========== */
+let cart = JSON.parse(localStorage.getItem('atolye_cart')) || [];
+let favorites = JSON.parse(localStorage.getItem('atolye_fav')) || [];
+let filter = 'all', search = '', sort = 'default';
+let currentProduct = null, currentVariant = null;
+
+/* ========== YARDIMCILAR ========== */
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const fmt = n => n.toLocaleString('tr-TR') + ' TL';
+function saveCart(){ localStorage.setItem('atolye_cart', JSON.stringify(cart)); }
+function saveFav(){ localStorage.setItem('atolye_fav', JSON.stringify(favorites)); }
+
+function showToast(msg){
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(()=>t.classList.remove('show'), 2500);
+}
+
+/* ========== ÜRÜN RENDER ========== */
+function renderProducts(){
+  const grid = $('#productGrid');
+  let list = products.filter(p => {
+    const matchFilter = filter === 'all' || p.cat === filter;
+    const matchSearch = p.name.toLowerCase().includes(search.toLowerCase()) || p.cat.toLowerCase().includes(search.toLowerCase());
+    return matchFilter && matchSearch;
+  });
+  if(sort === 'price-asc') list.sort((a,b)=>a.price-b.price);
+  else if(sort === 'price-desc') list.sort((a,b)=>b.price-a.price);
+  else if(sort === 'name-asc') list.sort((a,b)=>a.name.localeCompare(b.name,'tr'));
+
+  if(!list.length){
+    grid.innerHTML = `<div class="no-results">🔍 Sonuç bulunamadı. Farklı bir arama deneyin.</div>`;
+    return;
+  }
+  grid.innerHTML = list.map(p => `
+    <div class="product" data-id="${p.id}">
+      <div class="p-img ${p.cls}">${p.emoji}
+        ${p.tag ? `<span class="p-tag ${p.tag.includes('%')?'sale':''}">${p.tag}</span>` : ''}
+        <button class="p-fav ${favorites.includes(p.id)?'active':''}" data-fav="${p.id}">${favorites.includes(p.id)?'♥':'♡'}</button>
+        <button class="p-add" data-add="${p.id}">Sepete Ekle</button>
+      </div>
+      <div class="p-body">
+        <div class="p-cat">${p.cat}</div>
+        <div class="p-name">${p.name}</div>
+        <div class="p-rate"><span class="stars">${'★'.repeat(p.stars)}${'☆'.repeat(5-p.stars)}</span><span>(${p.rateCount})</span></div>
+        <div class="p-price"><span class="p-now">${fmt(p.price)}</span>${p.old?`<span class="p-old">${fmt(p.old)}</span>`:''}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ========== SEPET ========== */
+function renderCart(){
+  const wrap = $('#cartItems'), foot = $('#cartFoot');
+  $('#cartDot').textContent = cart.reduce((s,i)=>s+i.qty,0);
+  if(!cart.length){
+    wrap.innerHTML = `<div class="cart-empty"><div class="ce-ic">🛒</div><p>Sepetiniz henüz boş.</p></div>`;
+    foot.style.display = 'none';
+    return;
+  }
+  foot.style.display = 'block';
+  wrap.innerHTML = cart.map(item => {
+    const p = products.find(x=>x.id===item.id);
+    return `<div class="cart-item">
+      <div class="ci-img ${p.cls}">${p.emoji}</div>
+      <div class="ci-info">
+        <div class="ci-name">${p.name}</div>
+        <div class="ci-price">${fmt(p.price)}${item.variant?` · <span style="font-weight:400;opacity:.7">${item.variant}</span>`:''}</div>
+        <div class="ci-qty">
+          <button class="qty-btn" data-qty="-1" data-id="${p.id}" data-variant="${item.variant||''}">−</button>
+          <span>${item.qty}</span>
+          <button class="qty-btn" data-qty="1" data-id="${p.id}" data-variant="${item.variant||''}">+</button>
+        </div>
+      </div>
+      <button class="ci-remove" data-remove="${p.id}" data-variant="${item.variant||''}">🗑</button>
+    </div>`;
+  }).join('');
+  const total = cart.reduce((s,i)=>{ const p=products.find(x=>x.id===i.id); return s + p.price*i.qty; },0);
+  $('#cartTotal').textContent = fmt(total);
+}
+
+function addToCart(id, variant){
+  const existing = cart.find(i=>i.id===id && (i.variant||'')===(variant||''));
+  if(existing) existing.qty++;
+  else cart.push({ id, qty:1, variant: variant||null });
+  saveCart(); renderCart();
+  showToast('✓ Sepete eklendi');
+  $('#cartDrawer').classList.add('open');
+}
+
+/* ========== ÜRÜN MODAL ========== */
+function openProduct(id){
+  const p = products.find(x=>x.id===id);
+  if(!p) return;
+  currentProduct = p; currentVariant = p.variants[0];
+  $('#mImg').className = 'm-img ' + p.cls;
+  $('#mImg').textContent = p.emoji;
+  $('#mCat').textContent = p.cat;
+  $('#mTitle').textContent = p.name;
+  $('#mStars').textContent = '★'.repeat(p.stars)+'☆'.repeat(5-p.stars);
+  $('#mRateCount').textContent = `(${p.rateCount} değerlendirme)`;
+  $('#mDesc').textContent = p.desc;
+  $('#mNow').textContent = fmt(p.price);
+  $('#mOld').textContent = p.old ? fmt(p.old) : '';
+  $('#mVariantChips').innerHTML = p.variants.map((v,i)=>
+    `<button class="variant-chip ${i===0?'active':''}" data-variant="${v}">${v}</button>`
+  ).join('');
+  $('#mReviews').innerHTML = p.reviews.map(r=>
+    `<div class="review"><strong>${r.n} · ${'★'.repeat(5)}</strong>${r.t}</div>`
+  ).join('');
+  const favActive = favorites.includes(p.id);
+  $('#mFav').classList.toggle('active', favActive);
+  $('#mFav').textContent = favActive ? '♥' : '♡';
+  $('#productModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeProduct(){
+  $('#productModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+/* ========== FAVORİ ========== */
+function toggleFav(id){
+  const i = favorites.indexOf(id);
+  if(i>-1) favorites.splice(i,1);
+  else favorites.push(id);
+  saveFav(); renderProducts();
+  if(currentProduct && currentProduct.id===id){
+    const active = favorites.includes(id);
+    $('#mFav').classList.toggle('active', active);
+    $('#mFav').textContent = active ? '♥' : '♡';
+  }
+  showToast(favorites.includes(id) ? '♥ Favorilere eklendi' : 'Favorilerden çıkarıldı');
+}
+
+/* ========== TEMA ========== */
+function initTheme(){
+  const saved = localStorage.getItem('atolye_theme') || 'light';
+  document.documentElement.setAttribute('data-theme', saved);
+  $('#themeBtn').textContent = saved==='dark' ? '☀️' : '🌙';
+}
+$('#themeBtn').addEventListener('click', ()=>{
+  const cur = document.documentElement.getAttribute('data-theme');
+  const next = cur==='dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem('atolye_theme', next);
+  $('#themeBtn').textContent = next==='dark' ? '☀️' : '🌙';
+});
+
+/* ========== OLAY DİNLEYİCİLERİ ========== */
+// Arama
+$('#searchInput').addEventListener('input', e => { search = e.target.value; renderProducts(); });
+// Sıralama
+$('#sortSelect').addEventListener('change', e => { sort = e.target.value; renderProducts(); });
+// Filtre chipleri
+$$('#filterChips .chip').forEach(c => c.addEventListener('click', ()=>{
+  $$('#filterChips .chip').forEach(x=>x.classList.remove('active'));
+  c.classList.add('active');
+  filter = c.dataset.filter;
+  renderProducts();
+}));
+// Kategori tıklama
+$$('.cat').forEach(c => c.addEventListener('click', ()=>{
+  filter = c.dataset.cat;
+  $$('#filterChips .chip').forEach(x=>x.classList.toggle('active', x.dataset.filter===filter));
+  renderProducts();
+  document.getElementById('urunler').scrollIntoView({behavior:'smooth'});
+}));
+// Sepete ekle / favori / ürün modal (event delegation)
+$('#productGrid').addEventListener('click', e => {
+  const addBtn = e.target.closest('[data-add]');
+  const favBtn = e.target.closest('[data-fav]');
+  if(addBtn){ e.stopPropagation(); addToCart(parseInt(addBtn.dataset.add)); return; }
+  if(favBtn){ e.stopPropagation(); toggleFav(parseInt(favBtn.dataset.fav)); return; }
+  const prod = e.target.closest('.product');
+  if(prod) openProduct(parseInt(prod.dataset.id));
+});
+// Sepet aç/kapa
+$('#cartBtn').addEventListener('click', ()=> { $('#cartDrawer').classList.add('open'); });
+$('#cartClose').addEventListener('click', ()=> { $('#cartDrawer').classList.remove('open'); });
+$('#favBtn').addEventListener('click', ()=>{
+  if(!favorites.length){ showToast('Henüz favori ürün eklemediniz.'); return; }
+  showToast(`❤️ ${favorites.length} favori ürününüz var.`);
+});
+// Sepet içi işlemler
+$('#cartItems').addEventListener('click', e => {
+  const qtyBtn = e.target.closest('[data-qty]');
+  const rmBtn = e.target.closest('[data-remove]');
+  if(qtyBtn){
+    const id = parseInt(qtyBtn.dataset.id);
+    const variant = qtyBtn.dataset.variant;
+    const item = cart.find(i=>i.id===id && (i.variant||'')===variant);
+    if(item){
+      item.qty += parseInt(qtyBtn.dataset.qty);
+      if(item.qty<=0) cart = cart.filter(i=>i!==item);
+      saveCart(); renderCart();
+    }
+  }
+  if(rmBtn){
+    const id = parseInt(rmBtn.dataset.remove);
+    const variant = rmBtn.dataset.variant;
+    cart = cart.filter(i=>!(i.id===id && (i.variant||'')===variant));
+    saveCart(); renderCart();
+    showToast('Ürün sepetten çıkarıldı');
+  }
+});
+// Ödeme
+$('#checkoutBtn').addEventListener('click', ()=>{
+  if(!cart.length) return;
+  showToast('🎉 Siparişiniz alındı! (demo)');
+  cart = []; saveCart(); renderCart();
+  setTimeout(()=>$('#cartDrawer').classList.remove('open'), 1200);
+});
+// Modal kontrolleri
+$('#modalClose').addEventListener('click', closeProduct);
+$('#productModal').addEventListener('click', e => { if(e.target.id==='productModal') closeProduct(); });
+$('#mVariantChips').addEventListener('click', e => {
+  const chip = e.target.closest('.variant-chip');
+  if(!chip) return;
+  $$('#mVariantChips .variant-chip').forEach(x=>x.classList.remove('active'));
+  chip.classList.add('active');
+  currentVariant = chip.dataset.variant;
+});
+$('#mAdd').addEventListener('click', ()=>{
+  if(currentProduct){ addToCart(currentProduct.id, currentVariant); closeProduct(); }
+});
+$('#mFav').addEventListener('click', ()=>{
+  if(currentProduct) toggleFav(currentProduct.id);
+});
+// Mobil menü
+$('#menuToggle').addEventListener('click', ()=> { $('#mobileMenu').classList.add('open'); $('#overlay').classList.add('show'); });
+$('#mmClose').addEventListener('click', closeMobile);
+$('#overlay').addEventListener('click', closeMobile);
+function closeMobile(){
+  $('#mobileMenu').classList.remove('open');
+  $('#overlay').classList.remove('show');
+}
+$$('#mobileMenu a').forEach(a=>a.addEventListener('click', closeMobile));
+// ESC ile kapat
+document.addEventListener('keydown', e=>{
+  if(e.key==='Escape'){ closeProduct(); $('#cartDrawer').classList.remove('open'); closeMobile(); }
+});
+
+/* ========== BAŞLAT ========== */
+initTheme();
+renderProducts();
+renderCart();
+</script>
+<style>.uek-back{position:fixed;left:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:1px solid rgba(226,182,92,.55);border-radius:999px;background:rgba(8,9,11,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#f3f0e8;font:600 14px/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;box-shadow:0 10px 30px -10px rgba(0,0,0,.7)}.uek-back:hover{border-color:#f7dc95;color:#f7dc95}</style><script>if(self===top)document.write('<a class="uek-back" href="../">\u2190 UEK Designer \u00b7 Taslaklar</a>')</script>
+</body>
+</html>

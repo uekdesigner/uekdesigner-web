@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>X YAPI & MİMARLIK | Geleceği İnşa Ediyoruz</title>
+    <style>
+        :root {
+            --primary: #111827;
+            --secondary: #1f2937;
+            --accent: #f59e0b;
+            --accent-hover: #d97706;
+            --light: #f9fafb;
+            --text: #374151;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Üst Reklam / Kampanya Bandı */
+        .promo-bar {
+            background-color: var(--accent);
+            color: var(--primary);
+            text-align: center;
+            padding: 8px 15px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        /* Navigasyon */
+        header {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        .btn-cta {
+            background-color: var(--accent);
+            color: var(--primary) !important;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: 700 !important;
+        }
+
+        .btn-cta:hover {
+            background-color: var(--accent-hover);
+        }
+
+        /* Hero Bölümü */
+        .hero {
+            background: linear-gradient(rgba(17, 24, 39, 0.78), rgba(17, 24, 39, 0.85)),
+                        url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            height: 82vh;
+            display: flex;
+            align-items: center;
+            padding: 0 8%;
+            color: var(--white);
+        }
+
+        .hero-content {
+            max-width: 700px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(245, 158, 11, 0.2);
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: #d1d5db;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary, .btn-outline {
+            padding: 14px 28px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--white);
+            color: var(--white);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--white);
+            color: var(--primary);
+        }
+
+        /* İstatistik Bandı */
+        .stats {
+            background-color: var(--secondary);
+            color: var(--white);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            padding: 40px 8%;
+            text-align: center;
+            gap: 20px;
+        }
+
+        .stat-item h2 {
+            font-size: 2.5rem;
+            color: var(--accent);
+        }
+
+        /* Genel Bölüm Ayarları */
+        section {
+            padding: 80px 8%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-header h2 {
+            font-size: 2.3rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .section-header p {
+            color: #6b7280;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Proje Filtreleme Butonları */
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 24px;
+            border: 2px solid var(--primary);
+            background: transparent;
+            color: var(--primary);
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        /* Proje Kartları */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+            position: relative;
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .project-status {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 6px 14px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .status-ongoing { background-color: #2563eb; }
+        .status-completed { background-color: #059669; }
+
+        .project-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .project-info {
+            padding: 24px;
+        }
+
+        .project-info h3 {
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .project-meta {
+            font-size: 0.9rem;
+            color: #6b7280;
+            margin-bottom: 15px;
+        }
+
+        .project-details {
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid #e5e7eb;
+            padding-top: 15px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* Reklam / Tanıtım Vitrini */
+        .promo-banner {
+            background: linear-gradient(135deg, var(--primary) 0%, #374151 100%);
+            color: var(--white);
+            border-radius: 12px;
+            padding: 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .promo-banner h3 {
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        /* İletişim / Teklif Formu */
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            background: var(--white);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+        }
+
+        .contact-form input, .contact-form select, .contact-form textarea {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 15px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        .contact-form button {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--accent);
+            color: var(--primary);
+            border: none;
+            border-radius: 6px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        footer {
+            background-color: var(--primary);
+            color: #9ca3af;
+            text-align: center;
+            padding: 30px 5%;
+            margin-top: 60px;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            nav { display: none; }
+        }
+    </style>
+<meta name="robots" content="noindex,nofollow">
+</head>
+<body>
+
+    <!-- Üst Reklam Duyuru Bandı -->
+    <div class="promo-bar">
+        LANSMANA ÖZEL: X Vadi Konutları'nda %0 Peşinat ve 36 Ay Vade Farksız Ödeme Fırsatı!
+    </div>
+
+    <!-- Üst Menü -->
+    <header>
+        <div class="logo">X <span>YAPI</span></div>
+        <nav>
+            <a href="#projeler">Projelerimiz</a>
+            <a href="#kampanya">Kampanyalar</a>
+            <a href="#hakkimizda">Kurumsal</a>
+            <a href="#iletisim" class="btn-cta">Teklif / Bilgi Al</a>
+        </nav>
+    </header>
+
+    <!-- Ana Vitrin (Hero) -->
+    <div class="hero">
+        <div class="hero-content">
+            <span class="hero-badge">25 YILLIK MÜHENDİSLİK GÜVENCESİ</span>
+            <h1>Modern Mimari, Sağlam Yapılar ve Güvenli Yarınlar</h1>
+            <p>Konut projeleri, ticari yapılar ve anahtar teslim müteahhitlik hizmetlerinde yüksek kalite standartlarıyla yaşam alanları inşa ediyoruz.</p>
+            <div class="hero-buttons">
+                <a href="#projeler" class="btn-primary">Projeleri İncele</a>
+                <a href="#iletisim" class="btn-outline">Arsa & Kat Karşılığı Teklifi</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- İstatistikler -->
+    <div class="stats">
+        <div class="stat-item">
+            <h2>42+</h2>
+            <p>Tamamlanan Proje</p>
+        </div>
+        <div class="stat-item">
+            <h2>3.450</h2>
+            <p>Teslim Edilen Konut</p>
+        </div>
+        <div class="stat-item">
+            <h2>185.000 m²</h2>
+            <p>İnşaat Alanı</p>
+        </div>
+        <div class="stat-item">
+            <h2>%100</h2>
+            <p>Zamanında Teslim</p>
+        </div>
+    </div>
+
+    <!-- Projeler Bölümü (Devam Eden & Biten Projeler Filtreli) -->
+    <section id="projeler">
+        <div class="section-header">
+            <h2>Projelerimiz</h2>
+            <p>Devam eden yatırımlarımızı ve başarıyla teslim ettiğimiz referans projelerimizi inceleyin.</p>
+        </div>
+
+        <div class="filter-buttons">
+            <button class="filter-btn active" onclick="filterProjects('all', this)">Tümü</button>
+            <button class="filter-btn" onclick="filterProjects('ongoing', this)">Devam Eden Projeler</button>
+            <button class="filter-btn" onclick="filterProjects('completed', this)">Tamamlanan (Biten) Projeler</button>
+        </div>
+
+        <div class="projects-grid">
+            <!-- Proje 1: Devam Eden -->
+            <div class="project-card" data-category="ongoing">
+                <span class="project-status status-ongoing">Devam Ediyor (%65)</span>
+                <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80" alt="X Vadi Konutları" class="project-img">
+                <div class="project-info">
+                    <h3>X Vadi Konutları</h3>
+                    <p class="project-meta">📍 Merkez / 120 Daire + 14 Ticari Alan</p>
+                    <p>Akıllı ev altyapısı, kapalı otopark ve peyzaj alanlarıyla modern aile yaşamı.</p>
+                    <div class="project-details">
+                        <span>Teslim: Aralık 2027</span>
+                        <span>2+1 / 3+1</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Proje 2: Devam Eden -->
+            <div class="project-card" data-category="ongoing">
+                <span class="project-status status-ongoing">Devam Ediyor (%40)</span>
+                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80" alt="X Plaza İş Merkezi" class="project-img">
+                <div class="project-info">
+                    <h3>X Plaza Ticaret Merkezi</h3>
+                    <p class="project-meta">📍 Sanayi Bulvarı / 45 Ofis & Mağaza</p>
+                    <p>Yüksek tavanlı cadde mağazaları ve kurumsal firmalara özel modüler ofis katları.</p>
+                    <div class="project-details">
+                        <span>Teslim: Haziran 2027</span>
+                        <span>85 m² - 450 m²</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Proje 3: Biten Proje -->
+            <div class="project-card" data-category="completed">
+                <span class="project-status status-completed">Tamamlandı</span>
+                <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80" alt="X Panorama Villaları" class="project-img">
+                <div class="project-info">
+                    <h3>X Panorama Villaları</h3>
+                    <p class="project-meta">📍 Bahçelievler / 24 Müstakil Villa</p>
+                    <p>Özel havuzlu, ısı yalıtımlı ve tam güvenlikli müstakil yaşam kompleksi.</p>
+                    <div class="project-details">
+                        <span>Teslim Edildi (2025)</span>
+                        <span>Yaşam Başladı</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Proje 4: Biten Proje -->
+            <div class="project-card" data-category="completed">
+                <span class="project-status status-completed">Tamamlandı</span>
+                <img src="https://images.unsplash.com/photo-1574362848149-11496d93a7c7?auto=format&fit=crop&w=800&q=80" alt="X Park Rezidans" class="project-img">
+                <div class="project-info">
+                    <h3>X Park Rezidans</h3>
+                    <p class="project-meta">📍 Yeni Mahalle / 84 Daire</p>
+                    <p>Şehir merkezinde sosyal donatılı, deprem yönetmeliğine tam uyumlu radye temel yapı.</p>
+                    <div class="project-details">
+                        <span>Teslim Edildi (2024)</span>
+                        <span>%100 Satıldı</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kampanya / Reklam Alanı -->
+    <section id="kampanya" style="padding-top: 0;">
+        <div class="promo-banner">
+            <div>
+                <h3>Arsanızı Değerinde Değerlendirelim!</h3>
+                <p>Kat karşılığı inşaat ve kentsel dönüşüm projeleriniz için ücretsiz fizibilite ve mimari ön çalışma hazırlıyoruz.</p>
+            </div>
+            <a href="#iletisim" class="btn-primary">Ücretsiz Keşif İste</a>
+        </div>
+    </section>
+
+    <!-- İletişim & Teklif Formu -->
+    <section id="iletisim" style="padding-top: 20px;">
+        <div class="section-header">
+            <h2>Satış Ofisi & Teklif Formu</h2>
+            <p>Projelerimiz hakkında katalog, fiyat listesi veya kat karşılığı teklif almak için bize ulaşın.</p>
+        </div>
+
+        <div class="contact-container">
+            <div>
+                <h3 style="color: var(--primary); margin-bottom: 15px;">Merkez Satış Ofisi</h3>
+                <p style="margin-bottom: 12px;"><strong>Adres:</strong> Atatürk Bulvarı No: 142 Kat: 3</p>
+                <p style="margin-bottom: 12px;"><strong>Telefon:</strong> 0 (850) 000 00 00</p>
+                <p style="margin-bottom: 12px;"><strong>E-Posta:</strong> info@xyapiinsaat.com</p>
+                <p style="margin-bottom: 20px;"><strong>Çalışma Saatleri:</strong> Pazartesi - Cumartesi (09:00 - 18:30)</p>
+                <div style="background: #fef3c7; padding: 15px; border-left: 4px solid var(--accent); border-radius: 4px;">
+                    <strong>Not:</strong> Örnek dairelerimiz haftanın 7 günü ziyarete açıktır.
+                </div>
+            </div>
+
+            <form class="contact-form" onsubmit="event.preventDefault(); alert('Talebiniz alındı! Satış temsilcimiz en kısa sürede sizinle iletişime geçecektir.'); this.reset();">
+                <input type="text" placeholder="Adınız Soyadınız" required>
+                <input type="tel" placeholder="Telefon Numaranız" required>
+                <select required>
+                    <option value="">İlgilendiğiniz Konu Seçin</option>
+                    <option value="konut">Satılık Daire / Proje Bilgisi</option>
+                    <option value="ticari">Ticari Alan / Ofis</option>
+                    <option value="arsa">Kat Karşılığı Arsa Teklifi</option>
+                    <option value="taahhut">Anahtar Teslim İnşaat Taahhüt</option>
+                </select>
+                <textarea rows="4" placeholder="Mesajınız veya proje detayları..."></textarea>
+                <button type="submit">Katalog ve Fiyat Listesi İste</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 X Yapı & Mimarlık İnşaat A.Ş. Tüm Hakları Saklıdır.</p>
+    </footer>
+
+    <script>
+        function filterProjects(category, btnElement) {
+            // Aktif buton stilini güncelle
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
+
+            // Kartları filtrele
+            const cards = document.querySelectorAll('.project-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+<style>.uek-back{position:fixed;left:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:1px solid rgba(226,182,92,.55);border-radius:999px;background:rgba(8,9,11,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#f3f0e8;font:600 14px/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;box-shadow:0 10px 30px -10px rgba(0,0,0,.7)}.uek-back:hover{border-color:#f7dc95;color:#f7dc95}</style><script>if(self===top)document.write('<a class="uek-back" href="../">\u2190 UEK Designer \u00b7 Taslaklar</a>')</script>
+</body>
+</html>

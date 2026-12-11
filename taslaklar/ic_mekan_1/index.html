@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MODÜLART MOBİLYA | Özel Ölçü Mutfak & İç Mekan Tasarımı</title>
+    <style>
+        :root {
+            --bg-cream: #faf8f5;
+            --bg-sand: #f2ede4;
+            --primary: #292524;
+            --accent: #b45309;
+            --accent-hover: #92400e;
+            --text: #44403c;
+            --text-muted: #78716c;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-cream);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Üst Bilgi Bandı */
+        .top-bar {
+            background-color: var(--primary);
+            color: #e7e5e4;
+            text-align: center;
+            padding: 8px 5%;
+            font-size: 0.88rem;
+            letter-spacing: 0.3px;
+        }
+
+        .top-bar strong {
+            color: #fbbf24;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--white);
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav a {
+            color: var(--primary);
+            text-decoration: none;
+            margin-left: 26px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        .btn-nav {
+            background-color: var(--accent);
+            color: var(--white) !important;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600 !important;
+        }
+
+        .btn-nav:hover {
+            background-color: var(--accent-hover);
+        }
+
+        /* Hero Bölümü */
+        .hero {
+            background: linear-gradient(rgba(28, 25, 23, 0.55), rgba(28, 25, 23, 0.7)),
+                        url('https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            padding: 0 8%;
+            color: var(--white);
+        }
+
+        .hero-box {
+            max-width: 680px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: rgba(180, 83, 9, 0.85);
+            padding: 5px 14px;
+            border-radius: 4px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 {
+            font-size: 3.1rem;
+            line-height: 1.18;
+            margin-bottom: 18px;
+        }
+
+        .hero p {
+            font-size: 1.12rem;
+            color: #f5f5f4;
+            margin-bottom: 30px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: var(--white);
+            padding: 14px 28px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--white);
+            color: var(--white);
+            padding: 14px 28px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-outline:hover {
+            background: var(--white);
+            color: var(--primary);
+        }
+
+        /* Bölüm Genel */
+        section {
+            padding: 80px 8%;
+        }
+
+        .section-head {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-head h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .section-head p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Galeri Filtreleri */
+        .gallery-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 10px 22px;
+            border: 1px solid #d6d3d1;
+            background: var(--white);
+            color: var(--primary);
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+        }
+
+        /* Tasarım Galerisi */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 28px;
+        }
+
+        .design-card {
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+            transition: 0.3s;
+        }
+
+        .design-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .design-card img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+        }
+
+        .design-info {
+            padding: 22px;
+        }
+
+        .design-cat {
+            font-size: 0.78rem;
+            color: var(--accent);
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .design-info h3 {
+            color: var(--primary);
+            margin: 6px 0 8px;
+        }
+
+        .design-info p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+        }
+
+        /* 3 Adımlı 3D Projelendirme Süreci */
+        .process-section {
+            background-color: var(--bg-sand);
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        .step-box {
+            background: var(--white);
+            padding: 32px;
+            border-radius: 10px;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+        }
+
+        .step-num {
+            width: 42px;
+            height: 42px;
+            background: var(--accent);
+            color: var(--white);
+            font-weight: 800;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        /* Malzeme & Kapak Seçenekleri */
+        .materials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 22px;
+        }
+
+        .mat-card {
+            background: var(--white);
+            padding: 24px;
+            border-radius: 10px;
+            border-left: 4px solid var(--accent);
+            box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+        }
+
+        .mat-card h4 {
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .mat-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* 3D Çizim & Teklif Formu */
+        .contact-wrap {
+            background: var(--primary);
+            color: var(--white);
+            border-radius: 14px;
+            padding: 50px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .contact-form input, .contact-form select, .contact-form textarea {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 14px;
+            border-radius: 6px;
+            border: none;
+            font-size: 0.95rem;
+        }
+
+        .contact-form button {
+            width: 100%;
+            padding: 15px;
+            background: var(--accent);
+            color: var(--white);
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        footer {
+            background: #1c1917;
+            color: #a8a29e;
+            text-align: center;
+            padding: 28px 5%;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 850px) {
+            .hero h1 { font-size: 2.2rem; }
+            .contact-wrap { grid-template-columns: 1fr; padding: 30px; }
+            nav { display: none; }
+        }
+    </style>
+<meta name="robots" content="noindex,nofollow">
+</head>
+<body>
+
+    <!-- Üst Duyuru Bandı -->
+    <div class="top-bar">
+        ✨ Ücretsiz Yerinde Ölçü ve <strong>3D Fotogerçekçi Mutfak/Mobilya Projelendirme</strong> Hizmeti!
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">MODÜL<span>ART</span></div>
+        <nav>
+            <a href="#galeri">Tasarımlarımız</a>
+            <a href="#surec">3D Çizim Süreci</a>
+            <a href="#malzeme">Kapak & Malzeme</a>
+            <a href="#randevu" class="btn-nav">Ücretsiz 3D Çizim Al</a>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <div class="hero">
+        <div class="hero-box">
+            <span class="hero-tag">ÖZEL ÖLÇÜ MUTFAK & İÇ MEKAN MOBİLYA</span>
+            <h1>Evinizin Ölçülerine Özel Fonksiyonel ve Zamansız Tasarımlar</h1>
+            <p>Modern mutfak dolapları, raylı giyinme odaları, banyo mobilyaları ve TV ünitelerini 3D çizimle onayınıza sunuyor, kendi atölyemizde üretip montajını yapıyoruz.</p>
+            <div class="hero-btns">
+                <a href="#randevu" class="btn-primary">Ücretsiz Ölçü & 3D Çizim İste</a>
+                <a href="#galeri" class="btn-outline">Projeleri İncele</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tasarım Galerisi -->
+    <section id="galeri">
+        <div class="section-head">
+            <h2>Uygulama ve Tasarım Galerimiz</h2>
+            <p>Müşterilerimizin mekanlarına özel projelendirip ürettiğimiz seçili çalışmalar.</p>
+        </div>
+
+        <div class="gallery-tabs">
+            <button class="tab-btn active" onclick="filterGallery('all', this)">Tümü</button>
+            <button class="tab-btn" onclick="filterGallery('mutfak', this)">Mutfak Dolapları</button>
+            <button class="tab-btn" onclick="filterGallery('giyinme', this)">Giyinme Odası & Dolap</button>
+            <button class="tab-btn" onclick="filterGallery('salon', this)">TV Ünitesi & Salon</button>
+        </div>
+
+        <div class="gallery-grid">
+            <div class="design-card" data-type="mutfak">
+                <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=800&q=80" alt="Ada Mutfak Tasarımı">
+                <div class="design-info">
+                    <span class="design-cat">Mutfak Dolabı</span>
+                    <h3>Mat Kaşmir & Ceviz Ada Mutfak</h3>
+                    <p>Frenli tandem çekmece sistemleri, gizli LED aydınlatma ve kuvars tezgah uygulaması.</p>
+                </div>
+            </div>
+
+            <div class="design-card" data-type="giyinme">
+                <img src="https://images.unsplash.com/photo-1558997519-83ea9252edf8?auto=format&fit=crop&w=800&q=80" alt="Giyinme Odası">
+                <div class="design-info">
+                    <span class="design-cat">Giyinme Odası</span>
+                    <h3>Füme Cam Kapaklı Giyinme Odası</h3>
+                    <p>Alüminyum çerçeveli reflekte cam kapaklar, sensörlü raf içi LED ve pantolonluk modülleri.</p>
+                </div>
+            </div>
+
+            <div class="design-card" data-type="salon">
+                <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80" alt="TV Ünitesi">
+                <div class="design-info">
+                    <span class="design-cat">TV Ünitesi & Duvar Paneli</span>
+                    <h3>Akustik Ahşap Çıtalı TV Ünitesi</h3>
+                    <p>Gizli kablo kanallı, lake alt konsollu ve doğal meşe lambri kaplamalı modern salon duvarı.</p>
+                </div>
+            </div>
+
+            <div class="design-card" data-type="mutfak">
+                <img src="https://images.unsplash.com/photo-1565538810643-b5bdb714032a?auto=format&fit=crop&w=800&q=80" alt="L Tipi Mutfak">
+                <div class="design-info">
+                    <span class="design-cat">Mutfak Dolabı</span>
+                    <h3>Antrasit & Doğal Meşe L Mutfak</h3>
+                    <p>Kiler dolabı mekanizmaları, ankastre modülleri ve çizilmez akrilik kapak teknolojisi.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3 Adımlı 3D Projelendirme Süreci -->
+    <section class="process-section" id="surec">
+        <div class="section-head">
+            <h2>Nasıl Çalışıyoruz?</h2>
+            <p>Hayalinizdeki mobilyayı sürprizsiz şekilde üretmek için izlediğimiz 3 adımlı süreç.</p>
+        </div>
+
+        <div class="steps-grid">
+            <div class="step-box">
+                <div class="step-num">1</div>
+                <h3>Yerinde Lazer Ölçü & İhtiyaç Analizi</h3>
+                <p>Evinize gelerek duvar, tesisat ve kolon ölçülerini milimetrik olarak alıyor, kullanım alışkanlıklarınızı dinliyoruz.</p>
+            </div>
+            <div class="step-box">
+                <div class="step-num">2</div>
+                <h3>3D Çizim & Renk/Malzeme Onayı</h3>
+                <p>Mekanınızın birebir 3 boyutlu görselini hazırlıyor, kapak rengi, tezgah ve aksesuar seçimini birlikte netleştiriyoruz.</p>
+            </div>
+            <div class="step-box">
+                <div class="step-num">3</div>
+                <h3>CNC Üretim & Temiz Montaj</h3>
+                <p>Kendi atölyemizde hassas kesim ve bantlama ile ürettiğimiz modülleri söz verilen tarihte adresinize kuruyoruz.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Malzeme ve Kapak Türleri -->
+    <section id="malzeme">
+        <div class="section-head">
+            <h2>Kapak ve Malzeme Seçenekleri</h2>
+            <p>Projenize uygun kapak, tezgah ve aksesuar seçeneklerini 3D çizim aşamasında birlikte netleştiriyoruz.</p>
+        </div>
+
+        <div class="materials-grid">
+            <div class="mat-card">
+                <h4>Mat Lake Kapak</h4>
+                <p>Parmak izi bırakmayan, geniş renk skalasında yüksek dayanımlı mat yüzey.</p>
+            </div>
+            <div class="mat-card">
+                <h4>Akrilik Parlak Kapak</h4>
+                <p>Derin parlaklık ve kolay temizlik; modern ve küçük mutfaklar için ideal.</p>
+            </div>
+            <div class="mat-card">
+                <h4>Ceviz & Meşe Kaplama</h4>
+                <p>Doğal damar dokusuyla sıcak ve zamansız görünüm sunan ahşap kaplama seçenekleri.</p>
+            </div>
+            <div class="mat-card">
+                <h4>Kuvars & Granit Tezgah</h4>
+                <p>Çizilmeye ve lekeye dayanıklı, uzun ömürlü ve bakımı kolay tezgah çözümleri.</p>
+            </div>
+            <div class="mat-card">
+                <h4>Frenli Menteşe & Ray</h4>
+                <p>Sessiz kapanan tandem çekmece, soft-close menteşe ve sağlam ray sistemleri.</p>
+            </div>
+            <div class="mat-card">
+                <h4>Gizli LED Aydınlatma</h4>
+                <p>Tezgah altı ve dolap içi sensörlü LED ile hem işlevsel hem şık aydınlatma.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ücretsiz Ölçü & 3D Çizim Formu -->
+    <section id="randevu">
+        <div class="contact-wrap">
+            <div>
+                <h2 style="font-size:1.9rem; margin-bottom:12px;">Ücretsiz Yerinde Ölçü & 3D Çizim</h2>
+                <p style="opacity:0.85; margin-bottom:14px;">Bilgilerinizi bırakın, ekibimiz ölçü randevusu için sizi arasın. Ölçüden sonra mekânınızın 3D çizimini ücretsiz hazırlayalım.</p>
+                <p style="opacity:0.85;">Kendi atölyemizde üretim, söz verilen tarihte temiz montaj.</p>
+            </div>
+            <form class="contact-form" onsubmit="event.preventDefault(); alert('Ölçü ve 3D çizim talebiniz alındı! Ekibimiz randevu için sizi arayacaktır.'); this.reset();">
+                <input type="text" placeholder="Adınız Soyadınız" required>
+                <input type="tel" placeholder="Telefon Numaranız" required>
+                <select>
+                    <option>Mutfak Dolabı</option>
+                    <option>Giyinme Odası & Dolap</option>
+                    <option>TV Ünitesi & Salon</option>
+                    <option>Banyo Mobilyası</option>
+                </select>
+                <textarea rows="3" placeholder="Mekân ölçüleri veya notlarınız..."></textarea>
+                <button type="submit">Ücretsiz Çizim Talep Et</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2026 MODÜLART MOBİLYA — Özel Ölçü Mutfak & İç Mekan Tasarımı
+    </footer>
+
+    <script>
+        function filterGallery(type, btn) {
+            document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+            document.querySelectorAll('.design-card').forEach(function (card) {
+                card.style.display = (type === 'all' || card.dataset.type === type) ? '' : 'none';
+            });
+        }
+    </script>
+<style>.uek-back{position:fixed;left:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:1px solid rgba(226,182,92,.55);border-radius:999px;background:rgba(8,9,11,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#f3f0e8;font:600 14px/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;box-shadow:0 10px 30px -10px rgba(0,0,0,.7)}.uek-back:hover{border-color:#f7dc95;color:#f7dc95}</style><script>if(self===top)document.write('<a class="uek-back" href="../">\u2190 UEK Designer \u00b7 Taslaklar</a>')</script>
+</body>
+</html>

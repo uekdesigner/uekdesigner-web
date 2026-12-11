@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRANSFLOW LOJİSTİK | Yurtiçi & Uluslararası Taşımacılık, Cross-Dock ve Depolama</title>
+    <style>
+        :root {
+            --navy: #0f172a;
+            --navy-light: #1e293b;
+            --primary: #ea580c;
+            --primary-hover: #c2410c;
+            --blue: #0284c7;
+            --bg-light: #f8fafc;
+            --border: #e2e8f0;
+            --text: #334155;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Üst Kurumsal Bilgi Şeridi */
+        .top-bar {
+            background-color: #090d16;
+            color: #cbd5e1;
+            padding: 8px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .top-bar strong {
+            color: #fb923c;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--navy);
+            color: var(--white);
+            padding: 16px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        nav a {
+            color: #e2e8f0;
+            text-decoration: none;
+            margin-left: 22px;
+            font-weight: 500;
+            font-size: 0.94rem;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .btn-nav {
+            background-color: var(--primary);
+            color: var(--white) !important;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-weight: 700 !important;
+        }
+
+        .btn-nav:hover {
+            background-color: var(--primary-hover);
+        }
+
+        /* Hero & Canlı Yük Takip Paneli */
+        .hero {
+            background: linear-gradient(120deg, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.82)),
+                        url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            padding: 85px 6% 110px;
+            color: var(--white);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(234, 88, 12, 0.2);
+            border: 1px solid var(--primary);
+            color: #fdba74;
+            padding: 5px 14px;
+            border-radius: 4px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 {
+            font-size: 2.9rem;
+            line-height: 1.18;
+            margin-bottom: 18px;
+        }
+
+        .hero p {
+            color: #cbd5e1;
+            font-size: 1.08rem;
+            margin-bottom: 28px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            border-top: 1px solid #334155;
+            padding-top: 22px;
+        }
+
+        .hero-stats div strong {
+            display: block;
+            font-size: 1.6rem;
+            color: var(--primary);
+        }
+
+        .hero-stats div span {
+            font-size: 0.85rem;
+            color: #94a3b8;
+        }
+
+        /* Canlı Yük / İrsaliye Takip Kartı */
+        .track-card {
+            background: var(--white);
+            color: var(--navy);
+            padding: 28px;
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.35);
+        }
+
+        .track-card h3 {
+            margin-bottom: 6px;
+            font-size: 1.25rem;
+        }
+
+        .track-card p {
+            color: #64748b;
+            font-size: 0.88rem;
+            margin-bottom: 14px;
+        }
+
+        .track-input-group {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .track-input-group input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.95rem;
+        }
+
+        .track-input-group button {
+            padding: 12px 18px;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .track-result {
+            background: #f1f5f9;
+            border-left: 4px solid var(--blue);
+            padding: 14px;
+            border-radius: 6px;
+            font-size: 0.88rem;
+            display: none;
+        }
+
+        /* Genel Bölüm Yapısı */
+        section {
+            padding: 75px 6%;
+        }
+
+        .section-head {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-head h2 {
+            font-size: 2.2rem;
+            color: var(--navy);
+            margin-bottom: 10px;
+        }
+
+        .section-head p {
+            color: #64748b;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        /* Hizmet Modülleri */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        .service-box {
+            background: var(--white);
+            padding: 28px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            transition: 0.3s;
+        }
+
+        .service-box:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+        }
+
+        .service-box h3 {
+            color: var(--navy);
+            margin: 12px 0 8px;
+        }
+
+        .service-box p {
+            font-size: 0.92rem;
+            color: #475569;
+        }
+
+        /* İnteraktif Navlun & Hacim Hesaplayıcı */
+        .calc-wrapper {
+            background: var(--navy);
+            color: var(--white);
+            border-radius: 14px;
+            padding: 45px;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-top: 18px;
+        }
+
+        .calc-grid label {
+            display: block;
+            font-size: 0.84rem;
+            color: #cbd5e1;
+            margin-bottom: 5px;
+        }
+
+        .calc-grid input, .calc-grid select {
+            width: 100%;
+            padding: 11px;
+            border-radius: 6px;
+            border: 1px solid #334155;
+            background: var(--navy-light);
+            color: var(--white);
+            font-size: 0.95rem;
+        }
+
+        .calc-summary {
+            background: var(--navy-light);
+            border: 1px solid #334155;
+            padding: 28px;
+            border-radius: 12px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #334155;
+            font-size: 0.95rem;
+        }
+
+        .summary-total {
+            margin-top: 16px;
+            padding-top: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .summary-total strong {
+            font-size: 1.75rem;
+            color: #fb923c;
+        }
+
+        /* Filo & Araç Kapasite Tablosu */
+        .table-responsive {
+            overflow-x: auto;
+            background: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.05);
+            border: 1px solid var(--border);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.94rem;
+        }
+
+        th {
+            background-color: var(--navy);
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background-color: #f8fafc;
+        }
+
+        .tag-pill {
+            background: #ffedd5;
+            color: var(--primary);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        /* Operasyon & Cross-Dock Akışı */
+        .flow-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .flow-step {
+            background: var(--white);
+            padding: 24px;
+            border-radius: 10px;
+            border-top: 4px solid var(--blue);
+            box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+        }
+
+        .flow-step span {
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: var(--blue);
+        }
+
+        .flow-step h4 {
+            margin: 6px 0 8px;
+            color: var(--navy);
+        }
+
+        /* Kurumsal Sözleşme & Teklif Formu */
+        .quote-box {
+            background: var(--white);
+            padding: 45px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 40px;
+        }
+
+        .quote-form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .quote-form input, .quote-form select, .quote-form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.94rem;
+            margin-bottom: 12px;
+        }
+
+        .quote-form button {
+            width: 100%;
+            padding: 14px;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        footer {
+            background: #090d16;
+            color: #94a3b8;
+            padding: 35px 6%;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 900px) {
+            .hero-grid, .calc-wrapper, .quote-box { grid-template-columns: 1fr; }
+            .calc-grid, .quote-form-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2.2rem; }
+            nav { display: none; }
+        }
+    </style>
+<meta name="robots" content="noindex,nofollow">
+</head>
+<body>
+
+    <div class="top-bar">
+        <span>🚛 <strong>C2 & K1 Yetki Belgeli</strong> • 7/24 Uydu Takipli Filo • Tam Kapsamlı Emtia Nakliyat Sigortası</span>
+        <span>📞 Operasyon Merkezi: <strong>0 (850) 000 00 00</strong></span>
+    </div>
+
+    <header>
+        <div class="logo">TRANS<span>FLOW</span></div>
+        <nav>
+            <a href="#hizmetler">Lojistik Çözümler</a>
+            <a href="#hesapla">Navlun Hesapla</a>
+            <a href="#filo">Filo & Kapasite</a>
+            <a href="#operasyon">Cross-Dock Süreci</a>
+            <a href="#teklif" class="btn-nav">Kurumsal Teklif Al</a>
+        </nav>
+    </header>
+
+    <!-- Hero & Canlı Yük Takip -->
+    <div class="hero">
+        <div class="hero-grid">
+            <div>
+                <span class="hero-badge">B2B TEDARİK ZİNCİRİ, PARSİYEL & KOMPLE TAŞIMACILIK</span>
+                <h1>Sanayi, Yedek Parça ve Ticari Yükleriniz İçin Kesintisiz Lojistik Ağı</h1>
+                <p>81 ilde günlük parsiyel (LTL) dağıtım, komple tır (FTL) taşımacılığı, Cross-Dock aktarma merkezleri ve barkodlu depolama çözümleriyle yüklerinizi tam zamanında teslim ediyoruz.</p>
+                <div class="hero-stats">
+                    <div><strong>140+</strong><span>Özmal Çekici & Kamyon</span></div>
+                    <div><strong>18.500 m²</strong><span>Kapalı Depo & Cross-Dock</span></div>
+                    <div><strong>%99.4</strong><span>Zamanında Teslimat Oranı</span></div>
+                </div>
+            </div>
+
+            <!-- Canlı İrsaliye / Yük Takip Modülü -->
+            <div class="track-card">
+                <h3>Anlık Yük & İrsaliye Takibi</h3>
+                <p>Sevkiyat veya irsaliye numaranızı girerek aracın güncel konumunu ve teslimat durumunu sorgulayın. (Örn: <b>TF-2026</b>)</p>
+                <div class="track-input-group">
+                    <input type="text" id="trackCode" value="TF-2026" placeholder="İrsaliye / Takip No">
+                    <button onclick="trackShipment()">Sorgula</button>
+                </div>
+                <div class="track-result" id="trackResult"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hizmetler -->
+    <section id="hizmetler">
+        <div class="section-head">
+            <h2>Entegre Lojistik ve Taşımacılık Hizmetleri</h2>
+            <p>Üretim hattından son alıcıya kadar tüm depolama, aktarma ve sevkiyat süreçlerini tek sözleşmeyle yönetin.</p>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-box">
+                <div style="font-size: 1.9rem;">🚚</div>
+                <h3>Komple (FTL) & Parsiyel (LTL)</h3>
+                <p>Tek paletten komple tır yüklerine kadar tüm sanayi bölgeleri arasında günlük planlı hat seferleri.</p>
+            </div>
+            <div class="service-box">
+                <div style="font-size: 1.9rem;">🏭</div>
+                <h3>Cross-Dock & Aktarma Yönetimi</h3>
+                <p>Farklı tedarikçilerden gelen ürünlerin bekleme yapmadan ayrıştırılıp tek araçla ana fabrikaya veya bayilere sevki.</p>
+            </div>
+            <div class="service-box">
+                <div style="font-size: 1.9rem;">📦</div>
+                <h3>Raf Sistemli & Barkodlu Depolama</h3>
+                <p>WMS depo yönetim yazılımı ile FIFO/LIFO stok takibi, paletleme, etiketleme ve sipariş hazırlama hizmetleri.</p>
+            </div>
+            <div class="service-box">
+                <div style="font-size: 1.9rem;">🌍</div>
+                <h3>Uluslararası Karayolu & Minivan</h3>
+                <p>Avrupa ve Ortadoğu hatlarında tenteli tır taşımacılığı ile acil yükler için 48-72 saat ekspres panelvan servisi.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- İnteraktif Navlun & Hacim Hesaplayıcı -->
+    <section id="hesapla" style="padding-top: 0;">
+        <div class="calc-wrapper">
+            <div>
+                <span style="color: #fb923c; font-weight: 700; font-size: 0.85rem;">HIZLI MALİYET SİMÜLATÖRÜ</span>
+                <h2 style="font-size: 2rem; margin: 6px 0 12px;">Tahmini Navlun ve Palet / Hacim Hesaplayıcı</h2>
+                <p style="color: #cbd5e1; font-size: 0.95rem;">Mesafe, palet adedi ve taşıma modelini seçerek ortalama sevkiyat maliyetini ve gerekli araç tipini anında hesaplayın.</p>
+
+                <div class="calc-grid">
+                    <div>
+                        <label>Taşıma Modeli</label>
+                        <select id="loadType" onchange="calcFreight()">
+                            <option value="parsiyel">Parsiyel (Palet Bazlı)</option>
+                            <option value="komple">Komple Araç Tahsisi</option>
+                            <option value="ekspres">Ekspres Acil Sevkiyat</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Mesafe (km)</label>
+                        <input type="number" id="distanceKm" value="450" min="20" oninput="calcFreight()">
+                    </div>
+                    <div>
+                        <label>Euro Palet Adedi (80x120 cm)</label>
+                        <input type="number" id="palletCount" value="6" min="1" max="33" oninput="calcFreight()">
+                    </div>
+                    <div>
+                        <label>Toplam Ağırlık (kg)</label>
+                        <input type="number" id="weightKg" value="2400" min="50" oninput="calcFreight()">
+                    </div>
+                </div>
+            </div>
+
+            <div class="calc-summary">
+                <h3 style="margin-bottom: 12px; color: #f8fafc;">Sevkiyat Özeti</h3>
+                <div class="summary-row">
+                    <span>Önerilen Araç Tipi:</span>
+                    <strong id="recVehicle" style="color: #38bdf8;">10 Teker Kamyon / Parsiyel</strong>
+                </div>
+                <div class="summary-row">
+                    <span>Tahmini Hacim:</span>
+                    <span id="estVolume">10.8 m³</span>
+                </div>
+                <div class="summary-row">
+                    <span>Emtia Sigorta Teminatı:</span>
+                    <span style="color: #4ade80;">Dahil (Tam Değer)</span>
+                </div>
+                <div class="summary-total">
+                    <span>Tahmini Navlun:</span>
+                    <strong id="freightCost">14.850 TL</strong>
+                </div>
+                <small style="color: #94a3b8; display: block; margin-top: 10px;">*KDV hariç ortalama tutardır. Düzenli kurumsal yüklemelerde sözleşmeli iskonto uygulanır.</small>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filo ve Araç Kapasite Tablosu -->
+    <section id="filo">
+        <div class="section-head">
+            <h2>Araç Filomuz ve Yükleme Kapasiteleri</h2>
+            <p>Yükünüzün tonajına ve hacmine en uygun özmal araç seçeneklerimiz.</p>
+        </div>
+
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Araç Tipi</th>
+                        <th>İç Ölçüler (U x G x Y)</th>
+                        <th>Euro Palet Kapasitesi</th>
+                        <th>Maks. Taşıma Tonajı</th>
+                        <th>Kullanım Alanı</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Ekspres Panelvan</strong></td>
+                        <td>4.20m x 1.75m x 1.90m</td>
+                        <td>4 - 5 Palet</td>
+                        <td>1.350 kg</td>
+                        <td><span class="tag-pill">Acil Yedek Parça & Koli</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Kamyonet (6 Teker)</strong></td>
+                        <td>6.20m x 2.45m x 2.60m</td>
+                        <td>14 Palet</td>
+                        <td>6.500 kg</td>
+                        <td><span class="tag-pill">Şehir İçi & Bölge Dağıtım</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>10 Teker Kamyon</strong></td>
+                        <td>8.40m x 2.48m x 2.75m</td>
+                        <td>20 Palet</td>
+                        <td>14.500 kg</td>
+                        <td><span class="tag-pill">Şehirlerarası Parsiyel / FTL</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Standart Tenteli Tır</strong></td>
+                        <td>13.60m x 2.48m x 2.80m</td>
+                        <td>33 Palet</td>
+                        <td>24.000 kg</td>
+                        <td><span class="tag-pill">Ağır Sanayi & Komple Yük</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Mega Tenteli Tır</strong></td>
+                        <td>13.60m x 2.48m x 3.00m</td>
+                        <td>33 Palet (100 m³)</td>
+                        <td>24.000 kg</td>
+                        <td><span class="tag-pill">Yüksek Hacimli Otomotiv Yükü</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Cross-Dock & Operasyon Süreci -->
+    <section id="operasyon" style="padding-top: 10px;">
+        <div class="section-head">
+            <h2>4 Adımda Kontrollü Operasyon Akışı</h2>
+            <p>Yükleme anından teslimat irsaliyesi onayına kadar dijital takip.</p>
+        </div>
+
+        <div class="flow-grid">
+            <div class="flow-step">
+                <span>ADIM 01</span>
+                <h4>Araç Planlama & Rampa Yükleme</h4>
+                <p>Yükleme saatinden 30 dakika önce araç rampaya yanaşır, irsaliye ve ambalaj kontrolü yapılır.</p>
+            </div>
+            <div class="flow-step">
+                <span>ADIM 02</span>
+                <h4>Barkodlama & Cross-Dock Ayrıştırma</h4>
+                <p>Parsiyel yükler aktarma merkezinde varış illerine göre barkod okutularak hat araçlarına aktarılır.</p>
+            </div>
+            <div class="flow-step">
+                <span>ADIM 03</span>
+                <h4>7/24 GPS & Rota İzleme</h4>
+                <p>Araç hızı, mola süreleri ve tahmini varış saati (ETA) operasyon merkezimizce anlık izlenir.</p>
+            </div>
+            <div class="flow-step">
+                <span>ADIM 04</span>
+                <h4>Dijital Teslimat (e-POD)</h4>
+                <p>Teslimat tamamlandığında kaşeli/imzalı irsaliye görüntüsü anında sistem üzerinden paylaşılır.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kurumsal Teklif Formu -->
+    <section id="teklif">
+        <div class="quote-box">
+            <div>
+                <h2 style="color: var(--navy); margin-bottom: 14px;">Kurumsal Navlun ve Depolama Teklifi Alın</h2>
+                <p style="color: #64748b; margin-bottom: 20px;">Tek seferlik proje taşımalarınız veya aylık düzenli fabrika/depo sevkiyatlarınız için özel fiyat listesi oluşturalım.</p>
+                <p style="margin-bottom: 10px;"><strong>📍 Ana Lojistik Üssü:</strong> Kuzey Marmara Lojistik Merkezi E-5 Yan Yol No: 84</p>
+                <p style="margin-bottom: 10px;"><strong>📞 Kurumsal Satış:</strong> 0 (850) 000 00 00</p>
+                <p style="margin-bottom: 20px;"><strong>✉️ E-Posta:</strong> operasyon@transflowlojistik.com</p>
+                <div style="background: #fff7ed; border-left: 4px solid var(--primary); padding: 14px; border-radius: 4px; font-size: 0.9rem;">
+                    <strong>Aynı Gün Fiyatlandırma:</strong> Gönderdiğiniz rota ve tonaj bilgilerine 2 saat içinde yazılı teklif iletilir.
+                </div>
+            </div>
+
+            <form class="quote-form" onsubmit="event.preventDefault(); alert('Kurumsal navlun teklif talebiniz operasyon birimimize iletildi. 2 saat içinde dönüş yapılacaktır.'); this.reset();">
+                <div class="quote-form-grid">
+                    <input type="text" placeholder="Firma Unvanı" required>
+                    <input type="text" placeholder="Yetkili Adı Soyadı" required>
+                </div>
+                <div class="quote-form-grid">
+                    <input type="tel" placeholder="Telefon Numarası" required>
+                    <input type="email" placeholder="Kurumsal E-Posta" required>
+                </div>
+                <div class="quote-form-grid">
+                    <input type="text" placeholder="Yükleme İli / İlçesi" required>
+                    <input type="text" placeholder="Teslimat İli / İlçesi" required>
+                </div>
+                <select required>
+                    <option value="">Hizmet Kapsamı Seçiniz</option>
+                    <option value="komple">Komple Tır / Kamyon Taşımacılığı</option>
+                    <option value="parsiyel">Düzenli Parsiyel Dağıtım Sözleşmesi</option>
+                    <option value="depo">Depolama & Cross-Dock Hizmeti</option>
+                    <option value="uluslararasi">Uluslararası Karayolu Nakliye</option>
+                </select>
+                <textarea rows="3" placeholder="Yük cinsi, palet adedi, toplam ağırlık ve aylık sevkiyat sıklığı..."></textarea>
+                <button type="submit">Kurumsal Fiyat Teklifi İste</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 TransFlow Lojistik, Nakliyat ve Depolama Hizmetleri A.Ş. Tüm Hakları Saklıdır.</p>
+    </footer>
+
+    <script>
+        function trackShipment() {
+            const code = document.getElementById('trackCode').value.trim().toUpperCase();
+            const resBox = document.getElementById('trackResult');
+            resBox.style.display = 'block';
+
+            if (!code) {
+                resBox.innerHTML = '⚠️ Lütfen geçerli bir irsaliye veya takip numarası girin.';
+                return;
+            }
+
+            resBox.innerHTML = `
+                <strong>Takip No: ${code}</strong><br>
+                🟢 <b>Durum:</b> Yolda (Aktarma Merkezinden Çıktı)<br>
+                📍 <b>Son Konum:</b> Sakarya / TEM Otoyolu Batı Gişeleri<br>
+                🕒 <b>Tahmini Teslimat:</b> Bugün 16:30 (Rampaya Yanaşma)
+            `;
+        }
+
+        function calcFreight() {
+            const type = document.getElementById('loadType').value;
+            const km = parseFloat(document.getElementById('distanceKm').value) || 0;
+            const pallets = parseInt(document.getElementById('palletCount').value) || 1;
+            const kg = parseFloat(document.getElementById('weightKg').value) || 0;
+
+            const volume = (pallets * 1.8).toFixed(1);
+            document.getElementById('estVolume').textContent = volume + ' m³';
+
+            let vehicle = 'Parsiyel Hat Aracı';
+            if (pallets <= 4 && kg <= 1300) vehicle = 'Ekspres Panelvan';
+            else if (pallets <= 14 && kg <= 6500) vehicle = '6 Teker Kamyonet';
+            else if (pallets <= 20 && kg <= 14500) vehicle = '10 Teker Kamyon';
+            else vehicle = '13.60m Tenteli Tır';
+
+            document.getElementById('recVehicle').textContent = vehicle;
+
+            let base = (km * 18) + (pallets * 650) + (kg * 0.45);
+            if (type === 'komple') base *= 1.35;
+            if (type === 'ekspres') base *= 1.55;
+
+            document.getElementById('freightCost').textContent = Math.round(base).toLocaleString('tr-TR') + ' TL';
+        }
+    </script>
+<style>.uek-back{position:fixed;left:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:1px solid rgba(226,182,92,.55);border-radius:999px;background:rgba(8,9,11,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#f3f0e8;font:600 14px/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;box-shadow:0 10px 30px -10px rgba(0,0,0,.7)}.uek-back:hover{border-color:#f7dc95;color:#f7dc95}</style><script>if(self===top)document.write('<a class="uek-back" href="../">\u2190 UEK Designer \u00b7 Taslaklar</a>')</script>
+</body>
+</html>
