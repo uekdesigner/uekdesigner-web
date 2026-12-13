@@ -98,7 +98,7 @@ function strokeAll(c, col, w) {
   for (const t of traces) {
     c.strokeStyle = col(t); c.lineWidth = w(t);
     c.beginPath(); t.pts.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.stroke();
-    if (t.via) { const e = t.pts[t.pts.length - 1]; c.beginPath(); c.arc(e[0], e[1], t.main ? 3.4 : 2.6, 0, 7); c.fillStyle = '#08090b'; c.fill(); c.stroke(); }
+    if (t.via) { const e = t.pts[t.pts.length - 1]; c.beginPath(); c.arc(e[0], e[1], t.main ? 3.4 : 2.6, 0, 7); c.fillStyle = '#0e1627'; c.fill(); c.stroke(); }
   }
 }
 function paint() {
