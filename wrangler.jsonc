@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "uekdesigner",
+  "main": "src/worker.js",
+  "compatibility_date": "2025-09-01",
+
+  // Site dosyaları proje klasöründen yayınlanır; sadece /api/* istekleri Worker'a girer.
+  // Yayına girmemesi gereken dosyalar .assetsignore içinde listelidir.
+  "assets": {
+    "directory": "./",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "uekdesigner-db",
+      "database_id": "05028fce-2550-4a0f-87e3-4fcf21bfacdc"
+    }
+  ]
+
+  // Dağıtımdan sonra panelde Domains listesi eksilirse şunu açıp kendi alan adlarınızı yazın:
+  // , "routes": [ { "pattern": "www.uekdesigner.com", "custom_domain": true } ]
+}

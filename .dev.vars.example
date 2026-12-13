@@ -1,0 +1,2 @@
+# Yerel test için: bu dosyayı ".dev.vars" adıyla kopyalayın (git'e eklemeyin)
+ADMIN_TOKEN=yerel-test-sifresi

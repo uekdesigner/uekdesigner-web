@@ -1,0 +1,16 @@
+{
+  "name": "uekdesigner-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:yerel": "wrangler d1 execute uekdesigner-db --local --file=schema.sql",
+    "db:canli": "wrangler d1 execute uekdesigner-db --remote --file=schema.sql",
+    "db:yildiz": "wrangler d1 execute uekdesigner-db --remote --file=migrations/001-rating.sql",
+    "test": "node --no-warnings test/worker.test.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  }
+}

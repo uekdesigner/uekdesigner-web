@@ -1,0 +1,16 @@
+wrangler.jsonc
+.assetsignore
+.dev.vars
+.dev.vars.example
+.wrangler
+.git
+.gitignore
+node_modules
+package.json
+package-lock.json
+schema.sql
+migrations
+*.zip
+KURULUM.md
+src
+test

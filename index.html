@@ -25,6 +25,7 @@
 <link rel="stylesheet" href="assets/site.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"UEK Designer","url":"https://www.uekdesigner.com/","logo":"https://www.uekdesigner.com/assets/apple-touch-icon.png","email":"info@uekdesigner.com","telephone":"+905438723926","address":{"@type":"PostalAddress","addressLocality":"Düzce","addressCountry":"TR"},"sameAs":["https://github.com/uekdesigner","https://www.instagram.com/uekdesigner/","https://www.facebook.com/uekdesigner"]}</script>
 <link rel="stylesheet" href="assets/gecis.css">
+<link rel="stylesheet" href="assets/yorumlar.css">
 <script>(function(){var d=document.documentElement,m={hizmetler:"hizmetler",uygulamalar:"uygulamalar",muhur:"uygulamalar",windesign:"uygulamalar",sistemler:"sistemler",surec:"sistemler",iletisim:"iletisim"};d.classList.add("spa");d.setAttribute("data-pg",m[decodeURIComponent(location.hash.slice(1))]||"home")})()</script>
 </head>
 <body id="top">
@@ -83,6 +84,28 @@
 </div>
 </section>
 
+
+<section class="sec pg yrm" data-pg="home" id="yorumlar" aria-labelledby="yr-h">
+<div class="wrap">
+<div class="shead">
+<h2 id="yr-h">Ziyaretçi yorumları</h2>
+<p>Sitemizi ya da çalışmalarımızı nasıl buldunuz? Birkaç cümle yazın; yorumunuz onaylandıktan sonra burada yayınlanır.</p>
+</div>
+<div class="ygrid">
+<div class="ycol"><div class="ysum" id="yr-sum" hidden></div><ul class="ylist" id="yr-list" aria-live="polite"></ul></div>
+<form class="cf yform" id="yr-form" novalidate>
+<label for="yr-ad">Adınız</label>
+<input type="text" id="yr-ad" name="ad" maxlength="60" autocomplete="name" placeholder="Ad Soyad veya takma ad">
+<fieldset class="yrate"><legend>Puanınız</legend><div class="ystars"><input type="radio" name="puan" id="yp5" value="5"><label for="yp5" title="5 yıldız"><span class="yhide">5 yıldız</span>★</label><input type="radio" name="puan" id="yp4" value="4"><label for="yp4" title="4 yıldız"><span class="yhide">4 yıldız</span>★</label><input type="radio" name="puan" id="yp3" value="3"><label for="yp3" title="3 yıldız"><span class="yhide">3 yıldız</span>★</label><input type="radio" name="puan" id="yp2" value="2"><label for="yp2" title="2 yıldız"><span class="yhide">2 yıldız</span>★</label><input type="radio" name="puan" id="yp1" value="1"><label for="yp1" title="1 yıldız"><span class="yhide">1 yıldız</span>★</label></div></fieldset>
+<label for="yr-text">Yorumunuz</label>
+<textarea id="yr-text" name="yorum" rows="4" maxlength="600" placeholder="Görüşünüzü kısaca yazın"></textarea>
+<div class="yhp" aria-hidden="true"><label>Web sitesi<input type="text" name="web" tabindex="-1" autocomplete="off"></label></div>
+<button class="btn gold" type="submit" id="yr-send">Yorumu gönder</button>
+<p class="hint" id="yr-msg" role="status">Yorumlar onaylandıktan sonra yayınlanır. Bağlantı içeren yorumlar kabul edilmez. Adınız ve yorumunuz herkese açık görünür.</p>
+</form>
+</div>
+</div>
+</section>
 
 <section class="sec pg" data-pg="hizmetler" id="hizmetler">
 <div class="wrap">
@@ -304,6 +327,8 @@
 <script src="assets/gecis.js" defer></script>
 <script src="assets/sayfalar.js" defer></script>
 <script src="assets/kampanya.js" defer></script>
+<script src="assets/yorumlar.js" defer></script>
 <script src="assets/site.js" defer></script>
+<script src="/assets/sayac.js" defer></script>
 </body>
 </html>

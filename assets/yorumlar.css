@@ -1,0 +1,31 @@
+/* Ziyaretçi yorumları bölümü: site.css değişkenlerini kullanır */
+html.spa .flagbar ~ main .sec.pg.yrm#yorumlar{padding-top:clamp(40px,6vw,72px)}
+.yrm .ygrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:start}
+.ylist{list-style:none;margin:0;padding:0;display:grid;gap:14px;max-height:560px;overflow-y:auto}
+.ylist li{padding:20px 22px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,var(--s2),var(--s1))}
+.ylist .yhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;margin-bottom:8px}
+.ylist b{color:var(--hi);font-weight:600;overflow-wrap:anywhere}
+.ylist time{color:var(--dim);font-size:13px}
+.ylist p{margin:0;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+.ylist li.yempty{color:var(--mute);border-style:dashed;background:transparent}
+.yform{padding:24px;border:1px solid var(--line);border-radius:var(--r);background:rgba(255,255,255,.02)}
+.yform .yhp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.yform .btn[disabled]{opacity:.6;cursor:wait;transform:none}
+.yform .hint[data-s=ok]{color:#8fe3a2}
+.yform .hint[data-s=err]{color:#ff9b9b}
+.yrm .ycol{min-width:0}
+.ysum{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px;color:var(--mute)}
+.ysum b{color:var(--hi);font-size:22px;font-weight:600}
+.yrating{display:inline-flex;letter-spacing:2px;font-size:15px;line-height:1}
+.yrating .yon{color:var(--gold,#e2b65c)}
+.yrating .yoff{color:var(--line)}
+.ylist .yhead .yrating{flex-basis:100%}
+.yform .yrate{border:0;margin:0 0 4px;padding:0;min-width:0}
+.yform .yrate legend{padding:0;margin-bottom:6px}
+.yform .ystars{display:inline-flex;flex-direction:row-reverse;gap:2px}
+.yform .ystars input{position:absolute;opacity:0;width:1px;height:1px}
+.yform .ystars label{display:block;margin:0;padding:0 2px;font-size:32px;line-height:1.1;font-weight:400;letter-spacing:0;text-transform:none;color:var(--dim,#7f8aa3);cursor:pointer;transition:color .15s}
+.yform .ystars label:hover,.yform .ystars label:hover ~ label,.yform .ystars input:checked ~ label{color:var(--gold,#e2b65c)}
+.yform .ystars input:focus-visible + label{outline:2px solid var(--gold,#e2b65c);outline-offset:2px;border-radius:6px}
+.yhide{position:absolute;left:-9999px}
+@media(max-width:900px){.yrm .ygrid{grid-template-columns:1fr}.ylist{max-height:none}}

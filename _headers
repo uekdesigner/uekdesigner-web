@@ -9,3 +9,7 @@
 # workers.dev adresi aramada çift kopya oluşturmasın
 https://:version.:subdomain.workers.dev/*
   X-Robots-Tag: noindex
+
+# Yönetim sayfası aramada çıkmasın
+/yonetim/*
+  X-Robots-Tag: noindex

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Yönetim · UEK Designer</title>
+<style>
+:root{--bg:#0e1627;--s1:#16213a;--s2:#1c2a47;--line:rgba(190,208,255,.2);--ink:#f3f0e8;--mute:#aeb7c8;--gold:#e2b65c;--hi:#f7dc95}
+*{box-sizing:border-box}
+body{margin:0;padding:32px 16px;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:860px;margin:0 auto;display:grid;gap:20px}
+h1{margin:0;font-size:26px}h2{margin:0 0 12px;font-size:19px}
+.box{padding:20px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,var(--s2),var(--s1))}
+input{width:100%;min-height:46px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.35);color:var(--ink);font:inherit}
+button{min-height:42px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.05);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+button.gold{background:var(--gold);border-color:var(--gold);color:#17130a}
+button.del{color:#ff9b9b}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.stats div{padding:14px;border:1px solid var(--line);border-radius:12px}
+.stats b{display:block;font-size:28px;color:var(--hi)}
+.stats span{color:var(--mute);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:6px 8px;text-align:left;border-bottom:1px solid var(--line)}
+td.n,th.n{text-align:right}
+.c{padding:14px 0;border-bottom:1px solid var(--line)}
+.c p{margin:6px 0 10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.c small{color:var(--mute)}
+#err{color:#ff9b9b;min-height:1.5em;margin:8px 0 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>Yönetim</h1>
+<form class="box" id="login">
+  <h2>Giriş</h2>
+  <div class="row"><input id="tok" type="password" autocomplete="off" placeholder="Yönetim şifresi" aria-label="Yönetim şifresi" style="flex:1;min-width:220px"><button class="gold" type="submit">Giriş yap</button></div>
+  <p id="err" role="alert"></p>
+</form>
+
+<div id="app" hidden>
+  <section class="box">
+    <h2>Ziyaretçi sayısı</h2>
+    <div class="stats">
+      <div><b id="s-today">0</b><span>Bugün görüntülenme</span></div>
+      <div><b id="s-tu">0</b><span>Bugün tekil ziyaretçi</span></div>
+      <div><b id="s-total">0</b><span>Toplam görüntülenme</span></div>
+      <div><b id="s-pend">0</b><span>Onay bekleyen yorum</span></div>
+    </div>
+  </section>
+  <section class="box" style="margin-top:20px">
+    <h2>Son 30 gün</h2>
+    <table><thead><tr><th>Gün</th><th class="n">Görüntülenme</th><th class="n">Tekil</th></tr></thead><tbody id="days"></tbody></table>
+  </section>
+  <section class="box" style="margin-top:20px">
+    <h2>En çok açılan sayfalar (30 gün)</h2>
+    <table><thead><tr><th>Sayfa</th><th class="n">Görüntülenme</th></tr></thead><tbody id="top"></tbody></table>
+  </section>
+  <section class="box" style="margin-top:20px">
+    <div class="row" style="justify-content:space-between"><h2 style="margin:0">Yorumlar</h2>
+      <div class="row"><button id="t-pending" class="gold" type="button">Bekleyenler</button><button id="t-approved" type="button">Yayında</button></div></div>
+    <div id="comments"></div>
+  </section>
+</div>
+</main>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  let token = '', tab = 'pending';
+  const api = (path, opt = {}) => fetch(path, { ...opt, headers: { ...(opt.headers || {}), authorization: 'Bearer ' + token } })
+    .then(r => r.json().then(d => { if (!r.ok) throw d; return d; }));
+  const td = (text, cls) => { const e = document.createElement('td'); e.textContent = text; if (cls) e.className = cls; return e; };
+  const fill = (tbody, rows) => tbody.replaceChildren(...rows.map(cells => { const tr = document.createElement('tr'); cells.forEach(c => tr.append(td(c[0], c[1]))); return tr; }));
+
+  async function stats() {
+    const s = await api('/api/admin/stats');
+    $('s-today').textContent = s.today.views;
+    $('s-tu').textContent = s.today.uniques;
+    $('s-total').textContent = s.total.views;
+    $('s-pend').textContent = s.pendingComments;
+    fill($('days'), s.last30.map(d => [[d.day], [d.views, 'n'], [d.uniques, 'n']]));
+    fill($('top'), s.topPages.map(p => [[p.path], [p.views, 'n']]));
+  }
+
+  async function comments() {
+    const d = await api('/api/admin/comments?status=' + tab);
+    const box = $('comments');
+    if (!d.comments.length) { const p = document.createElement('p'); p.textContent = 'Yorum yok.'; box.replaceChildren(p); return; }
+    box.replaceChildren(...d.comments.map(c => {
+      const w = document.createElement('div'); w.className = 'c';
+      const h = document.createElement('div'); const b = document.createElement('b'); b.textContent = c.name;
+      const s = document.createElement('small'); s.textContent = ' · ' + new Date(c.created_at).toLocaleString('tr-TR') + ' · ' + c.lang;
+      h.append(b, s);
+      if (c.rating) { const rt = document.createElement('small'); rt.textContent = ' · ' + '★'.repeat(c.rating) + '☆'.repeat(5 - c.rating); h.append(rt); }
+      const p = document.createElement('p'); p.textContent = c.text;
+      const r = document.createElement('div'); r.className = 'row';
+      if (c.status === 'pending') {
+        const ok = document.createElement('button'); ok.type = 'button'; ok.className = 'gold'; ok.textContent = 'Onayla';
+        ok.onclick = () => act(c.id, 'approve'); r.append(ok);
+      }
+      const del = document.createElement('button'); del.type = 'button'; del.className = 'del'; del.textContent = 'Sil';
+      del.onclick = () => { if (confirm('Bu yorum silinsin mi?')) act(c.id, 'delete'); }; r.append(del);
+      w.append(h, p, r); return w;
+    }));
+  }
+
+  const act = (id, action) => api('/api/admin/comments/' + id, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action }) })
+    .then(() => Promise.all([comments(), stats()])).catch(() => { $('err').textContent = 'İşlem yapılamadı.'; });
+
+  const pick = t => { tab = t; $('t-pending').className = t === 'pending' ? 'gold' : ''; $('t-approved').className = t === 'approved' ? 'gold' : ''; comments(); };
+  $('t-pending').onclick = () => pick('pending');
+  $('t-approved').onclick = () => pick('approved');
+
+  $('login').addEventListener('submit', async e => {
+    e.preventDefault();
+    token = $('tok').value.trim();
+    $('err').textContent = '';
+    try {
+      await stats(); await comments();
+      $('login').hidden = true; $('app').hidden = false;
+    } catch (x) {
+      $('err').textContent = x && x.error === 'not-configured' ? 'Yönetim şifresi henüz tanımlanmamış.' : 'Şifre yanlış.';
+    }
+  });
+})();
+</script>
+</body>
+</html>
