@@ -16,7 +16,9 @@
     if (!menu) return;
     menu.querySelectorAll(':scope > a:not(.btn)').forEach(a => {
       const id = a.getAttribute('href').slice(1);
-      if (pageOf(id) === pg && id !== 'top') a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+      const own = pageOf(id);
+      const on = id === 'top' ? pg === 'home' : own !== 'home' && own === pg; // Yorumlar bağlantısı ana sayfada ayrıca işaretlenmez
+      if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
     const dd = menu.querySelector('.dd-btn');
     if (dd) dd.classList.toggle('on', pg === 'uygulamalar');
@@ -41,7 +43,7 @@
     }
     const el = home ? null : document.getElementById(id);
     jump(() => {
-      if (el && !el.classList.contains('pg')) el.scrollIntoView({ block: 'start' }); // Mühür / WinDesign bölümü
+      if (el && (!el.classList.contains('pg') || (pg === 'home' && !home))) el.scrollIntoView({ block: 'start' }); // Mühür / WinDesign / Yorumlar bölümü
       else window.scrollTo(0, 0);
     });
     return true;

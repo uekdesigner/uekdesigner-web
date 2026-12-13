@@ -29,3 +29,11 @@ html.spa .flagbar ~ main .sec.pg.yrm#yorumlar{padding-top:clamp(40px,6vw,72px)}
 .yform .ystars input:focus-visible + label{outline:2px solid var(--gold,#e2b65c);outline-offset:2px;border-radius:6px}
 .yhide{position:absolute;left:-9999px}
 @media(max-width:900px){.yrm .ygrid{grid-template-columns:1fr}.ylist{max-height:none}}
+
+/* Yorumlar bağlantısı sabit menünün altında kalmasın */
+#yorumlar{scroll-margin-top:64px}
+/* Dil düğmesindeki bayrak */
+.lang-dd .lang-btn svg.flag{width:24px;height:16px}
+/* Mühür rozetindeki geri sayım */
+.a2-cd{margin-left:8px;padding-left:9px;border-left:1px solid rgba(90,169,255,.4);color:var(--hi);font-weight:650}
+@media(max-width:520px){.a2-st{white-space:normal}.a2-cd{display:inline-block}}

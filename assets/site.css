@@ -434,3 +434,5 @@ h3{font-size:21px;line-height:1.25;font-weight:650;letter-spacing:-.015em}
 .kamp-fine{margin-top:14px;font-size:14px}
 @media(max-width:340px){.kamp-tiers{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.kamp-btns .btn{flex:1 1 130px;padding:0 16px}.kamp-tier{padding:14px}}
+/* Menüye Ana Sayfa ve Yorumlar eklendi: orta genişlikteki ekranlarda sığsın */
+@media(min-width:901px) and (max-width:1180px){.menu > a,.menu .dd-btn{padding-inline:9px;font-size:14px}}
