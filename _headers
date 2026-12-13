@@ -2,6 +2,10 @@
 /assets/muhur/*
   Cache-Control: public, max-age=2592000
 
+# Şehrin Efsanesi görselleri: tarayıcıda 30 gün
+/assets/sehrin/*
+  Cache-Control: public, max-age=2592000
+
 # Yazı tipi dosyası: tarayıcıda 1 yıl
 /assets/dmsans.woff
   Cache-Control: public, max-age=31536000, immutable
