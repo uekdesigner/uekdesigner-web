@@ -502,3 +502,13 @@ h3{font-size:21px;line-height:1.25;font-weight:650;letter-spacing:-.015em}
 .se-app .a2-st{margin-left:74px}
 /* Girişte üç tanıtım kartı: geniş ekranda tek sıra */
 @media(min-width:1181px){.htext .promos{display:flex;gap:14px;width:max-content;max-width:calc(100vw - 2*max(5vw,16px))}.htext .promos .promo{flex:none}}
+
+/* Telefonda sabit hızlı iletişim düğmeleri */
+.quick{display:none}
+@media(max-width:900px){
+.quick{display:flex;gap:10px;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:40}
+.quick a{flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;font-weight:700;text-decoration:none;box-shadow:0 10px 26px -10px rgba(0,0,0,.8)}
+.quick .q-wa{background:#25d366;color:#07210f}
+.quick .q-tel{background:var(--gold,#e2b65c);color:#17130a}
+body{padding-bottom:76px}
+}

@@ -11,4 +11,52 @@
 <url><loc>https://www.uekdesigner.com/en/taslaklar/</loc><lastmod>2026-12-12</lastmod><xhtml:link rel="alternate" hreflang="tr" href="https://www.uekdesigner.com/taslaklar/"/><xhtml:link rel="alternate" hreflang="en" href="https://www.uekdesigner.com/en/taslaklar/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.uekdesigner.com/taslaklar/"/></url>
 <url><loc>https://www.uekdesigner.com/web-tasarim/</loc><lastmod>2026-12-12</lastmod><xhtml:link rel="alternate" hreflang="tr" href="https://www.uekdesigner.com/web-tasarim/"/><xhtml:link rel="alternate" hreflang="en" href="https://www.uekdesigner.com/en/web-design/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.uekdesigner.com/web-tasarim/"/></url>
 <url><loc>https://www.uekdesigner.com/en/web-design/</loc><lastmod>2026-12-12</lastmod><xhtml:link rel="alternate" hreflang="tr" href="https://www.uekdesigner.com/web-tasarim/"/><xhtml:link rel="alternate" hreflang="en" href="https://www.uekdesigner.com/en/web-design/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.uekdesigner.com/web-tasarim/"/></url>
+  <url>
+    <loc>https://www.uekdesigner.com/hizmetler/android-uygulama-gelistirme/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.uekdesigner.com/hizmetler/android-uygulama-gelistirme/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.uekdesigner.com/en/services/android-app-development/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.uekdesigner.com/hizmetler/android-uygulama-gelistirme/"/>
+  </url>
+  <url>
+    <loc>https://www.uekdesigner.com/en/services/android-app-development/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.uekdesigner.com/hizmetler/android-uygulama-gelistirme/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.uekdesigner.com/en/services/android-app-development/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.uekdesigner.com/hizmetler/android-uygulama-gelistirme/"/>
+  </url>
+  <url>
+    <loc>https://www.uekdesigner.com/hizmetler/excel-makro-raporlama/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.uekdesigner.com/hizmetler/excel-makro-raporlama/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.uekdesigner.com/en/services/excel-macros-reporting/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.uekdesigner.com/hizmetler/excel-makro-raporlama/"/>
+  </url>
+  <url>
+    <loc>https://www.uekdesigner.com/en/services/excel-macros-reporting/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.uekdesigner.com/hizmetler/excel-makro-raporlama/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.uekdesigner.com/en/services/excel-macros-reporting/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.uekdesigner.com/hizmetler/excel-makro-raporlama/"/>
+  </url>
+  <url>
+    <loc>https://www.uekdesigner.com/hizmetler/anakart-onarimi/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.uekdesigner.com/hizmetler/anakart-onarimi/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.uekdesigner.com/en/services/motherboard-repair/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.uekdesigner.com/hizmetler/anakart-onarimi/"/>
+  </url>
+  <url>
+    <loc>https://www.uekdesigner.com/en/services/motherboard-repair/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.uekdesigner.com/hizmetler/anakart-onarimi/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.uekdesigner.com/en/services/motherboard-repair/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.uekdesigner.com/hizmetler/anakart-onarimi/"/>
+  </url>
+  <url>
+    <loc>https://www.uekdesigner.com/hizmetler/3d-baski-teknik-tasarim/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.uekdesigner.com/hizmetler/3d-baski-teknik-tasarim/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.uekdesigner.com/en/services/3d-printing-technical-design/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.uekdesigner.com/hizmetler/3d-baski-teknik-tasarim/"/>
+  </url>
+  <url>
+    <loc>https://www.uekdesigner.com/en/services/3d-printing-technical-design/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.uekdesigner.com/hizmetler/3d-baski-teknik-tasarim/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.uekdesigner.com/en/services/3d-printing-technical-design/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.uekdesigner.com/hizmetler/3d-baski-teknik-tasarim/"/>
+  </url>
 </urlset>

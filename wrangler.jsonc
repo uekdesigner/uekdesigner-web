@@ -9,14 +9,15 @@
   "assets": {
     "directory": "./",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": ["/api/*"],
+    "not_found_handling": "404-page"
   },
 
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "uekdesigner-db",
-      "database_id": "05028fce-2550-4a0f-87e3-4fcf21bfacdc"
+      "database_id": "BURAYA_D1_ID_YAZILACAK"
     }
   ]
 
