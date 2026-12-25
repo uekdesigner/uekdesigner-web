@@ -1,10 +1,10 @@
-/* Üyelik çekmecesi: giriş, kayıt, şifre sıfırlama */
+/* Üyelik penceresi: giriş, kayıt, şifre sıfırlama */
 (()=>{
 const en=document.documentElement.lang==='en',L=(t,e)=>en?e:t,$=s=>box.querySelector(s);
 const KOD='AC247 AD376 AE971 AF93 AG1 AI1 AL355 AM374 AO244 AR54 AS1 AT43 AU61 AW297 AX358 AZ994 BA387 BB1 BD880 BE32 BF226 BG359 BH973 BI257 BJ229 BL590 BM1 BN673 BO591 BQ599 BR55 BS1 BT975 BW267 BY375 BZ501 CA1 CC61 CD243 CF236 CG242 CH41 CI225 CK682 CL56 CM237 CN86 CO57 CR506 CU53 CV238 CW599 CX61 CY357 CZ420 DE49 DJ253 DK45 DM1 DO1 DZ213 EC593 EE372 EG20 EH212 ER291 ES34 ET251 FI358 FJ679 FK500 FM691 FO298 FR33 GA241 GB44 GD1 GE995 GF594 GG44 GH233 GI350 GL299 GM220 GN224 GP590 GQ240 GR30 GT502 GU1 GW245 GY592 HK852 HN504 HR385 HT509 HU36 ID62 IE353 IL972 IM44 IN91 IO246 IQ964 IR98 IS354 IT39 JE44 JM1 JO962 JP81 KE254 KG996 KH855 KI686 KM269 KN1 KP850 KR82 KW965 KY1 KZ7 LA856 LB961 LC1 LI423 LK94 LR231 LS266 LT370 LU352 LV371 LY218 MA212 MC377 MD373 ME382 MF590 MG261 MH692 MK389 ML223 MM95 MN976 MO853 MP1 MQ596 MR222 MS1 MT356 MU230 MV960 MW265 MX52 MY60 MZ258 NA264 NC687 NE227 NF672 NG234 NI505 NL31 NO47 NP977 NR674 NU683 NZ64 OM968 PA507 PE51 PF689 PG675 PH63 PK92 PL48 PM508 PR1 PS970 PT351 PW680 PY595 QA974 RE262 RO40 RS381 RU7 RW250 SA966 SB677 SC248 SD249 SE46 SG65 SH290 SI386 SJ47 SK421 SL232 SM378 SN221 SO252 SR597 SS211 ST239 SV503 SX1 SY963 SZ268 TA290 TC1 TD235 TG228 TH66 TJ992 TK690 TL670 TM993 TN216 TO676 TR90 TT1 TV688 TW886 TZ255 UA380 UG256 US1 UY598 UZ998 VA39 VC1 VE58 VG1 VI1 VN84 VU678 WF681 WS685 XK383 YE967 YT262 ZA27 ZM260 ZW263'.split(' ');
 const css=`.hs-btn{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border:1px solid var(--line2);border-radius:99px;background:none;color:var(--ink);font:600 14px inherit;cursor:pointer}.hs-btn svg{width:18px;height:18px;fill:none;stroke:var(--gold);stroke-width:2}@media(max-width:700px){.hs-btn span{display:none}}
-.hs{margin:0 0 0 auto;width:min(420px,100%);height:100dvh;max-height:none;max-width:100%;padding:28px 24px;border:0;border-left:1px solid var(--gold);background:linear-gradient(165deg,var(--s2),var(--bg) 70%);color:var(--ink);overflow:auto}.hs[open]{animation:hs-in .45s cubic-bezier(.2,.8,.2,1)}.hs::backdrop{background:rgba(5,9,18,.7);backdrop-filter:blur(4px)}
-@keyframes hs-in{from{transform:translateX(100%)}}@keyframes hs-up{from{opacity:0;transform:translateY(12px)}}.hs form>*{animation:hs-up .35s both}@media(prefers-reduced-motion:reduce){.hs,.hs *{animation:none!important;transition:none!important}}
+.hs{margin:auto;width:min(440px,calc(100% - 24px));max-height:calc(100dvh - 24px);padding:26px 24px;border:1px solid var(--gold);border-radius:24px;background:linear-gradient(165deg,var(--s2),var(--bg) 70%);color:var(--ink);overflow:auto;box-shadow:0 24px 80px rgba(0,0,0,.55)}.hs[open]{animation:hs-grow .45s cubic-bezier(.2,.9,.25,1.15)}.hs::backdrop{background:rgba(5,9,18,.72);backdrop-filter:blur(4px)}
+@keyframes hs-grow{from{opacity:0;transform:scale(.25)}}@keyframes hs-shut{to{transform:scaleY(.02);filter:brightness(2.2)}}@keyframes hs-open{from{transform:scaleY(.02);filter:brightness(2.2)}}.hs.shut{animation:hs-shut .16s ease-in forwards}.hs.wake{animation:hs-open .24s ease-out}@keyframes hs-up{from{opacity:0;transform:translateY(12px)}}.hs form>*{animation:hs-up .35s both}@media(prefers-reduced-motion:reduce){.hs,.hs *{animation:none!important;transition:none!important}}
 .hs h2{font-size:28px;margin:8px 0 18px}.hs label{display:block;margin:12px 0 5px;font-size:13px;color:var(--mute)}.hs input:not([type=checkbox]),.hs select{width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--line2);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit}.hs input:focus,.hs select:focus{outline:2px solid var(--gold);outline-offset:1px}
 .hs .tel{display:flex;gap:8px}.hs .tel select{width:42%}.hs .go{width:100%;margin-top:18px;justify-content:center}.hs .x{float:right;background:none;border:0;color:var(--mute);font-size:28px;cursor:pointer}.hs .ln{display:block;margin:14px auto 0;background:none;border:0;color:var(--gold);cursor:pointer;font:inherit}
 .hs .meter{--p:0;--c:#e5484d;padding:2px;border-radius:14px;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--line2) 0);transition:--p .4s}.hs .meter input{border:0!important}@property --p{syntax:'<number>';inherits:false;initial-value:0}
@@ -26,10 +26,17 @@ const post=(p,b)=>fetch('/api/uye/'+p,{method:'POST',headers:{'content-type':'ap
 const score=p=>[p.length>=10,/\p{Lu}/u.test(p),/\p{Ll}/u.test(p),/\d/.test(p),/[^\p{L}\d]/u.test(p)];
 let reset;
 const x=`<button class="x" type="button" aria-label="${L('Kapat','Close')}">×</button>`;
+const still=matchMedia('(prefers-reduced-motion:reduce)');
 function show(v){
+  if(!box.open||still.matches)return draw(v);
+  if(box.classList.contains('shut'))return;
+  box.classList.remove('wake');box.classList.add('shut');
+  setTimeout(()=>{draw(v);box.classList.replace('shut','wake');$('input')?.focus();},170);
+}
+function draw(v){
   const [h,f,b,links]=V[v]();
   box.innerHTML=`${x}<h2>${h}</h2><form>${f}<button class="btn gold go">${b}</button><p class="msg" role="status"></p></form>${links.map(([k,t])=>`<button class="ln" type="button" data-v="${k}">${t}</button>`).join('')}`;
-  if(!box.open)box.showModal();
+  if(!box.open){box.classList.remove('shut','wake');box.showModal();}
   const form=$('form'),msg=$('.msg'),m=$('.meter');
   if(m)form.pw.oninput=()=>{const s=score(form.pw.value),n=s.filter(Boolean).length;m.style.setProperty('--p',n*20);m.style.setProperty('--c',n<3?'#e5484d':n<5?'#f5a524':'#4cc38a');$('.lv').textContent=n<3?L('Zayıf şifre','Weak'):n<5?L('Orta şifre','Medium'):L('Güçlü şifre','Strong');box.querySelectorAll('li').forEach((l,i)=>l.classList.toggle('ok',s[i]));};
   form.onsubmit=async ev=>{
@@ -48,9 +55,9 @@ function show(v){
 async function me(open){
   const r=await fetch('/api/uye/ben');if(!r.ok)return open&&show('giris');
   const u=await r.json();box.innerHTML=`${x}<h2></h2><p></p><button class="btn ghost go" type="button" data-out>${L('Çıkış yap','Sign out')}</button>`;
-  $('h2').textContent=u.name;$('p').textContent=u.email;if(!box.open)box.showModal();
+  $('h2').textContent=u.name;$('p').textContent=u.email;if(!box.open){box.classList.remove('shut','wake');box.showModal();}
 }
-box.onclick=async e=>{const t=e.target;if(t.closest('.x')||t===box&&e.offsetX<0)box.close();else if(t.dataset.v)show(t.dataset.v);else if('out' in t.dataset){await post('cikis');box.close();}};
+box.onclick=async e=>{const t=e.target;if(t.closest('.x')||t===box&&((r=>e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)(box.getBoundingClientRect())))box.close();else if(t.dataset.v)show(t.dataset.v);else if('out' in t.dataset){await post('cikis');box.close();}};
 const r=document.querySelector('.nav-r');
 r?.querySelector('.btn.gold')?.insertAdjacentHTML('beforebegin',`<button class="hs-btn" type="button" aria-label="${L('Giriş Yap','Sign in')}"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/></svg><span>${L('Giriş Yap','Sign in')}</span></button>`);
 document.addEventListener('click',e=>{if(e.target.closest('.hs-btn,a[href$="/uye/"],[data-giris]')){e.preventDefault();me(true);}});
