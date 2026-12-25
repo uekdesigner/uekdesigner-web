@@ -17,3 +17,8 @@ https://:version.:subdomain.workers.dev/*
 # Yönetim sayfası aramada çıkmasın
 /yonetim/*
   X-Robots-Tag: noindex
+
+/yonetim/*
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+  Cache-Control: no-store

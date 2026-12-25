@@ -3,6 +3,9 @@
   "name": "uekdesigner",
   "main": "src/worker.js",
   "compatibility_date": "2025-09-01",
+  // Cloudflare Access atlatılmasın diye yedek adresler kapalı
+  "workers_dev": false,
+  "preview_urls": false,
 
   // Site dosyaları proje klasöründen yayınlanır; sadece /api/* istekleri Worker'a girer.
   // Yayına girmemesi gereken dosyalar .assetsignore içinde listelidir.

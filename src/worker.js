@@ -1,6 +1,8 @@
 /* UEK Designer: ziyaretçi sayacı ve yorum API'si.
    Yalnızca /api/* istekleri buraya gelir; geri kalan her şey statik dosyadır. */
 
+import { member, adminExtra } from './uye.js';
+
 const HEAD = {
   'content-type': 'application/json; charset=utf-8',
   'cache-control': 'no-store',
@@ -171,7 +173,7 @@ async function admin(req, env, url) {
     }
     return json({ error: 'bad' }, 400);
   }
-  return json({ error: 'not-found' }, 404);
+  return (await adminExtra(req, env, url)) || json({ error: 'not-found' }, 404);
 }
 
 export default {
@@ -186,6 +188,7 @@ export default {
         if (mth === 'POST') return await postComment(req, env, url);
         return json({ error: 'method' }, 405);
       }
+      if (p.startsWith('/api/uye/')) return await member(req, env, url);
       if (p.startsWith('/api/admin/')) return await admin(req, env, url);
       return json({ error: 'not-found' }, 404);
     } catch (e) {

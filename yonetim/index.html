@@ -1,130 +1,1352 @@
-<!doctype html>
-<html lang="tr">
+<!DOCTYPE html>
+<html lang="tr" class="dark">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>Yönetim · UEK Designer</title>
-<style>
-:root{--bg:#0e1627;--s1:#16213a;--s2:#1c2a47;--line:rgba(190,208,255,.2);--ink:#f3f0e8;--mute:#aeb7c8;--gold:#e2b65c;--hi:#f7dc95}
-*{box-sizing:border-box}
-body{margin:0;padding:32px 16px;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:860px;margin:0 auto;display:grid;gap:20px}
-h1{margin:0;font-size:26px}h2{margin:0 0 12px;font-size:19px}
-.box{padding:20px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,var(--s2),var(--s1))}
-input{width:100%;min-height:46px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.35);color:var(--ink);font:inherit}
-button{min-height:42px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.05);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
-button.gold{background:var(--gold);border-color:var(--gold);color:#17130a}
-button.del{color:#ff9b9b}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.stats div{padding:14px;border:1px solid var(--line);border-radius:12px}
-.stats b{display:block;font-size:28px;color:var(--hi)}
-.stats span{color:var(--mute);font-size:14px}
-table{width:100%;border-collapse:collapse;font-size:15px}
-td,th{padding:6px 8px;text-align:left;border-bottom:1px solid var(--line)}
-td.n,th.n{text-align:right}
-.c{padding:14px 0;border-bottom:1px solid var(--line)}
-.c p{margin:6px 0 10px;white-space:pre-wrap;overflow-wrap:anywhere}
-.c small{color:var(--mute)}
-#err{color:#ff9b9b;min-height:1.5em;margin:8px 0 0}
-[hidden]{display:none!important}
-</style>
+<meta name="robots" content="noindex,nofollow">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevAdmin Pro - Hepsi Bir Arada Yönetim & Geliştirici Paneli</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <!-- Lucide Icons -->
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        },
+                        surface: {
+                            light: '#ffffff',
+                            dark: '#0f172a',
+                            cardDark: '#1e293b',
+                            borderDark: '#334155'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Özel Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.3);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(148, 163, 184, 0.5);
+        }
+        /* WhatsApp Mockup Arkaplan Deseni */
+        .wa-bg {
+            background-color: #0b141a;
+            background-image: radial-gradient(#1f2c34 1px, transparent 1px);
+            background-size: 16px 16px;
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Mobil Sidebar Overlay */
+        #sidebar-overlay {
+            transition: opacity 0.3s ease;
+        }
+    </style>
 </head>
-<body>
-<main>
-<h1>Yönetim</h1>
-<form class="box" id="login">
-  <h2>Giriş</h2>
-  <div class="row"><input id="tok" type="password" autocomplete="off" placeholder="Yönetim şifresi" aria-label="Yönetim şifresi" style="flex:1;min-width:220px"><button class="gold" type="submit">Giriş yap</button></div>
-  <p id="err" role="alert"></p>
-</form>
+<body class="bg-slate-50 text-slate-900 dark:bg-surface-dark dark:text-slate-100 font-sans antialiased selection:bg-brand-500 selection:text-white transition-colors duration-200 overflow-x-hidden">
 
-<div id="app" hidden>
-  <section class="box">
-    <h2>Ziyaretçi sayısı</h2>
-    <div class="stats">
-      <div><b id="s-today">0</b><span>Bugün görüntülenme</span></div>
-      <div><b id="s-tu">0</b><span>Bugün tekil ziyaretçi</span></div>
-      <div><b id="s-total">0</b><span>Toplam görüntülenme</span></div>
-      <div><b id="s-pend">0</b><span>Onay bekleyen yorum</span></div>
+    <!-- Toast Bildirim Konteyneri -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- Mobil Menü Karartma Katmanı -->
+    <div id="sidebar-overlay" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-30 hidden lg:hidden" onclick="toggleMobileSidebar()"></div>
+
+    <div class="flex h-screen overflow-hidden">
+        
+        <!-- SOL SIDEBAR NAVİGASYON -->
+        <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-64 bg-white dark:bg-[#0b1120] border-r border-slate-200 dark:border-slate-800/80 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out">
+            <!-- Logo Alanı -->
+            <div class="h-16 flex items-center justify-between px-5 border-b border-slate-200 dark:border-slate-800/80">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-violet-600 flex items-center justify-center text-white shadow-lg shadow-brand-500/30">
+                        <i data-lucide="layers" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <span class="font-bold text-base tracking-tight text-slate-900 dark:text-white">DevAdmin</span>
+                        <span class="ml-1 text-[10px] font-semibold px-1.5 py-0.5 rounded bg-brand-500/10 text-brand-600 dark:text-brand-400">PRO</span>
+                    </div>
+                </div>
+                <button class="lg:hidden p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800" onclick="toggleMobileSidebar()">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Navigasyon Menüsü -->
+            <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-1">
+                <div class="px-3 mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">Yönetim Merkezi</div>
+                
+                <button data-page="dashboard" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-150 bg-brand-50 text-brand-600 dark:bg-brand-500/10 dark:text-brand-400">
+                    <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+                    <span>Genel Bakış</span>
+                </button>
+
+                <button data-page="members" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 hover:text-slate-900 dark:hover:text-slate-100 transition-all duration-150">
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="users" class="w-4 h-4"></i>
+                        <span>Üye Yönetimi</span>
+                    </div>
+                    <span id="sidebar-member-count" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">6</span>
+                </button>
+
+                <button data-page="comments" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 hover:text-slate-900 dark:hover:text-slate-100 transition-all duration-150">
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="message-square" class="w-4 h-4"></i>
+                        <span>Yorum Yönetimi</span>
+                    </div>
+                    <span id="sidebar-pending-comments" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-400">2</span>
+                </button>
+
+                <button data-page="communication" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 hover:text-slate-900 dark:hover:text-slate-100 transition-all duration-150">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                    <span>Toplu İletişim</span>
+                </button>
+
+                <div class="px-3 pt-5 mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">Geliştirici & Bulut</div>
+
+                <button data-page="hub" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 hover:text-slate-900 dark:hover:text-slate-100 transition-all duration-150">
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="globe" class="w-4 h-4"></i>
+                        <span>Dev & Cloud Hub</span>
+                    </div>
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                </button>
+
+                <button data-page="notes" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 hover:text-slate-900 dark:hover:text-slate-100 transition-all duration-150">
+                    <i data-lucide="check-square" class="w-4 h-4"></i>
+                    <span>Görevler & Notlar</span>
+                </button>
+
+                <button data-page="settings" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 hover:text-slate-900 dark:hover:text-slate-100 transition-all duration-150">
+                    <i data-lucide="settings" class="w-4 h-4"></i>
+                    <span>Sistem & API Ayarları</span>
+                </button>
+            </nav>
+
+            <!-- Alt Sistem Durumu Kartı -->
+            <div class="p-3 border-t border-slate-200 dark:border-slate-800/80">
+                <div class="rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 p-3">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="text-xs font-medium text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Tüm Servisler Aktif
+                        </span>
+                        <span class="text-[10px] text-slate-400">99.98%</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">SMTP, WhatsApp API ve Cloudflare senkronize.</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ANA İÇERİK ALANI -->
+        <div class="flex-1 flex flex-col min-w-0 overflow-hidden">
+            
+            <!-- ÜST HEADER BAR -->
+            <header class="h-16 bg-white/80 dark:bg-[#0f172a]/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800/80 flex items-center justify-between px-4 sm:px-6 z-20 shrink-0">
+                <div class="flex items-center gap-3">
+                    <button class="lg:hidden p-2 -ml-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800" onclick="toggleMobileSidebar()">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                    <div>
+                        <h1 id="page-title" class="text-base sm:text-lg font-semibold text-slate-900 dark:text-white tracking-tight">Genel Bakış</h1>
+                        <p id="page-subtitle" class="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">Sistem özeti, son aktiviteler ve hızlı metrikler</p>
+                    </div>
+                </div>
+
+                <!-- Sağ Aksiyonlar -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Koyu/Açık Mod Anahtarı -->
+                    <button id="theme-toggle" onclick="toggleTheme()" class="p-2 rounded-xl text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" title="Tema Değiştir">
+                        <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+                        <i data-lucide="moon" class="w-5 h-5 block dark:hidden"></i>
+                    </button>
+
+                    <!-- Bildirimler -->
+                    <div class="relative">
+                        <button onclick="showToast('2 onay bekleyen yeni yorum ve 1 GitHub PR bildiriminiz var.', 'info')" class="p-2 rounded-xl text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors relative">
+                            <i data-lucide="bell" class="w-5 h-5"></i>
+                            <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-rose-500 ring-2 ring-white dark:ring-surface-dark"></span>
+                        </button>
+                    </div>
+
+                    <div class="h-6 w-px bg-slate-200 dark:bg-slate-700 mx-1"></div>
+
+                    <!-- Yönetici Profili -->
+                    <div class="flex items-center gap-2.5 cursor-pointer group">
+                        <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center text-white font-semibold text-xs shadow-sm">
+                            AY
+                        </div>
+                        <div class="hidden md:block text-left">
+                            <div class="text-xs font-semibold text-slate-900 dark:text-white group-hover:text-brand-500 transition-colors">Ahmet Yılmaz</div>
+                            <div class="text-[11px] text-slate-500 dark:text-slate-400">Baş Geliştirici</div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- DİNAMİK SAYFA KONTEYNERİ -->
+            <main class="flex-1 overflow-y-auto p-4 sm:p-6">
+                
+                <!-- 1. SAYFA: GENEL BAKIŞ (DASHBOARD) -->
+                <section id="page-dashboard" class="page-section space-y-6 fade-in">
+                    <!-- Özet Kartları -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+                        <div class="bg-white dark:bg-surface-cardDark border border-slate-200 dark:border-surface-borderDark rounded-2xl p-5 shadow-sm hover:shadow-md transition-shadow">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Toplam Üye Sayısı</span>
+                                <div class="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                                    <i data-lucide="users" class="w-4 h-4"></i>
+                                </div>
+                            </div>
+                            <div class="mt-3 flex items-baseline gap-2">
+                                <span id="stat-total-members" class="text-2xl font-bold text-slate-900 dark:text-white">12,486</span>
+                                <span class="text-xs font-medium text-emerald-600 dark:text-emerald-400 flex items-center">
+                                    <i data-lucide="trending-up" class="w-3 h-3 mr-0.5"></i> 
+                                </span>
+                            </div>
+                            <p class="mt-1 text-[11px] text-slate-500 dark:text-slate-400">Kayıtlı üye</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-surface-cardDark border border-slate-200 dark:border-surface-borderDark rounded-2xl p-5 shadow-sm hover:shadow-md transition-shadow">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Onay Bekleyen Yorumlar</span>
+                                <div class="w-9 h-9 rounded-xl bg-amber-50 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                                    <i data-lucide="message-square-dashed" class="w-4 h-4"></i>
+                                </div>
+                            </div>
+                            <div class="mt-3 flex items-baseline gap-2">
+                                <span id="stat-pending-comments" class="text-2xl font-bold text-slate-900 dark:text-white">2</span>
+                                <span class="text-xs font-medium text-amber-600 dark:text-amber-400">İnceleme Bekliyor</span>
+                            </div>
+                            <p class="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
+                                <button onclick="navigateTo('comments')" class="text-brand-600 dark:text-brand-400 hover:underline font-medium">Yorumlara git →</button>
+                            </p>
+                        </div>
+
+                        <div class="bg-white dark:bg-surface-cardDark border border-slate-200 dark:border-surface-borderDark rounded-2xl p-5 shadow-sm hover:shadow-md transition-shadow">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Bugünkü Ziyaretçi</span>
+                                <div class="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                                    <i data-lucide="send" class="w-4 h-4"></i>
+                                </div>
+                            </div>
+                            <div class="mt-3 flex items-baseline gap-2">
+                                <span id="stat-total-sent" class="text-2xl font-bold text-slate-900 dark:text-white">4,820</span>
+                                <span class="text-xs font-medium text-emerald-600 dark:text-emerald-400"></span>
+                            </div>
+                            <p class="mt-1 text-[11px] text-slate-500 dark:text-slate-400">Bugünkü tekil ziyaretçi</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-surface-cardDark border border-slate-200 dark:border-surface-borderDark rounded-2xl p-5 shadow-sm hover:shadow-md transition-shadow">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Aktif Site / Panel</span>
+                                <div class="w-9 h-9 rounded-xl bg-purple-50 dark:bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center">
+                                    <i data-lucide="globe" class="w-4 h-4"></i>
+                                </div>
+                            </div>
+                            <div class="mt-3 flex items-baseline gap-2">
+                                <span id="stat-active-sites" class="text-2xl font-bold text-slate-900 dark:text-white">7</span>
+                                <span class="text-xs font-medium text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Çevrimiçi
+                                </span>
+                            </div>
+                            <p class="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
+                                <button onclick="navigateTo('hub')" class="text-brand-600 dark:text-brand-400 hover:underline font-medium">Dev & Cloud Hub'a git →</button>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Grafik ve Hızlı Aksiyonlar -->
+                    <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+                        <!-- Trafik & Üye Artış Grafiği -->
+                        <div class="xl:col-span-2 bg-white dark:bg-surface-cardDark border border-slate-200 dark:border-surface-borderDark rounded-2xl p-5 shadow-sm">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                                <div>
+                                    <h2 class="text-sm font-semibold text-slate-900 dark:text-white">Ziyaretçi Grafiği</h2>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Son 30 gün</p>
+                                </div>
+                                <div class="flex items-center gap-2 text-xs">
+                                    <span class="flex items-center gap-1.5 text-slate-600 dark:text-slate-300"><span class="w-2.5 h-2.5 rounded-full bg-brand-500"></span> Yeni Üyeler</span>
+                                    <span class="flex items-center gap-1.5 text-slate-600 dark:text-slate-300 ml-2"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> WhatsApp / Mail</span>
+                                </div>
+                            </div>
+                            <div class="relative h-64 w-full">
+                                <canvas id="growthChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Hızlı Erişim ve Son Aktiviteler -->
+                        <div class="bg-white dark:bg-surface-cardDark border border-slate-200 dark:border-surface-borderDark rounded-2xl p-5 shadow-sm flex flex-col">
+                            <h2 class="text-sm font-semibold text-slate-900 dark:text-white mb-3">Hızlı Aksiyonlar</h2>
+                            <div class="grid grid-cols-2 gap-2.5 mb-5">
+                                <button onclick="navigateTo('communication')" class="flex flex-col items-center justify-center gap-1.5 p-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-brand-500 dark:hover:border-brand-500 bg-slate-50 dark:bg-slate-800/50 transition-all text-xs font-medium">
+                                    <i data-lucide="send" class="w-4 h-4 text-brand-500"></i>
+                                    <span>Toplu Mesaj</span>
+                                </button>
+                                <button onclick="openModal('addMemberModal')" class="flex flex-col items-center justify-center gap-1.5 p-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-emerald-500 dark:hover:border-emerald-500 bg-slate-50 dark:bg-slate-800/50 transition-all text-xs font-medium">
+                                    <i data-lucide="user-plus" class="w-4 h-4 text-emerald-500"></i>
+                                    <span>Üye Ekle</span>
+                                </button>
+                                <button onclick="openModal('addHubModal')" class="flex flex-col items-center justify-center gap-1.5 p-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-purple-500 dark:hover:border-purple-500 bg-slate-50 dark:bg-slate-800/50 transition-all text-xs font-medium">
+                                    <i data-lucide="plus-circle" class="w-4 h-4 text-purple-500"></i>
+                                    <span>Site/Panel Ekle</span>
+                                </button>
+                                <button onclick="navigateTo('comments')" class="flex flex-col items-center justify-center gap-1.5 p-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-amber-500 dark:hover:border-amber-500 bg-slate-50 dark:bg-slate-800/50 transition-all text-xs font-medium">
+                                    <i data-lucide="check-circle" class="w-4 h-4 text-amber-500"></i>
+                                    <span>Yorum Onayla</span>
+                                </button>
+                            </div>
+
+                            <h2 class="text-sm font-semibold text-slate-900 dark:text-white mb-3">Son Aktiviteler</h2>
+                            <div class="space-y-3 flex-1 overflow-y-auto text-xs">
+                                <div class="flex items-start gap-2.5">
+                                    <span class="w-2 h-2 mt-1.5 rounded-full bg-emerald-500 shrink-0"></span>
+                                    <div>
+                                        <p class="text-slate-700 dark:text-slate-200 font-medium">GitHub deposuna yeni commit atıldı</p>
+                                        <span class="text-slate-400">12 dakika önce • web-api-v2</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-2.5">
+                                    <span class="w-2 h-2 mt-1.5 rounded-full bg-amber-500 shrink-0"></span>
+                                    <div>
+                                        <p class="text-slate-700 dark:text-slate-200 font-medium">Yeni bir kullanıcı yorumu onay bekliyor</p>
+                                        <span class="text-slate-400">45 dakika önce • Mehmet Kaya</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-2.5">
+                                    <span class="w-2 h-2 mt-1.5 rounded-full bg-brand-500 shrink-0"></span>
+                                    <div>
+                                        <p class="text-slate-700 dark:text-slate-200 font-medium">Toplu WhatsApp duyurusu gönderildi (340 kişi)</p>
+                                        <span class="text-slate-400">3 saat önce • Kampanya #42</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-2.5">
+                                    <span class="w-2 h-2 mt-1.5 rounded-full bg-orange-500 shrink-0"></span>
+                                    <div>
+                                        <p class="text-slate-700 dark:text-slate-200 font-medium">Cloudflare SSL sertifikası yenilendi</p>
+                                        <span class="text-slate-400">Dün • Tüm alan adları</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. SAYFA: ÜYE YÖNETİMİ (MEMBERS) -->
+                <section id="page-members" class="page-section hidden space-y-5 fade-in">
+                    <!-- Araç Çubuğu -->
+                    <div class="bg-white dark:bg-surface-cardDark border border-slate-200 dark:border-surface-borderDark rounded-2xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 flex-1">
+                            <div class="relative flex-1 max-w-sm">
+                                <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                                <input id="member-search" type="text" placeholder="Üye adı, e-posta veya telefon ara..." oninput="renderMembers()" class="w-full pl-9 pr-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                            </div>
+                            <select id="member-filter" onchange="renderMembers()" class="px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                                <option value="Tümü">Tüm Durumlar</option>
+                                <option value="Aktif">Aktif</option>
+                                <option value="Beklemede">Beklemede</option>
+                                <option value="Engelli">Engelli</option>
+                            </select>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button id="bulk-action-btn" onclick="sendBulkToSelected()" class="hidden items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition-colors">
+                                <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                                Seçilenlere Mesaj/Mail (<span id="selected-count">0</span>)
+                            </button>
+                            <button onclick="openModal('addMemberModal')" class="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-brand-600 hover:bg-brand-700 text-white shadow-sm transition-colors">
+                                <i data-lucide="user-plus" class="w-4 h-4"></i> Yeni Üye Ekle
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Üye Tablosu -->
+                    <div class="bg-white dark:bg-surface-cardDark border border-slate-200 dark:border-surface-borderDark rounded-2xl overflow-hidden shadow-sm">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-slate-50 dark:bg-slate-900/60 border-b border-slate-200 dark:border-slate-700/80 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                                        <th class="py-3.5 px-4 w-10">
+                                            <input type="checkbox" id="select-all-members" onchange="toggleSelectAllMembers(this)" class="rounded border-slate-300 dark:border-slate-600 text-brand-600 focus:ring-brand-500">
+                                        </th>
+                                        <th class="py-3.5 px-4">Üye Bilgisi</th>
+                                        <th class="py-3.5 px-4">İletişim</th>
+                                        <th class="py-3.5 px-4">Rol</th>
+                                        <th class="py-3.5 px-4">Kayıt Tarihi</th>
+                                        <th class="py-3.5 px-4">Durum</th>
+                                        <th class="py-3.5 px-4 text-right">İşlemler</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="members-table-body" class="divide-y divide-slate-200 dark:divide-slate-700/60 text-sm">
+                                    <!-- JS ile doldurulacak -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. SAYFA: YORUM YÖNETİMİ (COMMENTS) -->
+                <section id="page-comments" class="page-section hidden space-y-5 fade-in">
+                    <!-- Filtre Sekmeleri -->
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div class="inline-flex bg-white dark:bg-surface-cardDark p-1 rounded-xl border border-slate-200 dark:border-surface-borderDark">
+                            <button onclick="filterComments('Tümü', this)" class="comment-tab px-4 py-1.5 rounded-lg text-xs font-semibold bg-brand-600 text-white transition-colors">Tümü</button>
+                            <button onclick="filterComments('Beklemede', this)" class="comment-tab px-4 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Onay Bekleyenler</button>
+                            <button onclick="filterComments('Onaylandı', this)" class="comment-tab px-4 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Onaylananlar</button>
+                            <button onclick="filterComments('Reddedildi', this)" class="comment-tab px-4 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Reddedilenler</button>
+                        </div>
+                    </div>
+
+                    <!-- Yorum Listesi -->
+                    <div id="comments-list" class="grid grid-cols-1 gap-4">
+                        <!-- JS ile doldurulacak -->
+                    </div>
+                </section>
+
+                <!-- 4. SAYFA: TOPLU İLETİŞİM MERKEZİ (BULK MAIL & WHATSAPP) -->
+                <section id="page-communication" class="page-section hidden space-y-6 fade-in">
+                    <!-- Kanal Seçim Sekmeleri -->
+                    <div class="flex flex-wrap items-center gap-3">
+                        <button id="tab-wa" onclick="switchCommTab('whatsapp')" class="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-emerald-600 text-white shadow-sm transition-all">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i> Toplu WhatsApp Mesajı
+                        </button>
+                        <button id="tab-mail" onclick="switchCommTab('email')" class="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium bg-white dark:bg-surface-cardDark border border-slate-200 dark:border-surface-borderDark text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">
+                            <i data-lucide="mail" class="w-4 h-4"></i> Toplu E-Posta Gönder
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+                        <!-- Sol Form Alanı -->
+                        <div class="xl:col-span-7 bg-white dark:bg-surface-cardDark border border-slate-200 dark:border-surface-borderDark rounded-2xl p-5 sm:p-6 space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Alıcı Grubu</label>
+                                    <select id="comm-recipients" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                                        <option value="Tüm Üyeler (6)">Tüm Üyeler (6)</option>
+                                        <option value="Aktif Üyeler (4)">Sadece Aktif Üyeler (4)</option>
+                                        <option value="Onay Bekleyenler (1)">Onay Bekleyenler (1)</option>
+                                        <option value="Özel Seçim">Üye Tablosundan Seçilenler</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Hazır Şablonlar</label>
+                                    <select id="comm-template" onchange="applyTemplate()" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                                        <option value="">-- Şablon Seç --</option>
+                                        <option value="welcome">🎉 Hoş Geldiniz Mesajı</option>
+                                        <option value="update">🚀 Yeni Özellik Duyurusu</option>
+                                        <option value="maintenance">🛠️ Planlı Bakım Çalışması</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- E-posta Konu Alanı (Sadece mail seçiliyken görünür) -->
+                            <div id="email-subject-group" class="hidden">
+                                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">E-Posta Konusu</label>
+                                <input id="comm-subject" type="text" placeholder="Örn: Platformumuzdaki yeni güncellemeler hakkında" oninput="updatePreview()" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                            </div>
+
+                            <div>
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300">Mesaj İçeriği</label>
+                                    <span class="text-[11px] text-slate-400">Değişken: {ad_soyad}</span>
+                                </div>
+                                <textarea id="comm-message" rows="6" oninput="updatePreview()" placeholder="Merhaba {ad_soyad}, sizlere harika bir haberimiz var..." class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500 resize-none"></textarea>
+                            </div>
+
+                            <div class="pt-2 flex items-center justify-between">
+                                <span class="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                                    <i data-lucide="shield-check" class="w-4 h-4 text-emerald-500"></i> API bağlantısı doğrulandı
+                                </span>
+                                <button onclick="sendBulkMessage()" id="send-comm-btn" class="flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg shadow-emerald-600/20 transition-all">
+                                    <i data-lucide="send" class="w-4 h-4"></i> Şimdi Gönder
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Sağ Canlı Önizleme Alanı -->
+                        <div class="xl:col-span-5 flex flex-col items-center">
+                            <!-- WhatsApp Telefon Mockup -->
+                            <div id="preview-whatsapp" class="w-full max-w-[320px] rounded-[2.5rem] border-[8px] border-slate-800 dark:border-slate-950 bg-slate-900 shadow-2xl overflow-hidden">
+                                <!-- Telefon Üst Çentik ve Header -->
+                                <div class="bg-[#1f2c34] px-4 py-3 flex items-center gap-3 text-white">
+                                    <i data-lucide="arrow-left" class="w-4 h-4 text-slate-300"></i>
+                                    <div class="w-8 h-8 rounded-full bg-brand-500 flex items-center justify-center font-bold text-xs">DA</div>
+                                    <div class="flex-1 min-w-0">
+                                        <div class="text-xs font-semibold truncate">DevAdmin Duyuru</div>
+                                        <div class="text-[10px] text-emerald-400">resmi işletme hesabı</div>
+                                    </div>
+                                    <i data-lucide="more-vertical" class="w-4 h-4 text-slate-300"></i>
+                                </div>
+                                <!-- Mesaj Alanı -->
+                                <div class="wa-bg h-72 p-4 flex flex-col justify-end overflow-y-auto">
+                                    <div class="bg-[#005c4b] text-slate-100 rounded-xl rounded-tr-none p-3 text-xs leading-relaxed shadow max-w-[92%] self-end">
+                                        <p id="wa-preview-text" class="whitespace-pre-wrap">Merhaba Ahmet Yılmaz, sizlere harika bir haberimiz var! ✨</p>
+                                        <div class="text-[9px] text-emerald-200/70 text-right mt-1 flex items-center justify-end gap-1">
+                                            11:14 <i data-lucide="check-check" class="w-3 h-3 text-sky-400"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Telefon Alt Yazma Çubuğu -->
+                                <div class="bg-[#1f2c34] p-2.5 flex items-center gap-2">
+                                    <div class="flex-1 bg-[#2a3942] rounded-full px-3 py-1.5 text-[11px] text-slate-400">Mesaj yazın...</div>
+                                    <div class="w-7 h-7 rounded-full bg-emerald-500 flex items-center justify-center text-white">
+                                        <i data-lucide="mic" class="w-3.5 h-3.5"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- E-Posta Önizleme Kartı -->
+                            <div id="preview-email" class="hidden w-full bg-white dark:bg-surface-cardDark border border-slate-200 dark:border-surface-borderDark rounded-2xl shadow-lg overflow-hidden">
+                                <div class="bg-slate-100 dark:bg-slate-900 px-4 py-3 border-b border-slate-200 dark:border-slate-700">
+                                    <div class="flex items-center gap-1.5 mb-2">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                                        <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                                    </div>
+                                    <div class="text-xs font-semibold text-slate-800 dark:text-slate-100" id="email-preview-subject">Konu: Platform Güncellemesi</div>
+                                    <div class="text-[11px] text-slate-500">Kimden: bildirim@devadmin.com</div>
+                                </div>
+                                <div class="p-5 text-sm text-slate-700 dark:text-slate-300 space-y-3 min-h-[240px]">
+                                    <p id="email-preview-body" class="whitespace-pre-wrap leading-relaxed">Merhaba Ahmet Yılmaz, sizlere harika bir haberimiz var!</p>
+                                    <hr class="border-slate-200 dark:border-slate-700 my-4">
+                                    <p class="text-[11px] text-slate-400">Bu e-posta DevAdmin Pro toplu iletişim paneli üzerinden gönderilmiştir.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gönderim Geçmişi Tablosu -->
+                    <div class="bg-white dark:bg-surface-cardDark border border-slate-200 dark:border-surface-borderDark rounded-2xl overflow-hidden shadow-sm">
+                        <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-700/80">
+                            <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Son Gönderim Geçmişi</h3>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-xs">
+                                <thead class="bg-slate-50 dark:bg-slate-900/60 text-slate-500 dark:text-slate-400 uppercase font-semibold">
+                                    <tr>
+                                        <th class="py-3 px-5">Tarih</th>
+                                        <th class="py-3 px-5">Kanal</th>
+                                        <th class="py-3 px-5">Alıcı Grubu</th>
+                                        <th class="py-3 px-5">Başarı Oranı</th>
+                                        <th class="py-3 px-5">Durum</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="comm-history-body" class="divide-y divide-slate-200 dark:divide-slate-700/60">
+                                    <!-- JS ile doldurulacak -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. SAYFA: DEV & CLOUD HUB (ÖZEL BAĞLANTI MERKEZİ) -->
+                <section id="page-hub" class="page-section hidden space-y-6 fade-in">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-gradient-to-r from-brand-600 to-violet-600 rounded-2xl p-6 text-white shadow-lg shadow-brand-500/20">
+                        <div>
+                            <h2 class="text-lg font-bold">Dev & Cloud Komuta Merkezi</h2>
+                            <p class="text-xs sm:text-sm text-indigo-100 mt-1">GitHub, Google Play Console, Search Console, Cloudflare ve kendi sitelerinize tek tıkla erişin.</p>
+                        </div>
+                        <button onclick="openModal('addHubModal')" class="shrink-0 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white text-brand-700 hover:bg-indigo-50 text-xs sm:text-sm font-semibold shadow-sm transition-all">
+                            <i data-lucide="plus" class="w-4 h-4"></i> Yeni Bağlantı / Site Ekle
+                        </button>
+                    </div>
+
+                    <!-- Bağlantı Kartları Grid -->
+                    <div id="hub-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+                        <!-- JS ile doldurulacak -->
+                    </div>
+                </section>
+
+                <!-- 6. SAYFA: GÖREVLER & NOTLAR -->
+                <section id="page-notes" class="page-section hidden space-y-5 fade-in">
+                    <div class="max-w-3xl bg-white dark:bg-surface-cardDark border border-slate-200 dark:border-surface-borderDark rounded-2xl p-5 shadow-sm">
+                        <h2 class="text-sm font-semibold text-slate-900 dark:text-white mb-3">Yönetici Notları & Yapılacaklar</h2>
+                        <div class="flex gap-2 mb-5">
+                            <input id="new-note-input" type="text" placeholder="Yeni görev veya geliştirici notu ekle..." onkeypress="if(event.key==='Enter') addNote()" class="flex-1 px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                            <button onclick="addNote()" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold transition-colors">Ekle</button>
+                        </div>
+                        <div id="notes-list" class="space-y-2.5">
+                            <!-- JS ile doldurulacak -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 7. SAYFA: SİSTEM & API AYARLARI -->
+                <section id="page-settings" class="page-section hidden space-y-6 fade-in">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <!-- SMTP Ayarları -->
+                        <div class="bg-white dark:bg-surface-cardDark border border-slate-200 dark:border-surface-borderDark rounded-2xl p-5 space-y-4">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                                        <i data-lucide="mail" class="w-4 h-4"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-sm font-semibold text-slate-900 dark:text-white">SMTP E-Posta Sunucusu</h3>
+                                        <p class="text-[11px] text-slate-500">Toplu e-posta gönderimi için</p>
+                                    </div>
+                                </div>
+                                <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-400">Bağlı</span>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                                <div>
+                                    <label class="block text-slate-500 mb-1">SMTP Host</label>
+                                    <input type="text" value="smtp.resend.com" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900">
+                                </div>
+                                <div>
+                                    <label class="block text-slate-500 mb-1">Port</label>
+                                    <input type="text" value="587 (TLS)" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900">
+                                </div>
+                            </div>
+                            <button onclick="showToast('SMTP ayarları başarıyla test edildi!', 'success')" class="px-4 py-2 rounded-xl bg-slate-900 dark:bg-slate-700 text-white text-xs font-semibold hover:opacity-90 transition-opacity">Bağlantıyı Test Et</button>
+                        </div>
+
+                        <!-- WhatsApp API Ayarları -->
+                        <div class="bg-white dark:bg-surface-cardDark border border-slate-200 dark:border-surface-borderDark rounded-2xl p-5 space-y-4">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-sm font-semibold text-slate-900 dark:text-white">WhatsApp Business API</h3>
+                                        <p class="text-[11px] text-slate-500">Meta Cloud API / Twilio entegrasyonu</p>
+                                    </div>
+                                </div>
+                                <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-400">Aktif</span>
+                            </div>
+                            <div class="text-xs space-y-3">
+                                <div>
+                                    <label class="block text-slate-500 mb-1">API Access Token</label>
+                                    <input type="password" value="EAAGm0PX4ZCpsBA..." class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900">
+                                </div>
+                            </div>
+                            <button onclick="showToast('WhatsApp API anahtarı doğrulandı!', 'success')" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 transition-colors">Durumu Doğrula</button>
+                        </div>
+
+                        <!-- Güvenlik & Yedekleme -->
+                        <div class="lg:col-span-2 bg-white dark:bg-surface-cardDark border border-slate-200 dark:border-surface-borderDark rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <h3 class="text-sm font-semibold text-slate-900 dark:text-white">İki Aşamalı Doğrulama (2FA) & Otomatik Yedekleme</h3>
+                                <p class="text-xs text-slate-500 mt-1">Veritabanı ve üye kayıtları her gün saat 03:00'te şifreli olarak yedeklenir.</p>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <button onclick="showToast('Manuel yedekleme başlatıldı (Tahmini süre: 15 sn)', 'info')" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold transition-colors">Şimdi Yedekle</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
     </div>
-  </section>
-  <section class="box" style="margin-top:20px">
-    <h2>Son 30 gün</h2>
-    <table><thead><tr><th>Gün</th><th class="n">Görüntülenme</th><th class="n">Tekil</th></tr></thead><tbody id="days"></tbody></table>
-  </section>
-  <section class="box" style="margin-top:20px">
-    <h2>En çok açılan sayfalar (30 gün)</h2>
-    <table><thead><tr><th>Sayfa</th><th class="n">Görüntülenme</th></tr></thead><tbody id="top"></tbody></table>
-  </section>
-  <section class="box" style="margin-top:20px">
-    <div class="row" style="justify-content:space-between"><h2 style="margin:0">Yorumlar</h2>
-      <div class="row"><button id="t-pending" class="gold" type="button">Bekleyenler</button><button id="t-approved" type="button">Yayında</button></div></div>
-    <div id="comments"></div>
-  </section>
-</div>
-</main>
-<script>
-(() => {
-  const $ = id => document.getElementById(id);
-  let token = '', tab = 'pending';
-  const api = (path, opt = {}) => fetch(path, { ...opt, headers: { ...(opt.headers || {}), authorization: 'Bearer ' + token } })
-    .then(r => r.json().then(d => { if (!r.ok) throw d; return d; }));
-  const td = (text, cls) => { const e = document.createElement('td'); e.textContent = text; if (cls) e.className = cls; return e; };
-  const fill = (tbody, rows) => tbody.replaceChildren(...rows.map(cells => { const tr = document.createElement('tr'); cells.forEach(c => tr.append(td(c[0], c[1]))); return tr; }));
 
-  async function stats() {
-    const s = await api('/api/admin/stats');
-    $('s-today').textContent = s.today.views;
-    $('s-tu').textContent = s.today.uniques;
-    $('s-total').textContent = s.total.views;
-    $('s-pend').textContent = s.pendingComments;
-    fill($('days'), s.last30.map(d => [[d.day], [d.views, 'n'], [d.uniques, 'n']]));
-    fill($('top'), s.topPages.map(p => [[p.path], [p.views, 'n']]));
-  }
+    <!-- MODAL: YENİ ÜYE EKLE -->
+    <div id="addMemberModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white dark:bg-surface-cardDark border border-slate-200 dark:border-slate-700 rounded-2xl w-full max-w-md shadow-2xl p-6 space-y-4 fade-in">
+            <div class="flex items-center justify-between">
+                <h3 class="text-base font-semibold text-slate-900 dark:text-white">Yeni Üye Ekle</h3>
+                <button onclick="closeModal('addMemberModal')" class="text-slate-400 hover:text-slate-600 dark:hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="space-y-3 text-sm">
+                <div>
+                    <label class="block text-xs font-medium text-slate-500 mb-1">Ad Soyad</label>
+                    <input id="new-member-name" type="text" placeholder="Örn: Zeynep Demir" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-500 mb-1">E-Posta</label>
+                    <input id="new-member-email" type="email" placeholder="ornek@mail.com" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-500 mb-1">Telefon (WhatsApp)</label>
+                    <input id="new-member-phone" type="text" placeholder="+90 555 000 0000" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-500 mb-1">Rol</label>
+                        <select id="new-member-role" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900">
+                            <option value="Üye">Üye</option>
+                            <option value="Premium">Premium</option>
+                            <option value="Moderatör">Moderatör</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-500 mb-1">Durum</label>
+                        <select id="new-member-status" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900">
+                            <option value="Aktif">Aktif</option>
+                            <option value="Beklemede">Beklemede</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="pt-2 flex justify-end gap-2">
+                <button onclick="closeModal('addMemberModal')" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">İptal</button>
+                <button onclick="addNewMember()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-brand-600 hover:bg-brand-700 text-white">Üyeyi Kaydet</button>
+            </div>
+        </div>
+    </div>
 
-  async function comments() {
-    const d = await api('/api/admin/comments?status=' + tab);
-    const box = $('comments');
-    if (!d.comments.length) { const p = document.createElement('p'); p.textContent = 'Yorum yok.'; box.replaceChildren(p); return; }
-    box.replaceChildren(...d.comments.map(c => {
-      const w = document.createElement('div'); w.className = 'c';
-      const h = document.createElement('div'); const b = document.createElement('b'); b.textContent = c.name;
-      const s = document.createElement('small'); s.textContent = ' · ' + new Date(c.created_at).toLocaleString('tr-TR') + ' · ' + c.lang;
-      h.append(b, s);
-      if (c.rating) { const rt = document.createElement('small'); rt.textContent = ' · ' + '★'.repeat(c.rating) + '☆'.repeat(5 - c.rating); h.append(rt); }
-      const p = document.createElement('p'); p.textContent = c.text;
-      const r = document.createElement('div'); r.className = 'row';
-      if (c.status === 'pending') {
-        const ok = document.createElement('button'); ok.type = 'button'; ok.className = 'gold'; ok.textContent = 'Onayla';
-        ok.onclick = () => act(c.id, 'approve'); r.append(ok);
-      }
-      const del = document.createElement('button'); del.type = 'button'; del.className = 'del'; del.textContent = 'Sil';
-      del.onclick = () => { if (confirm('Bu yorum silinsin mi?')) act(c.id, 'delete'); }; r.append(del);
-      w.append(h, p, r); return w;
-    }));
-  }
+    <!-- MODAL: DEV & CLOUD HUB YENİ BAĞLANTI EKLE -->
+    <div id="addHubModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white dark:bg-surface-cardDark border border-slate-200 dark:border-slate-700 rounded-2xl w-full max-w-md shadow-2xl p-6 space-y-4 fade-in">
+            <div class="flex items-center justify-between">
+                <h3 class="text-base font-semibold text-slate-900 dark:text-white">Yeni Site / Panel Bağlantısı Ekle</h3>
+                <button onclick="closeModal('addHubModal')" class="text-slate-400 hover:text-slate-600 dark:hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="space-y-3 text-sm">
+                <div>
+                    <label class="block text-xs font-medium text-slate-500 mb-1">Platform / Site Adı</label>
+                    <input id="hub-name" type="text" placeholder="Örn: Vercel Dashboard, E-Ticaret Paneli" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-500 mb-1">URL Adresi</label>
+                    <input id="hub-url" type="url" placeholder="https://..." class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-500 mb-1">Kısa Açıklama / Durum</label>
+                    <input id="hub-desc" type="text" placeholder="Örn: Production API & Loglar" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-500 mb-1">Kategori</label>
+                        <select id="hub-category" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900">
+                            <option value="Geliştirici">Geliştirici</option>
+                            <option value="Bulut & DNS">Bulut & DNS</option>
+                            <option value="Web Sitesi">Web Sitesi</option>
+                            <option value="Analitik">Analitik</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-500 mb-1">Renk Teması</label>
+                        <select id="hub-color" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900">
+                            <option value="indigo">İndigo / Mor</option>
+                            <option value="emerald">Yeşil (Emerald)</option>
+                            <option value="orange">Turuncu</option>
+                            <option value="blue">Mavi</option>
+                            <option value="slate">Koyu Gri</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="pt-2 flex justify-end gap-2">
+                <button onclick="closeModal('addHubModal')" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">İptal</button>
+                <button onclick="addNewHubLink()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-brand-600 hover:bg-brand-700 text-white">Bağlantıyı Ekle</button>
+            </div>
+        </div>
+    </div>
 
-  const act = (id, action) => api('/api/admin/comments/' + id, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action }) })
-    .then(() => Promise.all([comments(), stats()])).catch(() => { $('err').textContent = 'İşlem yapılamadı.'; });
+    <script>
+        // --- BAŞLANGIÇ VERİLERİ (Gerçekçi Türkçe Örnek Veriler) ---
+        let members = [];
 
-  const pick = t => { tab = t; $('t-pending').className = t === 'pending' ? 'gold' : ''; $('t-approved').className = t === 'approved' ? 'gold' : ''; comments(); };
-  $('t-pending').onclick = () => pick('pending');
-  $('t-approved').onclick = () => pick('approved');
+        let comments = [];
 
-  $('login').addEventListener('submit', async e => {
-    e.preventDefault();
-    token = $('tok').value.trim();
-    $('err').textContent = '';
-    try {
-      await stats(); await comments();
-      $('login').hidden = true; $('app').hidden = false;
-    } catch (x) {
-      $('err').textContent = x && x.error === 'not-configured' ? 'Yönetim şifresi henüz tanımlanmamış.' : 'Şifre yanlış.';
-    }
-  });
-})();
-</script>
+        let hubLinks = [];
+
+        let commHistory = [];
+
+        let notes = [];
+
+        let selectedMemberIds = new Set();
+        let currentCommentFilter = "Tümü";
+        let currentCommTab = "whatsapp";
+        let growthChartInstance = null;
+
+        // --- SAYFA NAVİGASYONU ---
+        const pageMeta = {
+            dashboard: { title: "Genel Bakış", subtitle: "Sistem özeti, son aktiviteler ve hızlı metrikler" },
+            members: { title: "Üye Yönetimi", subtitle: "Kayıtlı üyeleri yönetin, filtreleyin ve toplu mesaj gönderin" },
+            comments: { title: "Yorum Yönetimi", subtitle: "Siteden gelen kullanıcı yorumlarını onaylayın veya yanıtlayın" },
+            communication: { title: "Toplu İletişim Merkezi", subtitle: "Toplu E-Posta ve WhatsApp Business mesaj gönderimi" },
+            hub: { title: "Dev & Cloud Hub", subtitle: "GitHub, Play Console, Search Console, Cloudflare ve tüm siteleriniz" },
+            notes: { title: "Görevler & Notlar", subtitle: "Geliştirici yapılacaklar listesi ve hızlı notlar" },
+            settings: { title: "Sistem & API Ayarları", subtitle: "SMTP, WhatsApp Business API ve güvenlik yapılandırmaları" }
+        };
+
+        function navigateTo(pageId) {
+            document.querySelectorAll('.page-section').forEach(sec => sec.classList.add('hidden'));
+            const target = document.getElementById('page-' + pageId);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.page === pageId) {
+                    btn.className = "nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-150 bg-brand-50 text-brand-600 dark:bg-brand-500/10 dark:text-brand-400";
+                } else {
+                    btn.className = "nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 hover:text-slate-900 dark:hover:text-slate-100 transition-all duration-150";
+                }
+            });
+
+            if (pageMeta[pageId]) {
+                document.getElementById('page-title').textContent = pageMeta[pageId].title;
+                document.getElementById('page-subtitle').textContent = pageMeta[pageId].subtitle;
+            }
+
+            // Mobilde sidebar'ı kapat
+            const sidebar = document.getElementById('sidebar');
+            if (!sidebar.classList.contains('-translate-x-full') && window.innerWidth < 1024) {
+                toggleMobileSidebar();
+            }
+
+            lucide.createIcons();
+        }
+
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.addEventListener('click', () => navigateTo(btn.dataset.page));
+        });
+
+        function toggleMobileSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            sidebar.classList.toggle('-translate-x-full');
+            overlay.classList.toggle('hidden');
+        }
+
+        // --- TEMA (KOYU / AÇIK MOD) ---
+        function toggleTheme() {
+            const html = document.documentElement;
+            html.classList.toggle('dark');
+            if (growthChartInstance) {
+                updateChartColors();
+            }
+        }
+
+        // --- TOAST BİLDİRİMİ ---
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'bg-emerald-600 text-white',
+                info: 'bg-slate-900 dark:bg-slate-800 text-white border border-slate-700',
+                error: 'bg-rose-600 text-white'
+            };
+            toast.className = `${colors[type] || colors.info} pointer-events-auto px-4 py-3 rounded-xl shadow-lg text-xs font-medium flex items-center justify-between gap-3 fade-in`;
+            toast.innerHTML = `<span>${message}</span><button onclick="this.parentElement.remove()" class="opacity-70 hover:opacity-100">✕</button>`;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 3500);
+        }
+
+        // --- MODAL KONTROLLERİ ---
+        function openModal(id) {
+            const m = document.getElementById(id);
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+        function closeModal(id) {
+            const m = document.getElementById(id);
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        // --- 1. ÜYE YÖNETİMİ ---
+        function renderMembers() {
+            const search = document.getElementById('member-search').value.toLowerCase();
+            const filter = document.getElementById('member-filter').value;
+            const tbody = document.getElementById('members-table-body');
+            tbody.innerHTML = '';
+
+            const filtered = members.filter(m => {
+                const matchesSearch = m.name.toLowerCase().includes(search) || m.email.toLowerCase().includes(search) || m.phone.includes(search);
+                const matchesFilter = filter === 'Tümü' || m.status === filter;
+                return matchesSearch && matchesFilter;
+            });
+
+            filtered.forEach(m => {
+                const badgeClass = m.status === 'Aktif'
+                    ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-400'
+                    : m.status === 'Beklemede'
+                    ? 'bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-400'
+                    : 'bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-400';
+
+                const isChecked = selectedMemberIds.has(m.id) ? 'checked' : '';
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors";
+                tr.innerHTML = `
+                    <td class="py-3 px-4">
+                        <input type="checkbox" ${isChecked} onchange="toggleMemberSelection(${m.id})" class="rounded border-slate-300 dark:border-slate-600 text-brand-600 focus:ring-brand-500">
+                    </td>
+                    <td class="py-3 px-4">
+                        <div class="font-semibold text-slate-900 dark:text-white">${m.name}</div>
+                        <div class="text-[11px] text-slate-400">ID: #${1000 + m.id}</div>
+                    </td>
+                    <td class="py-3 px-4">
+                        <div class="text-xs text-slate-700 dark:text-slate-300">${m.email}</div>
+                        <div class="text-[11px] text-slate-400">${m.phone}</div>
+                    </td>
+                    <td class="py-3 px-4 text-xs text-slate-600 dark:text-slate-300">${m.role}</td>
+                    <td class="py-3 px-4 text-xs text-slate-500 dark:text-slate-400">${m.date}</td>
+                    <td class="py-3 px-4">
+                        <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold ${badgeClass}">${m.status}</span>
+                    </td>
+                    <td class="py-3 px-4 text-right space-x-1">
+                        <button onclick="quickMessageMember('${m.name}')" title="Mesaj Gönder" class="p-1.5 rounded-lg text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-500/10">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        </button>
+                        <button onclick="deleteMember(${m.id})" title="Sil" class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-500/10">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            document.getElementById('sidebar-member-count').textContent = members.length;
+            updateBulkActionBtn();
+            lucide.createIcons();
+        }
+
+        function toggleMemberSelection(id) {
+            if (selectedMemberIds.has(id)) selectedMemberIds.delete(id);
+            else selectedMemberIds.add(id);
+            updateBulkActionBtn();
+        }
+
+        function toggleSelectAllMembers(checkbox) {
+            if (checkbox.checked) members.forEach(m => selectedMemberIds.add(m.id));
+            else selectedMemberIds.clear();
+            renderMembers();
+        }
+
+        function updateBulkActionBtn() {
+            const btn = document.getElementById('bulk-action-btn');
+            document.getElementById('selected-count').textContent = selectedMemberIds.size;
+            if (selectedMemberIds.size > 0) {
+                btn.classList.remove('hidden');
+                btn.classList.add('flex');
+            } else {
+                btn.classList.add('hidden');
+                btn.classList.remove('flex');
+            }
+        }
+
+        function sendBulkToSelected() {
+            navigateTo('communication');
+            document.getElementById('comm-recipients').value = "Özel Seçim";
+            showToast(`${selectedMemberIds.size} seçili üye iletişim merkezine aktarıldı.`, 'info');
+        }
+
+        function quickMessageMember(name) {
+            navigateTo('communication');
+            document.getElementById('comm-message').value = `Merhaba ${name}, size özel bir bilgilendirmemiz var: `;
+            updatePreview();
+        }
+
+        function addNewMember() {
+            const name = document.getElementById('new-member-name').value.trim();
+            const email = document.getElementById('new-member-email').value.trim();
+            const phone = document.getElementById('new-member-phone').value.trim();
+            const role = document.getElementById('new-member-role').value;
+            const status = document.getElementById('new-member-status').value;
+
+            if (!name || !email) {
+                showToast('Lütfen en az ad soyad ve e-posta girin.', 'error');
+                return;
+            }
+
+            members.unshift({
+                id: Date.now(),
+                name,
+                email,
+                phone: phone || '+90 500 000 0000',
+                date: 'Bugün',
+                role,
+                status
+            });
+
+            closeModal('addMemberModal');
+            document.getElementById('new-member-name').value = '';
+            document.getElementById('new-member-email').value = '';
+            document.getElementById('new-member-phone').value = '';
+            renderMembers();
+            showToast(`${name} başarıyla üyelere eklendi!`, 'success');
+        }
+
+        function deleteMember(id) {
+            members = members.filter(m => m.id !== id);
+            selectedMemberIds.delete(id);
+            renderMembers();
+            showToast('Üye kaydı silindi.', 'info');
+        }
+
+        // --- 2. YORUM YÖNETİMİ ---
+        function filterComments(status, btn) {
+            currentCommentFilter = status;
+            document.querySelectorAll('.comment-tab').forEach(b => {
+                b.className = "comment-tab px-4 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors";
+            });
+            btn.className = "comment-tab px-4 py-1.5 rounded-lg text-xs font-semibold bg-brand-600 text-white transition-colors";
+            renderComments();
+        }
+
+        function renderComments() {
+            const list = document.getElementById('comments-list');
+            list.innerHTML = '';
+
+            const filtered = comments.filter(c => currentCommentFilter === 'Tümü' || c.status === currentCommentFilter);
+            const pendingCount = comments.filter(c => c.status === 'Beklemede').length;
+            document.getElementById('sidebar-pending-comments').textContent = pendingCount;
+            document.getElementById('stat-pending-comments').textContent = pendingCount;
+
+            if (filtered.length === 0) {
+                list.innerHTML = `<div class="text-center py-10 text-sm text-slate-500">Bu kategoride yorum bulunmuyor.</div>`;
+                return;
+            }
+
+            filtered.forEach(c => {
+                const statusColor = c.status === 'Onaylandı'
+                    ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-400'
+                    : c.status === 'Beklemede'
+                    ? 'bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-400'
+                    : 'bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-400';
+
+                const stars = '★'.repeat(c.rating) + '☆'.repeat(5 - c.rating);
+
+                const div = document.createElement('div');
+                div.className = "bg-white dark:bg-surface-cardDark border border-slate-200 dark:border-surface-borderDark rounded-2xl p-5 flex flex-col sm:flex-row sm:items-start justify-between gap-4 shadow-sm";
+                div.innerHTML = `
+                    <div class="space-y-2 flex-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="font-semibold text-sm text-slate-900 dark:text-white">${c.author}</span>
+                            <span class="text-amber-400 text-xs tracking-wider">${stars}</span>
+                            <span class="text-[11px] text-slate-400">• ${c.date}</span>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${statusColor}">${c.status}</span>
+                        </div>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${c.content}</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                        ${c.status !== 'Onaylandı' ? `<button onclick="setCommentStatus(${c.id}, 'Onaylandı')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium">Onayla</button>` : ''}
+                        ${c.status !== 'Reddedildi' ? `<button onclick="setCommentStatus(${c.id}, 'Reddedildi')" class="px-3 py-1.5 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400 hover:bg-amber-500/25 text-xs font-medium">Reddet</button>` : ''}
+                        <button onclick="deleteComment(${c.id})" class="px-3 py-1.5 rounded-lg bg-rose-500/10 text-rose-600 dark:text-rose-400 hover:bg-rose-500/20 text-xs font-medium">Sil</button>
+                    </div>
+                `;
+                list.appendChild(div);
+            });
+        }
+
+        function setCommentStatus(id, status) {
+            const c = comments.find(x => x.id === id);
+            if (c) c.status = status;
+            renderComments();
+            showToast(`Yorum "${status}" olarak güncellendi.`, 'success');
+        }
+
+        function deleteComment(id) {
+            comments = comments.filter(x => x.id !== id);
+            renderComments();
+            showToast('Yorum silindi.', 'info');
+        }
+
+        // --- 3. TOPLU İLETİŞİM MERKEZİ ---
+        function switchCommTab(tab) {
+            currentCommTab = tab;
+            const tabWa = document.getElementById('tab-wa');
+            const tabMail = document.getElementById('tab-mail');
+            const emailSubj = document.getElementById('email-subject-group');
+            const prevWa = document.getElementById('preview-whatsapp');
+            const prevMail = document.getElementById('preview-email');
+            const sendBtn = document.getElementById('send-comm-btn');
+
+            if (tab === 'whatsapp') {
+                tabWa.className = "flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-emerald-600 text-white shadow-sm transition-all";
+                tabMail.className = "flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium bg-white dark:bg-surface-cardDark border border-slate-200 dark:border-surface-borderDark text-slate-700 dark:text-slate-300 transition-all";
+                emailSubj.classList.add('hidden');
+                prevWa.classList.remove('hidden');
+                prevMail.classList.add('hidden');
+                sendBtn.className = "flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg shadow-emerald-600/20 transition-all";
+            } else {
+                tabMail.className = "flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-brand-600 text-white shadow-sm transition-all";
+                tabWa.className = "flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium bg-white dark:bg-surface-cardDark border border-slate-200 dark:border-surface-borderDark text-slate-700 dark:text-slate-300 transition-all";
+                emailSubj.classList.remove('hidden');
+                prevMail.classList.remove('hidden');
+                prevWa.classList.add('hidden');
+                sendBtn.className = "flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-semibold bg-brand-600 hover:bg-brand-700 text-white shadow-lg shadow-brand-600/20 transition-all";
+            }
+            lucide.createIcons();
+        }
+
+        function applyTemplate() {
+            const val = document.getElementById('comm-template').value;
+            const msg = document.getElementById('comm-message');
+            const subj = document.getElementById('comm-subject');
+            if (val === 'welcome') {
+                subj.value = "Aramıza Hoş Geldiniz! 🎉";
+                msg.value = "Merhaba {ad_soyad},\n\nPlatformumuza katıldığınız için çok mutluyuz! Tüm özelliklere panelinizden erişebilirsiniz.\n\nSevgiler, DevAdmin Ekibi";
+            } else if (val === 'update') {
+                subj.value = "Yeni Güncelleme Yayında 🚀";
+                msg.value = "Merhaba {ad_soyad},\n\nSistemimizde performans iyileştirmeleri ve yeni geliştirici araçları yayına alındı. Hemen göz atın!";
+            } else if (val === 'maintenance') {
+                subj.value = "Planlı Bakım Bilgilendirmesi 🛠️";
+                msg.value = "Değerli üyemiz {ad_soyad},\n\nBu gece 03:00 - 03:30 saatleri arasında kısa süreli bir bakım çalışması yapılacaktır. Anlayışınız için teşekkürler.";
+            }
+            updatePreview();
+        }
+
+        function updatePreview() {
+            const rawMsg = document.getElementById('comm-message').value || "Merhaba Ahmet Yılmaz, sizlere harika bir haberimiz var! ✨";
+            const previewMsg = rawMsg.replace(/\{ad_soyad\}/g, "Ahmet Yılmaz");
+            const subj = document.getElementById('comm-subject').value || "Platform Güncellemesi";
+
+            document.getElementById('wa-preview-text').textContent = previewMsg;
+            document.getElementById('email-preview-body').textContent = previewMsg;
+            document.getElementById('email-preview-subject').textContent = "Konu: " + subj;
+        }
+
+        function sendBulkMessage() {
+            const target = document.getElementById('comm-recipients').value;
+            const channel = currentCommTab === 'whatsapp' ? 'WhatsApp' : 'E-Posta';
+            const now = new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+
+            commHistory.unshift({
+                date: `Bugün, ${now}`,
+                channel,
+                target,
+                rate: "100%",
+                status: "Gönderildi"
+            });
+
+            renderCommHistory();
+            showToast(`${channel} üzerinden "${target}" grubuna toplu gönderim başlatıldı!`, 'success');
+        }
+
+        function renderCommHistory() {
+            const tbody = document.getElementById('comm-history-body');
+            tbody.innerHTML = '';
+            commHistory.forEach(h => {
+                const tr = document.createElement('tr');
+                const badge = h.channel === 'WhatsApp'
+                    ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-400'
+                    : 'bg-brand-100 text-brand-700 dark:bg-brand-500/20 dark:text-brand-400';
+                tr.innerHTML = `
+                    <td class="py-3 px-5 text-slate-600 dark:text-slate-300">${h.date}</td>
+                    <td class="py-3 px-5"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${badge}">${h.channel}</span></td>
+                    <td class="py-3 px-5 font-medium text-slate-800 dark:text-slate-200">${h.target}</td>
+                    <td class="py-3 px-5 font-semibold text-emerald-600 dark:text-emerald-400">${h.rate}</td>
+                    <td class="py-3 px-5 text-slate-500">${h.status}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // --- 4. DEV & CLOUD HUB ---
+        const colorStyles = {
+            slate: "from-slate-700 to-slate-900 text-white",
+            emerald: "from-emerald-500 to-teal-600 text-white",
+            blue: "from-blue-500 to-cyan-600 text-white",
+            orange: "from-orange-500 to-amber-600 text-white",
+            indigo: "from-brand-500 to-violet-600 text-white"
+        };
+
+        function renderHub() {
+            const grid = document.getElementById('hub-grid');
+            grid.innerHTML = '';
+            document.getElementById('stat-active-sites').textContent = hubLinks.length;
+
+            hubLinks.forEach(item => {
+                const iconBg = colorStyles[item.color] || colorStyles.indigo;
+                const card = document.createElement('div');
+                card.className = "group bg-white dark:bg-surface-cardDark border border-slate-200 dark:border-surface-borderDark rounded-2xl p-5 shadow-sm hover:shadow-lg hover:border-brand-500/50 transition-all flex flex-col justify-between";
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-start justify-between gap-3 mb-4">
+                            <div class="w-11 h-11 rounded-xl bg-gradient-to-br ${iconBg} flex items-center justify-center shadow-md">
+                                <i data-lucide="${item.icon || 'globe'}" class="w-5 h-5"></i>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-400">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> ${item.status}
+                                </span>
+                                <button onclick="deleteHubLink(${item.id})" class="p-1 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-500/10 opacity-0 group-hover:opacity-100 transition-opacity" title="Kaldır">
+                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="text-[10px] font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400 mb-1">${item.category}</div>
+                        <h3 class="text-base font-bold text-slate-900 dark:text-white">${item.name}</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">${item.desc}</p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-slate-100 dark:border-slate-700/60 flex items-center justify-between">
+                        <span class="text-[11px] text-slate-400 truncate max-w-[160px]">${item.url.replace(/^https?:\/\//, '')}</span>
+                        <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline">
+                            Panele Git <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                        </a>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+            lucide.createIcons();
+        }
+
+        function addNewHubLink() {
+            const name = document.getElementById('hub-name').value.trim();
+            const url = document.getElementById('hub-url').value.trim();
+            const desc = document.getElementById('hub-desc').value.trim();
+            const category = document.getElementById('hub-category').value;
+            const color = document.getElementById('hub-color').value;
+
+            if (!name || !url) {
+                showToast('Lütfen site adı ve geçerli bir URL girin.', 'error');
+                return;
+            }
+
+            hubLinks.unshift({
+                id: Date.now(),
+                name,
+                url: url.startsWith('http') ? url : 'https://' + url,
+                category,
+                desc: desc || 'Özel yönetim bağlantısı',
+                color,
+                icon: 'globe',
+                status: 'Çevrimiçi'
+            });
+
+            closeModal('addHubModal');
+            document.getElementById('hub-name').value = '';
+            document.getElementById('hub-url').value = '';
+            document.getElementById('hub-desc').value = '';
+            renderHub();
+            showToast(`${name} Dev & Cloud Hub'a eklendi!`, 'success');
+        }
+
+        function deleteHubLink(id) {
+            hubLinks = hubLinks.filter(x => x.id !== id);
+            renderHub();
+            showToast('Bağlantı kartı kaldırıldı.', 'info');
+        }
+
+        // --- 5. NOTLAR / GÖREVLER ---
+        function renderNotes() {
+            const list = document.getElementById('notes-list');
+            list.innerHTML = '';
+            notes.forEach(n => {
+                const div = document.createElement('div');
+                div.className = "flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-900/50";
+                div.innerHTML = `
+                    <label class="flex items-center gap-3 cursor-pointer flex-1">
+                        <input type="checkbox" ${n.done ? 'checked' : ''} onchange="toggleNote(${n.id})" class="rounded border-slate-300 dark:border-slate-600 text-brand-600 focus:ring-brand-500">
+                        <span class="text-sm ${n.done ? 'line-through text-slate-400' : 'text-slate-800 dark:text-slate-200'}">${n.text}</span>
+                    </label>
+                    <button onclick="deleteNote(${n.id})" class="text-slate-400 hover:text-rose-500">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                `;
+                list.appendChild(div);
+            });
+            lucide.createIcons();
+        }
+
+        function addNote() {
+            const input = document.getElementById('new-note-input');
+            const text = input.value.trim();
+            if (!text) return;
+            notes.unshift({ id: Date.now(), text, done: false });
+            input.value = '';
+            renderNotes();
+            showToast('Not eklendi.', 'success');
+        }
+
+        function toggleNote(id) {
+            const n = notes.find(x => x.id === id);
+            if (n) n.done = !n.done;
+            renderNotes();
+        }
+
+        function deleteNote(id) {
+            notes = notes.filter(x => x.id !== id);
+            renderNotes();
+        }
+
+        // --- CHART.JS GRAFİĞİ ---
+        function initChart() {
+            const ctx = document.getElementById('growthChart').getContext('2d');
+            const isDark = document.documentElement.classList.contains('dark');
+            const gridColor = isDark ? 'rgba(148, 163, 184, 0.1)' : 'rgba(15, 23, 42, 0.06)';
+            const textColor = isDark ? '#94a3b8' : '#64748b';
+
+            growthChartInstance = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'],
+                    datasets: [
+                        {
+                            label: 'Yeni Üyeler',
+                            data: [620, 780, 910, 1140, 1080, 1390, 1540],
+                            borderColor: '#6366f1',
+                            backgroundColor: 'rgba(99, 102, 241, 0.12)',
+                            borderWidth: 2.5,
+                            fill: true,
+                            tension: 0.4
+                        },
+                        {
+                            label: 'Gönderilen Mesaj/Mail',
+                            data: [1200, 1450, 1800, 2100, 2600, 3200, 4820],
+                            borderColor: '#10b981',
+                            backgroundColor: 'rgba(16, 185, 129, 0.08)',
+                            borderWidth: 2.5,
+                            fill: true,
+                            tension: 0.4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { grid: { color: gridColor }, ticks: { color: textColor, font: { size: 11 } } },
+                        y: { grid: { color: gridColor }, ticks: { color: textColor, font: { size: 11 } } }
+                    }
+                }
+            });
+        }
+
+        function updateChartColors() {
+            const isDark = document.documentElement.classList.contains('dark');
+            const gridColor = isDark ? 'rgba(148, 163, 184, 0.1)' : 'rgba(15, 23, 42, 0.06)';
+            const textColor = isDark ? '#94a3b8' : '#64748b';
+            growthChartInstance.options.scales.x.grid.color = gridColor;
+            growthChartInstance.options.scales.y.grid.color = gridColor;
+            growthChartInstance.options.scales.x.ticks.color = textColor;
+            growthChartInstance.options.scales.y.ticks.color = textColor;
+            growthChartInstance.update();
+        }
+
+        // --- BAŞLATMA ---
+        
+    </script>
+<script src="panel.js"></script>
 </body>
 </html>
