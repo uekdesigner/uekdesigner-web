@@ -28,3 +28,6 @@ document.querySelectorAll('.dd').forEach(dd => {
   document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
 });
 }
+
+/* Üyelik çekmecesi */
+document.head.append(Object.assign(document.createElement('script'), { src: '/assets/hesap.js' }));

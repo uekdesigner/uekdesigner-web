@@ -1,4 +1,5 @@
 /* Üyelik ve yönetim panelinin üye/bağlantı/not uçları */
+import { mail } from './mail.js';
 const HEAD={'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff'};
 const J=(o,s=200,h={})=>new Response(JSON.stringify(o),{status:s,headers:{...HEAD,...h}});
 const sha=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(x=>x.toString(16).padStart(2,'0')).join('');
@@ -10,7 +11,7 @@ const STATUS=['Aktif','Beklemede','Engelli'];
 const stored=(env,k)=>sha(`${env.HASH_SALT||env.ADMIN_TOKEN}|${k}`);
 const sid=r=>/(?:^|; )__Host-uye=([a-f0-9]{64})/.exec(r.headers.get('cookie')||'')?.[1];
 
-export async function member(req,env,url){
+export async function member(req,env,url,ctx){
   const p=url.pathname.slice(9),db=env.DB,now=Date.now();
   if(!env.ADMIN_TOKEN)return J({error:'not-configured'},503);
   if(req.method==='POST'&&req.headers.get('origin')!==url.origin)return J({error:'origin'},403);
@@ -19,8 +20,9 @@ export async function member(req,env,url){
   if(p==='ben'&&req.method==='GET')return me?J(me):J({error:'auth'},401);
   if(req.method!=='POST')return J({error:'method'},405);
   if(p==='cikis'){if(s)await db.prepare('DELETE FROM sessions WHERE h=?').bind(await sha(s)).run();return J({ok:true},200,cookie('',0));}
-  const b=await body(req),email=txt(b.email,120).toLowerCase(),key=txt(b.key,64);
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)||!/^[a-f0-9]{64}$/.test(key))return J({error:'bad'},400);
+  const b=await body(req),email=txt(b.email,120).toLowerCase(),key=txt(b.key,64),en=b.lang==='en';
+  const later=x=>ctx?ctx.waitUntil(x):x;
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)||(p!=='unuttum'&&!/^[a-f0-9]{64}$/.test(key)))return J({error:'bad'},400);
   const ip=await sha(`${p}|${req.headers.get('cf-connecting-ip')}`);
   await db.prepare('DELETE FROM tries WHERE at<?').bind(now-9e5).run();
   if((await db.prepare('SELECT COUNT(*) c FROM tries WHERE k=?').bind(ip).first()).c>=8)return J({error:'rate'},429);
@@ -28,8 +30,27 @@ export async function member(req,env,url){
   if(p==='kayit'){
     const name=txt(b.name,60);if(name.length<2||!b.kvkk)return J({error:'bad'},400);
     /* e-posta zaten varsa da aynı yanıt: kimin üye olduğu anlaşılmasın */
-    await db.prepare("INSERT OR IGNORE INTO members(name,email,phone,pass,created_at) VALUES(?,?,?,?,?)").bind(name,email,txt(b.phone,20),await stored(env,key),new Date().toISOString()).run();
+    const ins=await db.prepare("INSERT OR IGNORE INTO members(name,email,phone,pass,created_at) VALUES(?,?,?,?,?)").bind(name,email,txt(b.phone,20),await stored(env,key),new Date().toISOString()).run();
+    if(ins.meta?.changes)await later(mail(env,email,en?'Application received':'Üyelik başvurunuz alındı',en?'Your UEK Designer membership application was received. We will email you once approved.':'UEK Designer üyelik başvurunuz alındı. Onaylandığında size e-posta göndereceğiz.'));
     return J({ok:true},201);
+  }
+  if(p==='unuttum'){
+    if(!env.RESEND_API_KEY)return J({error:'mail'},503);
+    const m=await db.prepare('SELECT id FROM members WHERE email=?').bind(email).first();
+    if(m){
+      const t=[...crypto.getRandomValues(new Uint8Array(32))].map(x=>x.toString(16).padStart(2,'0')).join('');
+      await db.batch([db.prepare('DELETE FROM resets WHERE member_id=? OR exp<?').bind(m.id,now),db.prepare('INSERT INTO resets VALUES(?,?,?)').bind(await sha(t),m.id,now+18e5)]);
+      const link=`${url.origin}${en?'/en/':'/'}#sifre=${t}&e=${encodeURIComponent(email)}`;
+      await later(mail(env,email,en?'Reset your password':'Şifre sıfırlama',(en?'Set a new password within 30 minutes:\n':'30 dakika içinde yeni şifrenizi belirleyin:\n')+link+(en?"\n\nIf you didn't ask for this, ignore this email.":'\n\nBu isteği siz yapmadıysanız bu e-postayı yok sayın.')));
+    }
+    return J({ok:true});
+  }
+  if(p==='sifirla'){
+    const th=await sha(txt(b.token,64));
+    const m=await db.prepare('SELECT m.id FROM resets r JOIN members m ON m.id=r.member_id WHERE r.h=? AND r.exp>? AND m.email=?').bind(th,now,email).first();
+    if(!m)return J({error:'link'},400);
+    await db.batch([db.prepare('UPDATE members SET pass=? WHERE id=?').bind(await stored(env,key),m.id),db.prepare('DELETE FROM resets WHERE member_id=?').bind(m.id),db.prepare('DELETE FROM sessions WHERE member_id=?').bind(m.id)]);
+    return J({ok:true});
   }
   if(p==='giris'){
     const m=await db.prepare('SELECT id,pass,status FROM members WHERE email=?').bind(email).first();
@@ -59,7 +80,11 @@ export async function adminExtra(req,env,url){
     return J({ok:true});}
   const id=+m[1],kill=db.prepare('DELETE FROM sessions WHERE member_id=?').bind(id);
   if(b.action==='delete')await db.batch([kill,db.prepare('DELETE FROM members WHERE id=?').bind(id)]);
-  else if(STATUS.includes(b.status))await db.batch([kill,db.prepare('UPDATE members SET status=? WHERE id=?').bind(b.status,id)]);
+  else if(STATUS.includes(b.status)){
+    const old=await db.prepare('SELECT email,status,pass FROM members WHERE id=?').bind(id).first();
+    await db.batch([kill,db.prepare('UPDATE members SET status=? WHERE id=?').bind(b.status,id)]);
+    if(b.status==='Aktif'&&old?.status==='Beklemede'&&old.pass)await mail(env,old.email,'Üyeliğiniz onaylandı','UEK Designer üyeliğiniz onaylandı. Giriş: https://www.uekdesigner.com/');
+  }
   else return J({error:'bad'},400);
   return J({ok:true});
 }

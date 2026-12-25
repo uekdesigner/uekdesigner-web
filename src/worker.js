@@ -177,7 +177,7 @@ async function admin(req, env, url) {
 }
 
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const url = new URL(req.url);
     if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(req);
     try {
@@ -188,7 +188,7 @@ export default {
         if (mth === 'POST') return await postComment(req, env, url);
         return json({ error: 'method' }, 405);
       }
-      if (p.startsWith('/api/uye/')) return await member(req, env, url);
+      if (p.startsWith('/api/uye/')) return await member(req, env, url, ctx);
       if (p.startsWith('/api/admin/')) return await admin(req, env, url);
       return json({ error: 'not-found' }, 404);
     } catch (e) {
