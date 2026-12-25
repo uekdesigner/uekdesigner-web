@@ -18,7 +18,7 @@ let stats;
 async function load(){
   if(!T)return gate();
   const [s,m,p,a,kv]=await Promise.all(['stats','members','comments?status=pending','comments?status=approved','kv'].map(x=>api(x)));
-  sessionStorage.setItem('t',T);stats=s;
+  sessionStorage.setItem('t',T);localStorage.setItem('uek-sahip','1');stats=s;
   members=m.members;comments=[...p.comments,...a.comments];hubLinks=kv.hub||[];notes=kv.notes||[];
   $('stat-total-members').textContent=$('sidebar-member-count').textContent=members.length;
   $('stat-total-sent').textContent=s.today.uniques;
