@@ -69,17 +69,36 @@ renderComments=function(){
 setCommentStatus=async id=>{await api('comments/'+id,{action:'approve'});load();};
 deleteComment=async id=>{if(confirm('Yorum silinsin mi?')){await api('comments/'+id,{action:'delete'});load();}};
 const save=(k,v)=>api('kv',{k,v}).catch(()=>showToast('Kaydedilemedi','error'));
+let editHub=null,hubView='list';
+try{hubView=localStorage.getItem('uek-hub')||'list';}catch{}
 renderHub=function(){
   $('stat-active-sites').textContent=hubLinks.length;
-  $('hub-grid').innerHTML=hubLinks.map(l=>`<div class="rounded-2xl border border-slate-200 dark:border-slate-700 p-5"><a href="${/^https?:/.test(l.url)?esc(l.url):'#'}" target="_blank" rel="noopener noreferrer" class="font-semibold text-indigo-500">${esc(l.name)}</a><p class="text-sm text-slate-500 my-2">${esc(l.desc)}</p>${btn(`deleteHubLink(${+l.id})`,'Sil','text-rose-500')}</div>`).join('');
+  const g=$('hub-grid'),list=hubView==='list';
+  if(!$('hub-view'))g.insertAdjacentHTML('beforebegin','<div id="hub-view" class="flex justify-end gap-1 mb-3"></div>');
+  $('hub-view').innerHTML=[['list','Liste'],['grid','Kutu']].map(([v,t])=>`<button onclick="setHubView('${v}')" class="text-xs rounded-lg px-3 py-1.5 border border-slate-200 dark:border-slate-700 ${hubView===v?'bg-indigo-600 text-white':''}">${t}</button>`).join('');
+  g.className=list?'flex flex-col gap-2':'grid gap-3 sm:grid-cols-2 lg:grid-cols-4';
+  g.innerHTML=hubLinks.map(l=>`<div class="rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 ${list?'flex items-center gap-3':''}"><div class="min-w-0 flex-1"><a href="${/^https?:/.test(l.url)?esc(l.url):'#'}" target="_blank" rel="noopener noreferrer" class="block truncate text-sm font-semibold text-indigo-500">${esc(l.name)}</a><p class="truncate text-xs text-slate-500">${esc(l.desc||l.url)}</p></div><div class="shrink-0 ${list?'':'mt-1 -ml-2'}">${btn(`editHubLink(${+l.id})`,'Düzenle')}${btn(`deleteHubLink(${+l.id})`,'Sil','text-rose-500')}</div></div>`).join('')||'<p class="text-sm text-slate-500">Henüz bağlantı yok.</p>';
 };
+function setHubView(v){hubView=v;try{localStorage.setItem('uek-hub',v);}catch{}renderHub();}
+/* aynı pencere hem ekleme hem düzenleme için kullanılır */
+const open0=openModal;
+openModal=function(id){
+  if(id==='addHubModal'){editHub=null;['name','url','desc'].forEach(k=>$('hub-'+k).value='');}
+  open0(id);
+};
+function editHubLink(id){
+  const l=hubLinks.find(x=>x.id===id);openModal('addHubModal');editHub=id;
+  ['name','url','desc'].forEach(k=>$('hub-'+k).value=l[k]||'');
+}
 addNewHubLink=function(){
   const name=$('hub-name').value.trim();let url=$('hub-url').value.trim();
   if(!name||!url)return showToast('Ad ve adres gerekli','error');
   if(!/^https?:\/\//.test(url))url='https://'+url;
-  hubLinks.unshift({id:Date.now(),name,url,desc:$('hub-desc').value.trim()});save('hub',hubLinks);renderHub();closeModal('addHubModal');
+  const item={id:editHub||Date.now(),name,url,desc:$('hub-desc').value.trim()};
+  if(editHub)hubLinks=hubLinks.map(l=>l.id===editHub?item:l);else hubLinks.unshift(item);
+  save('hub',hubLinks);renderHub();closeModal('addHubModal');
 };
-deleteHubLink=id=>{hubLinks=hubLinks.filter(l=>l.id!==id);save('hub',hubLinks);renderHub();};
+deleteHubLink=id=>{if(!confirm('Bağlantı silinsin mi?'))return;hubLinks=hubLinks.filter(l=>l.id!==id);save('hub',hubLinks);renderHub();};
 renderNotes=function(){$('notes-list').innerHTML=notes.map(n=>`<div class="flex justify-between rounded-xl border border-slate-200 dark:border-slate-700 p-3 text-sm"><label><input type="checkbox" ${n.done?'checked':''} onchange="toggleNote(${+n.id})"> ${esc(n.text)}</label>${btn(`deleteNote(${+n.id})`,'Sil','text-rose-500')}</div>`).join('');};
 addNote=()=>{const text=$('new-note-input').value.trim();if(!text)return;notes.unshift({id:Date.now(),text});$('new-note-input').value='';save('notes',notes);renderNotes();};
 toggleNote=id=>{const n=notes.find(x=>x.id===id);n.done=!n.done;save('notes',notes);renderNotes();};
