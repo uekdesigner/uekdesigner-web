@@ -12,12 +12,12 @@ const css=`.hs-btn{display:inline-flex;align-items:center;gap:7px;min-height:44p
 document.head.insertAdjacentHTML('beforeend',`<style>${css}</style>`);
 const box=document.createElement('dialog');box.className='hs';document.body.append(box);
 const inp=(n,t,l,x='')=>`<label for="hs-${n}">${l}</label><input id="hs-${n}" name="${n}" type="${t}" required ${x}>`;
-const mail=()=>inp('email','email',L('E-posta','Email'),'autocomplete="email"');
-const pass=(strong)=>strong?`<label for="hs-pw">${L('Şifre','Password')}</label><div class="meter"><input id="hs-pw" name="pw" type="password" required autocomplete="new-password"></div><div class="lv" aria-live="polite"></div><ul>${[L('10+ karakter','10+ characters'),L('Büyük harf','Uppercase'),L('Küçük harf','Lowercase'),L('Rakam','Number'),L('Simge','Symbol')].map(x=>`<li>${x}</li>`).join('')}</ul>`:inp('pw','password',L('Şifre','Password'),'autocomplete="current-password"');
+const mail=()=>inp('email','email',L('E-posta','Email'),'autocomplete="off" readonly');
+const pass=(strong)=>strong?`<label for="hs-pw">${L('Şifre','Password')}</label><div class="meter"><input id="hs-pw" name="pw" type="password" required autocomplete="new-password"></div><div class="lv" aria-live="polite"></div><ul>${[L('10+ karakter','10+ characters'),L('Büyük harf','Uppercase'),L('Küçük harf','Lowercase'),L('Rakam','Number'),L('Simge','Symbol')].map(x=>`<li>${x}</li>`).join('')}</ul>`:inp('pw','password',L('Şifre','Password'),'autocomplete="new-password" readonly');
 const tel=()=>{const n=new Intl.DisplayNames([en?'en':'tr'],{type:'region'});return `<label for="hs-tel">${L('Telefon (isteğe bağlı)','Phone (optional)')}</label><div class="tel"><select name="cc" aria-label="${L('Ülke kodu','Country code')}">${KOD.map(k=>[n.of(k.slice(0,2)),k]).sort((a,b)=>a[0].localeCompare(b[0])).map(([a,k])=>`<option value="${k.slice(2)}"${k==='TR90'?' selected':''}>${a} +${k.slice(2)}</option>`).join('')}</select><input id="hs-tel" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="5XX XXX XX XX"></div>`};
 const V={
 giris:()=>[L('Hoş geldiniz','Welcome back'),mail()+pass(),L('Giriş Yap','Sign in'),[['unuttum',L('Şifremi unuttum','Forgot password')],['kayit',L('Hesabınız yok mu? Üye olun','No account? Sign up')]]],
-kayit:()=>[L('Aramıza katılın','Join us'),inp('name','text',L('Ad Soyad','Full name'),'maxlength="60" autocomplete="name"')+mail()+tel()+pass(true)+`<label><input type="checkbox" name="kvkk" required> <a href="/gizlilik/" target="_blank">${L('Aydınlatma metni ve üyelik koşullarını','Privacy notice and terms (Turkish)')}</a> ${L('okudum ve kabul ediyorum.','– I have read and accept them.')}</label>`,L('Üye Ol','Sign up'),[['giris',L('Zaten üye misiniz? Giriş yapın','Already a member? Sign in')]]],
+kayit:()=>[L('Aramıza katılın','Join us'),inp('name','text',L('Ad Soyad','Full name'),'maxlength="60" autocomplete="name"')+mail()+tel()+pass(true)+`<label><input type="checkbox" name="kvkk" required> <a href="/uyelik-sozlesmesi/" target="_blank">${L('Üyelik Sözleşmesi','Membership terms (Turkish)')}</a> ${L('ve','and')} <a href="/gizlilik/" target="_blank">${L('Aydınlatma Metni','privacy notice')}</a> ${L('okudum ve kabul ediyorum.','– I have read and accept them.')}</label>`,L('Üye Ol','Sign up'),[['giris',L('Zaten üye misiniz? Giriş yapın','Already a member? Sign in')]]],
 unuttum:()=>[L('Şifre sıfırlama','Reset password'),mail(),L('Bağlantı gönder','Send link'),[['giris',L('Girişe dön','Back to sign in')]]],
 sifirla:()=>[L('Yeni şifre','New password'),pass(true),L('Kaydet','Save'),[]]};
 const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
@@ -31,12 +31,13 @@ function show(v){
   if(!box.open||still.matches)return draw(v);
   if(box.classList.contains('shut'))return;
   box.classList.remove('wake');box.classList.add('shut');
-  setTimeout(()=>{draw(v);box.classList.replace('shut','wake');$('input')?.focus();},170);
+  setTimeout(()=>{draw(v);box.classList.replace('shut','wake');},170);
 }
 function draw(v){
   const [h,f,b,links]=V[v]();
   box.innerHTML=`${x}<h2>${h}</h2><form>${f}<button class="btn gold go">${b}</button><p class="msg" role="status"></p></form>${links.map(([k,t])=>`<button class="ln" type="button" data-v="${k}">${t}</button>`).join('')}`;
   if(!box.open){box.classList.remove('shut','wake');box.showModal();}
+  box.querySelectorAll('input[readonly]').forEach(i=>i.onfocus=i.onpointerdown=()=>i.removeAttribute('readonly'));
   const form=$('form'),msg=$('.msg'),m=$('.meter');
   if(m)form.pw.oninput=()=>{const s=score(form.pw.value),n=s.filter(Boolean).length;m.style.setProperty('--p',n*20);m.style.setProperty('--c',n<3?'#e5484d':n<5?'#f5a524':'#4cc38a');$('.lv').textContent=n<3?L('Zayıf şifre','Weak'):n<5?L('Orta şifre','Medium'):L('Güçlü şifre','Strong');box.querySelectorAll('li').forEach((l,i)=>l.classList.toggle('ok',s[i]));};
   form.onsubmit=async ev=>{
@@ -58,6 +59,7 @@ async function me(open){
   $('h2').textContent=u.name;$('p').textContent=u.email;if(!box.open){box.classList.remove('shut','wake');box.showModal();}
 }
 box.onclick=async e=>{const t=e.target;if(t.closest('.x')||t===box&&((r=>e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)(box.getBoundingClientRect())))box.close();else if(t.dataset.v)show(t.dataset.v);else if('out' in t.dataset){await post('cikis');box.close();}};
+if(!en)document.querySelector('.foot')?.insertAdjacentHTML('beforeend',`<p class="wrap" style="font-size:13px;padding-bottom:16px"><a href="/gizlilik/">Gizlilik ve KVKK</a> · <a href="/uyelik-sozlesmesi/">Üyelik Sözleşmesi</a> · <a href="/hizmet-sozlesmesi/">Hizmet Sözleşmesi</a> · <a href="/teslimat-politikasi/">Teslimat Politikası</a> · <a href="/iade-ve-iptal/">İade ve İptal Koşulları</a></p>`);
 const r=document.querySelector('.nav-r');
 r?.querySelector('.btn.gold')?.insertAdjacentHTML('beforebegin',`<button class="hs-btn" type="button" aria-label="${L('Giriş Yap','Sign in')}"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/></svg><span>${L('Giriş Yap','Sign in')}</span></button>`);
 document.addEventListener('click',e=>{if(e.target.closest('.hs-btn,a[href$="/uye/"],[data-giris]')){e.preventDefault();me(true);}});
