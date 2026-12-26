@@ -18,6 +18,7 @@ let stats;
 async function load(){
   if(!T)return gate();
   const [s,m,p,a,kv]=await Promise.all(['stats','members','comments?status=pending','comments?status=approved','kv'].map(x=>api(x)));
+  const info=await api('info');
   sessionStorage.setItem('t',T);localStorage.setItem('uek-sahip','1');stats=s;
   members=m.members;comments=[...p.comments,...a.comments];hubLinks=kv.hub||[];notes=kv.notes||[];
   $('stat-total-members').textContent=$('sidebar-member-count').textContent=members.length;
@@ -26,6 +27,7 @@ async function load(){
   if(window.growthChartInstance||typeof growthChartInstance!=='undefined'&&growthChartInstance)growthChartInstance.destroy();
   const d=[...s.last30].reverse();
   growthChartInstance=new Chart($('growthChart'),{type:'line',data:{labels:d.map(x=>x.day.slice(5)),datasets:[{label:'Görüntülenme',data:d.map(x=>x.views),borderColor:'#6366f1'},{label:'Tekil',data:d.map(x=>x.uniques),borderColor:'#10b981'}]},options:{maintainAspectRatio:false}});
+  info.hubSaved='hub' in kv;extras(info);
   lucide.createIcons();
 }
 const btn=(f,t,c='text-indigo-500')=>`<button onclick="${f}" class="text-xs font-medium ${c} px-2 py-1">${t}</button>`;
@@ -53,7 +55,11 @@ sendBulkMessage=function(){
   const list=/seçil/.test(t)?chosen:members.filter(m=>/bekle|onay/.test(t)?m.status==='Beklemede':/aktif/.test(t)?m.status==='Aktif':true);
   if(!list.length||!msg)return showToast('Alıcı veya mesaj yok','error');
   if(currentCommTab==='whatsapp'){showToast(`WhatsApp tek tek açılır: ${list[0].name}. Diğerleri için üye listesindeki düğmeyi kullanın.`,'success');return wa(list[0],msg);}
-  location.href=`mailto:?bcc=${list.map(m=>encodeURIComponent(m.email)).join(',')}&subject=${encodeURIComponent($('comm-subject').value)}&body=${encodeURIComponent(msg.replace(/\{ad_soyad\}/g,''))}`;
+  const subject=$('comm-subject').value.trim();
+  if(!subject)return showToast('Konu yazın','error');
+  if(list.length>100)return showToast('Tek seferde en fazla 100 alıcı','error');
+  if(!confirm(`${list.length} kişiye e-posta gönderilsin mi?`))return;
+  api('send',{ids:list.map(m=>m.id),subject,text:msg}).then(r=>{showToast(`${r.total} e-posta gönderime alındı`,'success');load();}).catch(()=>showToast('Gönderilemedi. Sistem Durumu sayfasına bakın.','error'));
 };
 renderComments=function(){
   const n=comments.filter(c=>c.status==='pending').length,f=currentCommentFilter;
@@ -78,8 +84,21 @@ renderNotes=function(){$('notes-list').innerHTML=notes.map(n=>`<div class="flex 
 addNote=()=>{const text=$('new-note-input').value.trim();if(!text)return;notes.unshift({id:Date.now(),text});$('new-note-input').value='';save('notes',notes);renderNotes();};
 toggleNote=id=>{const n=notes.find(x=>x.id===id);n.done=!n.done;save('notes',notes);renderNotes();};
 deleteNote=id=>{notes=notes.filter(n=>n.id!==id);save('notes',notes);renderNotes();};
-/* Çalışmayan örnek içerikleri kaldır */
-document.querySelectorAll('h3').forEach(h=>{if(h.textContent.includes('Son Aktiviteler'))h.parentElement.remove();});
-$('page-settings').innerHTML='<p class="p-6 text-sm text-slate-500">SMTP ve WhatsApp Business API bu sürümde bağlı değil.</p>';
-$('comm-history-body').innerHTML='';
+function extras(info){
+  const row=(ok,t,h)=>`<div class="flex gap-2"><span>${ok?'✅':'⚠️'}</span><span>${t}${ok?'':` <span class="text-slate-500">– ${h}</span>`}</span></div>`;
+  $('health').innerHTML=row(info.access,'Cloudflare Access koruması','Zero Trust > Access ile /yonetim ve /api/admin yollarını koruyun')+row(info.mail,'E-posta servisi (Resend)','RESEND_API_KEY ekleyin')+row(info.salt,'Şifre gizli anahtarı','HASH_SALT ekleyin')+row(!info.failed,`Hatalı yönetici girişi (15 dk): ${+info.failed}`,'Siz değilseniz yönetim şifresini değiştirin');
+  $('comm-history-body').innerHTML=info.sends.map(x=>`<tr class="text-sm"><td class="py-3 px-5">${esc(x.at.slice(0,16).replace('T',' '))}</td><td class="px-5">E-posta</td><td class="px-5">${esc(x.subject)}</td><td class="px-5">${+x.total} alıcı</td><td class="px-5">Gönderime alındı</td></tr>`).join('');
+  const act=[...members.map(m=>[m.created_at,'Yeni üye kaydı: '+m.name]),...comments.map(c=>[c.created_at,'Yorum: '+c.name]),...info.sends.map(x=>[x.at,'Toplu e-posta: '+x.subject])].sort((a,b)=>String(b[0]).localeCompare(a[0])).slice(0,6);
+  $('activity').innerHTML=act.map(([d,t])=>`<div class="text-xs"><div>${esc(t)}</div><div class="text-slate-500">${esc(String(d).slice(0,10))}</div></div>`).join('')||'<p class="text-xs text-slate-500">Henüz hareket yok.</p>';
+  /* zil yalnızca bekleyen iş varsa işaretlenir */
+  const wait=members.filter(m=>m.status==='Beklemede').length,pc=comments.filter(c=>c.status==='pending').length;
+  const bell=document.querySelector('[data-lucide="bell"],.lucide-bell')?.closest('button');
+  if(bell){const dot=bell.querySelector('span');if(dot)dot.hidden=!(wait+pc);bell.title=`${wait} üye, ${pc} yorum onay bekliyor`;bell.onclick=()=>navigateTo(wait?'members':'comments');}
+  if(!hubLinks.length&&!info.hubSaved){hubLinks=[['GitHub','https://github.com/uekdesigner'],['Cloudflare','https://dash.cloudflare.com'],['Resend','https://resend.com/emails'],['Google Search Console','https://search.google.com/search-console'],['Google Play Console','https://play.google.com/console']].map(([name,url],i)=>({id:i+1,name,url,desc:''}));save('hub',hubLinks);renderHub();}
+}
+async function backup(){
+  const data={tarih:new Date().toISOString(),members,comments,hubLinks,notes};
+  const a=Object.assign(document.createElement('a'),{href:URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})),download:`uek-yedek-${data.tarih.slice(0,10)}.json`});
+  a.click();URL.revokeObjectURL(a.href);
+}
 lucide.createIcons();load();

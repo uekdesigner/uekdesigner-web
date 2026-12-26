@@ -1,5 +1,5 @@
 /* Üyelik ve yönetim panelinin üye/bağlantı/not uçları */
-import { mail } from './mail.js';
+import { mail, mailMany } from './mail.js';
 const HEAD={'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff'};
 const J=(o,s=200,h={})=>new Response(JSON.stringify(o),{status:s,headers:{...HEAD,...h}});
 const sha=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(x=>x.toString(16).padStart(2,'0')).join('');
@@ -32,6 +32,7 @@ export async function member(req,env,url,ctx){
     /* e-posta zaten varsa da aynı yanıt: kimin üye olduğu anlaşılmasın */
     const ins=await db.prepare("INSERT OR IGNORE INTO members(name,email,phone,pass,created_at) VALUES(?,?,?,?,?)").bind(name,email,txt(b.phone,20),await stored(env,key),new Date().toISOString()).run();
     if(ins.meta?.changes)await later(mail(env,email,en?'Application received':'Üyelik başvurunuz alındı',en?'Your UEK Designer membership application was received. We will email you once approved.':'UEK Designer üyelik başvurunuz alındı. Onaylandığında size e-posta göndereceğiz.'));
+    if(ins.meta?.changes)await later(mail(env,env.ADMIN_EMAIL||'uek@uekdesigner.com','Yeni üyelik başvurusu',`${name} (${email}) onay bekliyor: ${url.origin}/yonetim/`));
     return J({ok:true},201);
   }
   if(p==='unuttum'){
@@ -68,7 +69,19 @@ export async function adminExtra(req,env,url){
   const all=async q=>(await db.prepare(q).all()).results;
   if(p==='members'&&get)return J({members:await all('SELECT id,name,email,phone,role,status,created_at FROM members ORDER BY id DESC LIMIT 2000')});
   if(p==='kv'&&get)return J(Object.fromEntries((await all('SELECT k,v FROM kv')).map(r=>[r.k,JSON.parse(r.v)])));
+  if(p==='info'&&get)return J({access:!!req.headers.get('cf-access-jwt-assertion'),mail:!!env.RESEND_API_KEY,salt:!!env.HASH_SALT,
+    failed:(await db.prepare("SELECT COUNT(*) c FROM tries WHERE k='admin' AND at>?").bind(Date.now()-9e5).first()).c,
+    sends:await all('SELECT at,subject,total FROM sends ORDER BY at DESC LIMIT 10')});
   if(req.method!=='POST')return null;
+  if(p==='send'){
+    const b=await body(req),ids=new Set((Array.isArray(b.ids)?b.ids:[]).map(Number)),subject=txt(b.subject,150),text=String(b.text||'').slice(0,5000).trim();
+    if(!env.RESEND_API_KEY)return J({error:'mail'},503);
+    const to=(await all("SELECT id,name,email FROM members WHERE status!='Engelli'")).filter(m=>ids.has(m.id));
+    if(!subject||!text||!to.length||to.length>100)return J({error:'bad'},400);
+    if(!await mailMany(env,to.map(m=>({to:m.email,subject,text:text.replaceAll('{ad_soyad}',m.name)}))))return J({error:'send'},502);
+    await db.prepare('INSERT INTO sends VALUES(?,?,?)').bind(new Date().toISOString(),subject,to.length).run();
+    return J({ok:true,total:to.length});
+  }
   const m=/^members\/(\d+)$/.exec(p);
   if(p!=='members'&&p!=='kv'&&!m)return null;
   const b=await body(req);

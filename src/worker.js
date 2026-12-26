@@ -129,7 +129,10 @@ async function postComment(req, env, url) {
 async function admin(req, env, url) {
   if (!env.ADMIN_TOKEN) return json({ error: 'not-configured' }, 503);
   const m = /^Bearer (.+)$/.exec(req.headers.get('authorization') || '');
-  if (!m || !(await safeEq(m[1], env.ADMIN_TOKEN))) return json({ error: 'auth' }, 401);
+  if (!m || !(await safeEq(m[1], env.ADMIN_TOKEN))) {
+    if (m) await env.DB.prepare("INSERT INTO tries VALUES('admin',?)").bind(Date.now()).run().catch(() => {});
+    return json({ error: 'auth' }, 401);
+  }
   const p = url.pathname;
 
   if (req.method === 'GET' && p === '/api/admin/stats') {
